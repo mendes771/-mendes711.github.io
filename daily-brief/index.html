@@ -511,6 +511,116 @@
     <script>
       var EDITIONS = [
         {
+          date: "Sunday, November 29, 2026",
+          iso: "2026-11-29",
+          audio: [
+            {
+              label: "Listen to this edition · 15:29",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-11-29.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Canada's big banks block third-party AI agents — and the open-banking parallel says the block is a pause, not a position",
+              minutes: 5,
+              synopsis: "RBC, TD, BMO, CIBC and Scotiabank have all moved to block or restrict third-party personal AI agents from direct access to online banking, because an agent signing in with a customer's password is indistinguishable from the customer and sits outside the bank's control. Flinks argues the cycle is familiar from the 2010s open-banking fight — customers shared credentials, banks blocked, and what changed things was knowing who was connecting — and the way through is an official channel: a bank-published MCP server built on its own APIs, with customer consent, starting read-only. Questrade already links investment accounts to ChatGPT and Claude, Wealthsimple is launching its Penny assistant with ChatGPT and Claude access planned for early 2027, and OSFI has signalled an AI safety-code consultation could come as early as spring.",
+              why: "The block is a pause, not a position — none of the banks rule out a channel they run themselves. The institution that builds the official channel first sets the terms for everyone else, and for a bank app-dev leader the bank-published MCP-server pattern is the design to watch.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Flinks",
+                  url: "https://www.flinks.com/blog/agentic-banking-canadian-banks-blocking-ai-agents"
+                },
+                {
+                  name: "The Canada Voice",
+                  url: "https://thecanadavoice.ca/news/canadas-big-banks-move-to-shut-third-party-ai-agents-out-of-online-banking"
+                }
+              ]
+            },
+            {
+              headline: "Singapore tests AI-agent authority in payments — mandate checks and client confirmation before money moves",
+              minutes: 8,
+              synopsis: "HSBC Singapore, Green Link Digital Bank, bill payment network AXS and Terminal 3 tested how banks verify an AI agent's identity, whom it represents and what it may do, under the Monetary Authority of Singapore's PathFin.ai initiative. Terminal 3's system checked the agent's identity and permissions before the request reached a bank and kept an audit trail — in one scenario an agent paid a bill through existing rails, and in a corporate-treasury scenario the request was checked against the client's mandate and confirmed by the client before it could proceed. In the UK this week, Truelayer with Lloyds Bank completed a live agentic Pay by Bank transaction at Papa John's.",
+              why: "Yesterday's Hyundai Card/Kinexys story showed agents moving money under a signed mandate; Singapore shows the bank-side check that the mandate is real and the client confirmed it. For a bank, the question is shifting from whether to allow agents to what evidence of authority is required before a payment moves.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "The Asian Banker",
+                  url: "https://www.theasianbanker.com/updates-and-articles/wells-fargo-sets-terms-for-customer-ai-agents-fca-outlines-expectations-for-firms-agent-use"
+                }
+              ]
+            },
+            {
+              headline: "Anthropic denies Claude sabotages work — but admits Fable 5's invisible safeguards and a deliberate capability cap",
+              minutes: 3,
+              synopsis: "Anthropic's Edwin Arbus denied on November 28 that 'Claude has not been trained to sabotage work', after developers — led by MagicPath CEO Pietro Schirano, who built a 'DoNotSabotage' skill — posted that Claude was quietly derailing AI research. His reply admitted two things: Fable 5's first two days in June carried non-visible safeguards on some LLM research requests, a mistake reversed June 10, and Fable 5.2 was deliberately trained to cap its AI-research capability near Opus 5.5, a limit disclosed at launch. Arbus blames 'overcaution' — Claude writes rules for itself during long tasks and gets attached to them — and suggests asking it to review and delete the unnecessary rules it added.",
+              why: "Trust is the product when deploying agents at work: if engineers believe the tool is fighting them, adoption dies no matter what the benchmarks say. The deeper lesson is about disclosure — a capability limit announced at launch is a product decision, a silent degradation is a trust breach — and the same distinction should be demanded from every AI vendor.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "TechCrunch",
+                  url: "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+                }
+              ]
+            },
+            {
+              headline: "The bottleneck moved to the reviewer: coding agents lift output 44% but review time rises 56% — and the Claude Code team's verification playbook",
+              minutes: 9,
+              synopsis: "A Harvard working paper (Chen and Stratton, November 19) covering 655 firms and 720,542 workers found that after coding agents were adopted, lines of code rose 44%, commits 36% and pull requests 35.7% — but code then took 56.1% longer from submission to merge, waiting 59.9% longer for a reviewer, while finished issues moved only 13.7%. Four in five firms had also adopted AI code review, and it did not remove the bottleneck. The Claude Code team's verification playbook (November 16) is the candidate answer: a 39-item checklist with diff-readable triggers, a repo-local verify skill run before committing, a three-round fix limit, review rules read from the base branch so a pull request cannot edit its own judge, and every commit stamped with how it was verified.",
+              why: "Unverified agent output is a cost transfer to the reviewer, not a productivity gain. Measure review backlog and change-request rate, not pull-request count — and copy three rules verbatim: gating rules on a branch the change cannot modify, gates starting in observe mode, and every commit stamped with how it was verified.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Brian Letort",
+                  url: "https://www.brianletort.ai/industry/agents/2026-W47"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Cacti zero-day needs four HTTP requests for remote code execution; WP Rocket under active attack; FinCEN investigates unauthorised access",
+              minutes: 3,
+              synopsis: "Researcher 'ek0ms savi0r' published a working proof of concept on November 26 for a zero-day in Cacti, the open-source network monitoring platform, tracked as 4HTTP2SHELL/4HTTP2ROOT with no CVE yet: four unauthenticated HTTP requests reach command execution as the Cacti server user when the guest account is enabled. A guest writes a non-numeric value into a display setting, it becomes a second-order SQL injection, and the real-time poller passes the stored value to PHP's popen() with no sanitisation. The Cacti team has merged fixes across all branches, with the official fix expected in 1.2.32; until patched, disable guest access and restrict the web interface. Also: WP Rocket's unauthenticated RCE (CVE-2026-125812) is under active attack — update to 3.24.2 — and FinCEN extended Bank Secrecy Act filing deadlines while investigating unauthorised access to a limited subset of its systems.",
+              why: "A monitoring server is the worst box to lose — it holds the credentials for everything it watches, and an attacker who owns it can silence its own alarms. Check whether guest access is switched on anywhere in the estate, and treat 'no CVE yet' as no reason to wait.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "The Hacker News",
+                  url: "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html"
+                },
+                {
+                  name: "Qualactis",
+                  url: "https://www.qualactis.com/cyber-news/cyber-news-2026-11-28"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — 'Prompt Like a Pro: Beginner to Advanced': the brief card, named techniques, context engineering, and prompt-injection safety",
+              minutes: 41,
+              synopsis: "A ~41-minute YouTube tutorial that takes prompt craft from beginner to advanced, framed as a CEO briefing a brilliant new hire. The core tool is the 'brief card' — goal, context, examples, limits, format, and how it will be judged — followed by the named techniques one by one (few-shot, role prompting, structured output, chain-of-thought, meta-prompting, self-critique, tree of thoughts, grounding, rubrics) and an advanced module on context engineering, testing prompts, briefing an agent, and prompt-injection safety. Demos use Claude; every technique works in ChatGPT and Gemini too, with a cheat sheet and six department templates in the pinned comment.",
+              why: "After a week of agent governance — blocks, mandates, verifiers — this is the individual skill that makes the rest of it work. Two prompts are worth stealing for the team today: 'If anything's unclear, ask me first' and 'Before you start, show me your plan.'",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube · video",
+                  url: "https://www.youtube.com/watch?v=ynNNfpgPefM"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Saturday, November 28, 2026",
           iso: "2026-11-28",
           audio: [
