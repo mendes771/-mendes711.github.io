@@ -511,6 +511,127 @@
     <script>
       var EDITIONS = [
         {
+          date: "Tuesday, December 1, 2026",
+          iso: "2026-12-01",
+          audio: [
+            {
+              label: "Listen to this edition · 15:13",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-01.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Anthropic delays its next frontier model six weeks; OpenAI backs shared limits — the labs pace themselves",
+              minutes: 30,
+              synopsis: "Anthropic CEO Dario Amodei published \"We Must Pace the Frontier, Part 2\" on November 30: pretraining of Anthropic's next frontier model is delayed at least six weeks, from November to January 2027, proactively — no incident prompted it — while 100+ more technical staff move from capability teams to alignment, security, monitoring and safeguards, and 18,000+ internal security issues have been fixed. The essay proposes five legislative principles, including a 60–90-day speed limit on recursive self-improvement; Anthropic's own experiment is a 14-day wait. Hours later, OpenAI's Sam Altman and Greg Brockman posted support for shared limits on superintelligence.",
+              why: "The two biggest labs are publicly pacing themselves, and the shape of coming regulation is now visible — waiting periods, capability thresholds with blocking, embedded evaluators — the same conversation as the FCA/OSFI agent rules, with a concrete template.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Dario Amodei",
+                  url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+                }
+              ]
+            },
+            {
+              headline: "Canada's Q3 GDP beats expectations at 2.2% — a December Bank of Canada hike now looks near-certain",
+              minutes: 4,
+              synopsis: "Statistics Canada reported Monday that Q3 2026 GDP rose 2.2% annualized, beating the 1.5% economist consensus and the Bank of Canada's 2% projection, carried by domestic demand — consumer spending, housing, non-residential construction and government spending — while exports faded. The Bank of Canada decides December 9, with markets pricing roughly an 84% chance of a second consecutive 25bp hike, to 2.75%.",
+              why: "The Big Six report Wednesday–Friday, and a December hike lands just as they guide 2027 — it strengthens the higher-for-longer read on margins, mortgage renewals and loan-loss allowances.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Morningstar / Dow Jones",
+                  url: "https://www.morningstar.com/news/dow-jones/202611305576/canadas-economy-grows-stronger-than-expected-22-in-3q-2nd-update"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Movable Type RCE actively exploited (CVSS 9.8, patched today); cross-spawn command injection hits a package downloaded 343M times a week",
+              minutes: 14,
+              synopsis: "Six Apart shipped urgent fixes December 1 for CVE-2026-125615 (CVSS 9.8), an unauthenticated command-injection flaw in the mt-wizard.cgi setup wizard affecting every Movable Type version from 3.3 onward, with live attacks confirmed — patch to 9.3.2, 9.0.12 or 8.8.8, or delete mt-wizard.cgi today. Separately, CVE-2026-137199 (CVSS v4 9.2) in cross-spawn lets a crafted argument run arbitrary commands on Windows when a batch file triggers a second cmd.exe parse; npm counted 343,285,877 downloads in the week of November 23–29, and the package usually arrives transitively.",
+              why: "Run `npm ls cross-spawn` and check the lockfile, not just your own imports — the vulnerable copy is usually one the team never chose. And the Movable Type case is the delete-the-file-if-you-cannot-patch case; do it today.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "SecurityOnline",
+                  url: "https://securityonline.info/cve-2026-125615-movable-type-rce-vulnerability/"
+                },
+                {
+                  name: "Ostorlab",
+                  url: "https://blog.ostorlab.co/cross-spawn-windows-batch-command-injection-cve-2026-137199.html"
+                }
+              ]
+            },
+            {
+              headline: "Cursor is now Grok Build — and @Cursor becomes @Build on December 7",
+              minutes: 5,
+              synopsis: "On November 30, SpaceX renamed Cursor to Grok Build following its $60 billion acquisition, which closed in August. The Agents Window was rebuilt from scratch (claimed 3× more responsive), and the release adds shared Projects, hosted app deployment, an Agents SDK, computer use and persistent SSH agent sessions; the terminal now supports Anthropic, Google and open-source models, with /import-claude, /resume-claude and /resume-codex to pick up existing sessions. From December 7, agents are invoked with @Build instead of @Cursor in Slack, GitHub, Jira and Linear — and the announcement does not say whether @Cursor keeps working.",
+              why: "Search workflows for \"@Cursor\" now and update them before December 7, because a silent failure in a ticket-to-agent workflow can sit unnoticed for days; keep agent configs in version control so the setup is portable whatever editor sits on top.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Medium — Sohail Khan",
+                  url: "https://medium.com/@sohail8338/cursor-is-now-grok-build-heres-what-developers-should-do-next-c30b27f19991"
+                }
+              ]
+            },
+            {
+              headline: "AI-native DevOps: the contest moves past coding agents to the whole software production lifecycle",
+              minutes: 15,
+              synopsis: "GitHub is turning Copilot into an enterprise agentic platform (Copilot Fusion, Projects, Automations, Code Review Max), and from December 30 code-review billing defaults to organization-level billing. GitLab 19.6 adds scheduled automations, agentic vulnerability remediation across projects, and per-tool approval controls for MCP servers; Harness rebuilt around agents that diagnose deployment failures, PagerDuty unveiled the Paige AI SRE agent, and Docker, Datadog and HashiCorp all pushed agent governance and observability.",
+              why: "Coding agents generate more software, but enterprise value is landing in the layers around them — review, remediation, deployment, incident response and governance. Copy the controls, not the hype: scheduled agent runs with audit trails, per-tool approval for MCP servers, and a budget line for AI review consumption.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "The CODEW — DevOps Watch",
+                  url: "https://www.thecodew.com/2026/11/devops-watch-november-30.html"
+                }
+              ]
+            },
+            {
+              headline: "Google reverses its AI training policy — keep search history, opt out of training",
+              minutes: 2,
+              synopsis: "On November 30, Google announced a new standalone control letting users keep Search Services History on while opting future Search, Maps and Shopping activity out of generative AI training — reversing the June policy, under which the only way out was turning history off entirely. The opt-out covers future activity only, the announcement does not state the default, and Chrome, YouTube, Gemini and Assistant each keep their own separate switches.",
+              why: "Consent granularity is becoming a product expectation — separate keeping the feature from training on the data, and remember the default decides the outcome.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "MediaNama",
+                  url: "https://www.medianama.com/2026/12/223-google-ai-training-future-search-activity/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — 'Is Your AI Chatbot a Liability? Audit It in 10 Questions': a 10-question eval any team can run this week",
+              minutes: 11,
+              synopsis: "An ~11-minute YouTube video by The Tech Leverage builds the test that would have caught a real failure — an airline chatbot that invented a refund rule a tribunal then made the airline honour. Write 10 questions from the chatbot's own policy, define what a good answer must say and must never say, run each question three times, and mark every answer against the same rules; the no-code version is a spreadsheet, and the video also shows how to build an automatic evaluation harness.",
+              why: "Evals are the control that makes agent deployments auditable, and a 10-question eval is something a team can run this week on any customer-facing assistant — before a tribunal, or a customer, finds the gap first.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube — The Tech Leverage · video",
+                  url: "https://www.youtube.com/watch?v=3BBu1XKMKZY"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Monday, November 30, 2026",
           iso: "2026-11-30",
           audio: [
