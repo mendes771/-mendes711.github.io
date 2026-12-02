@@ -511,6 +511,135 @@
     <script>
       var EDITIONS = [
         {
+          date: "Wednesday, December 2, 2026",
+          iso: "2026-12-02",
+          audio: [
+            {
+              label: "Listen to this edition · 9:01",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-02.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "AWS re:Invent: the agent is the new customer — Greenlight rules agents cannot change, Bedrock spending limits, Context GA, Ergo open-weight model",
+              minutes: 6,
+              synopsis: "At its December 1, 2026 re:Invent keynote, AWS built its announcements around governing agents. AWS Greenlight (preview) converts plain-language rules (e.g. never move money without approval) into deterministic rules via automated reasoning, enforced outside the agent so it can neither see nor alter them; IAM for agents gives each agent its own identity and AWS Assurance now collects agent compliance evidence. Bedrock Gateway (gated preview) adds dollar spending limits per user/group/role and smart model routing AWS says cuts cost 40–50% vs always using the most capable model. AWS Context is generally available; BBVA saw correct loan-default-risk answers rise from 54% to 89% after Context mapped its data. Amazon Ergo is a new open-weight coding/agent model at $1 per million input tokens on Bedrock.",
+              why: "This is the control plane banks have been asking for — identity, budget stops, evidence, and rules the model cannot talk its way around. When evaluating any agent platform, ask where the rule is enforced; if the answer is in the prompt, it is advice, not a control.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "tbreak",
+                  url: "https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/"
+                }
+              ]
+            },
+            {
+              headline: "MUFG goes AI-native with AWS — Bedrock in operations and development, 90% admin-task reduction target in transaction banking",
+              minutes: 7,
+              synopsis: "On December 1, 2026, MUFG, Japan's largest financial group (~2,300 locations, 40+ countries), selected AWS as a primary AI provider for its transformation into an AI-native company where every employee uses AI. Bedrock is deployed into business operations and system development, including Claude Code via Bedrock for developers. Its transaction-banking team built an agent architecture with a knowledge graph over thousands of pages of documentation, expecting 90% of staff-handled administrative tasks to be reduced. Also: a 2,500-seat contact centre moving to AI-assisted service, a cross-border AWS environment, immutable backups against ransomware, and post-quantum cryptography exploration.",
+              why: "The template to show partners — not a chatbot pilot, but AI wired into operations, development, contact centre and resilience at once, governance built in. The 90% figure is a target, not a result; watch what they report next year.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Amazon Press Center",
+                  url: "https://press.aboutamazon.com/aws/2026/12/mufg-works-with-aws-to-drive-transformation-toward-an-ai-native-financial-group-where-all-employees-use-ai-to-accelerate-generative-ai-adoption"
+                }
+              ]
+            },
+            {
+              headline: "Mastercard tests AI agents paying from bank accounts via PromptPay; Canada open banking: law passed, nothing live, comments due Dec 8",
+              minutes: 11,
+              synopsis: "Mastercard and Krungthai Bank announced December 1, 2026 a proof of concept bringing real-time bank-account payments to AI-agent shopping in Thailand via PromptPay's Request to Pay service — the first agentic transaction through PromptPay; authorisation stays in the bank's flow and no card details reach the agent. It follows the UK's first agentic Pay by Bank pilot (Nov 27) where the shopper sets a spending limit the agent cannot exceed. In Canada, checked December 1: the Consumer-Driven Banking Act received royal assent March 26, 2026, the Bank of Canada regulates, FDX is the technical standards body and OBSI the complaints body, draft accreditation guidelines are out for comment until December 8, 2026, final regulations and a launch date are still pending, and screen scraping by ~9 million Canadians continues meanwhile.",
+              why: "The pattern is the same in both stories — limits and authorisation sit with the bank, not the agent. For Canada, December 8 is the near-term date; nothing changes for customers until the framework launches.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "OneSafe",
+                  url: "https://www.onesafe.io/blog/mastercard-krungthai-promptpay-ai-agent-bank-account-payments"
+                },
+                {
+                  name: "Where Is My Dough",
+                  url: "https://whereismydough.com/blog/open-banking-canada"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: NetScaler zero-days actively exploited — unauthenticated RCE (CVSS 9.5) at the network edge",
+              minutes: 7,
+              synopsis: "Citrix and CISA confirm active exploitation of critical zero-days in customer-managed NetScaler ADC/Gateway appliances (VPN, remote access, authentication, application delivery). CVE-2026-88771 (CVSS 9.5, default configuration, no authentication) and CVE-2026-88772 (CVSS 9.5, DTLS enabled) independently enable unauthenticated remote code execution; CVE-2026-88779 (8.7) is exploited against SAML-configured appliances for denial of service. Attackers have deployed web shells and tunnelling malware, obtained root access and stolen credentials. Fixed builds include 14.1-73.57 and 13.1-64.39.",
+              why: "Treat an internet-facing appliance vulnerable during exploitation as a possible compromise, not a routine patch — patching does not remove web shells or stolen credentials. Inventory every node including DR/test, preserve logs before rotation, rotate exposed credentials on any sign of intrusion.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Blackswan Cybersecurity",
+                  url: "https://blackswan-cybersecurity.com/threat-advisory-netscaler-remote-code-execution-and-dos-december-1-2026/"
+                }
+              ]
+            },
+            {
+              headline: "Coding agents get eyes and a proof checker: Codex Cloud drives a browser/desktop; AWS Project C2 verifies code mathematically",
+              minutes: 11,
+              synopsis: "OpenAI announced November 30, 2026 that Codex Cloud can use a browser and full desktop in its cloud environment — open the app it built, click through features, reproduce bugs, fix and verify, with watch/take-over, private preview links and SSH; open on Plus, Pro and Business plans but not in every task, and repeatable regression tests still belong in Playwright. AWS announced Project Code Confidence (Project C2): pairing LLMs with the Lean theorem prover to verify code against documented intent. Across 22 open-source projects it found flaws other models missed, including a lease-revocation bug in a payment-systems database that could charge customers twice. Early access.",
+              why: "The bar moves from \"it compiles\" to \"it clicked through the feature\" and from plausible to proven. Borrow the workflow: agent reproduces a bug visually once, then writes the deterministic test locking the fix in. Move secrets out of environment variables before switching on browser work.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "i10X News",
+                  url: "http://i10x.ai/news/codex-cloud-browser-desktop-computer-use-what-teams-should-check"
+                },
+                {
+                  name: "SiliconANGLE",
+                  url: "https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/"
+                }
+              ]
+            },
+            {
+              headline: "Model Risk Bench (NVIDIA + Microsoft) and Kyndryl readiness: AI returns up to 64%, governance still thin",
+              minutes: 9,
+              synopsis: "NVIDIA and Microsoft launched Model Risk Bench on December 1, 2026: a shared risk taxonomy and evaluation guidance spanning cybersecurity, data protection, content, human-AI interaction and bias, published on GitHub with benchmarks and post-training mitigations so teams can measure whether fixes worked. Kyndryl's 2026–27 Readiness Report (3,700 leaders) finds 64% report positive AI/ML returns, but only 24% feel completely ready for external risks, 62% say their tech foundation needs significant re-architecture for AI at scale, and 72% have taken three or fewer of 10 core AI governance actions — while the 8% taking six or more report higher ROI (76% vs 63%) and cyberattack readiness (45% vs 25%).",
+              why: "Governance shows up as a return driver, not a tax. A shared taxonomy gives the team and risk partners the same vocabulary, removing half the argument in model reviews.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "NVIDIA Blog",
+                  url: "https://blogs.nvidia.com/blog/open-model-risk-management-framework/"
+                },
+                {
+                  name: "CXO Today",
+                  url: "https://cxotoday.com/ai/ai-returns-climb-to-64-yet-enterprise-risk-readiness-drops-to-24-inside-kyndryls-2026-27-readiness-report/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How Google engineers build AI agents in production\": Learn, Guard, Review, Score",
+              minutes: 28,
+              synopsis: "A ~28-minute Google Cloud Tech video with five Google engineers laying out a four-layer production blueprint. Learn: lightweight context maps, plans on disk, modular Agent Skills loaded on demand. Guard: deterministic gates — tests written first, git hooks failing runs when existing tests are edited or coverage drops, secret scanners, pinned dependencies, three-retry limits; \"a prompt is just advice.\" Review: independent reviewer agent in a fresh context, screenshot/video UI QA before human sign-off. Score: evaluate the harness itself whenever the agent file, tools or model change.",
+              why: "The practical companion to today's stories — Greenlight rules, Codex clicking through features, model-risk scoring. If the team builds one thing this month, make it the Guard layer: gates that fail the run when an agent tampers with tests.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Google Cloud Tech · video",
+                  url: "https://www.youtube.com/watch?v=BKVDdL1InsA"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Tuesday, December 1, 2026",
           iso: "2026-12-01",
           audio: [
