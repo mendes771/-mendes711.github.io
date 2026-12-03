@@ -511,6 +511,154 @@
     <script>
       var EDITIONS = [
         {
+          date: "Thursday, December 3, 2026",
+          iso: "2026-12-03",
+          audio: [
+            {
+              label: "Listen to this edition · 8:46",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-03.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "RBC and CIBC close fiscal 2026 strong — wealth and capital markets drive it; CIBC AdvisorAssist cuts advisor admin time up to 50%",
+              minutes: 14,
+              synopsis: "RBC reported fiscal 2026 net income of $23.1 billion, up 13%, with Q4 Wealth Management net income of $1.36 billion (+6% YoY) and Capital Markets $1.40 billion. CIBC reported fiscal 2026 net income of $10.3 billion (from $8.5 billion), Q4 adjusted EPS $2.58 (+17%), Wealth Management full-year net income $1.29 billion (+26%) and Capital Markets $2.98 billion (+32%). CIBC highlighted AdvisorAssist, a generative AI tool reducing advisor administrative time by up to 50%, and over 80% of Canadian Personal and Business Banking clients registered digitally.",
+              why: "The productivity story in credible form — admin time returned to advisors inside a growing business, not headcount promises. Ask what the freed advisor time was spent on.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Wealth Professional",
+                  url: "https://www.wealthprofessional.ca/news/industry-news/rbc-and-cibc-cap-fiscal-2026-with-wealth-and-capital-markets-surge/394160"
+                },
+                {
+                  name: "CIBC via 6ix/CNW",
+                  url: "https://6ix.com/news/cibc-announces-fourth-quarter-and-fiscal-2026-results"
+                }
+              ]
+            },
+            {
+              headline: "BCG: AI users are banks' most valuable and most mobile customers — in Canada 26% switched a product vs 5% of others",
+              minutes: 11,
+              synopsis: "BCG's Global Retail Banking Report 2026 (nine markets incl. Canada) finds customers using AI for financial decisions changed their primary bank for one product 2.5–5x as often as others in six of eight markets; Canada 26% vs 5%, and 26% of Canadians have used GenAI for a financial decision. BCG models $636B of 2025 retail banking revenue (almost a quarter, ex-China) as contestable annually, rising to $967B in a 2030 scenario, with AI-first customers bringing $79B more into play. Association, not proven causation.",
+              why: "A bank can lose the business without losing the customer — investment moves, deposits reprice, loans never enter the funnel. Win the AI recommendation and make balances easy to optimize inside your own walls.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BCG",
+                  url: "https://www.bcg.com/publications/2026/ai-retail-banking-customer-behavior"
+                },
+                {
+                  name: "PR Newswire",
+                  url: "https://www.prnewswire.com/news-releases/customers-who-use-ai-for-financial-decisions-are-up-to-five-times-as-likely-to-switch-banks-302956201.html"
+                }
+              ]
+            },
+            {
+              headline: "FCA publishes good and poor practice for personal AI agents — consent, limits, liability, traceability; responsibility stays with the firm",
+              minutes: 18,
+              synopsis: "The UK FCA's November 30, 2026 guidance covers agents that access accounts, compare products, complete forms, make payments and move money. Good practice: explicit easily-revocable consent, transaction limits, clear liability disclosure, regulated open banking access instead of shared credentials, monitoring and traceability. Poor practice: agents bypassing consumer protections or security checks, accessing customer credentials, payments without considering consent. Using an agent does not transfer responsibility away from the firm.",
+              why: "A ready-made design-review checklist while Canada's open banking framework is still being built — identity, mandate, limits, revocation, liability, audit trail. A design that cannot answer those six is not ready for money movement.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "FCA",
+                  url: "https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents"
+                },
+                {
+                  name: "Regulation Tomorrow",
+                  url: "https://www.regulationtomorrow.com/2026/12/fca-good-and-poor-practice-guide-on-personal-ai-agents/"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Veeam Service Provider Console flaws now exploited — agent impersonation chains to RCE on backup consoles",
+              minutes: 8,
+              synopsis: "Canada's Cyber Centre updated advisory AV26-777 on December 2, 2026: CVE-2026-58073 (CVSS 9.5) lets an unauthenticated attacker impersonate a managed backup agent and take its credentials; CVE-2026-58072 (9.0) allows arbitrary file write on the management server leading to RCE. Affects VSPC 9.2.1.33875 and earlier v9 builds; only fix is 9.3.0.35057 (available since August), no workaround or backport. Patching does not revoke agent certificates possibly already issued to an attacker.",
+              why: "Backup consoles are a ransomware target — one foothold reaches many tenants' recovery systems. Upgrade any 9.2 console, hunt agent logs and web root, treat issued certificates as suspect.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Reef Sentinel",
+                  url: "https://www.reef-sentinel.net/n/334"
+                }
+              ]
+            },
+            {
+              headline: "Salesforce vs Snowflake: consumption AI growth rewarded, Agentforce still has to prove organic acceleration",
+              minutes: 6,
+              synopsis: "Both reported December 2, 2026. Salesforce Q3 revenue rose 13% to $11.63B with adjusted EPS $4.14, beating expectations, but Q4 guidance ($12.14–12.29B) fell below consensus and shares fell about 9% after hours. Snowflake revenue surged 43.8% to $1.74B, raised full-year product revenue forecast to $6.232B (39% growth), and shares jumped about 8%. Snowflake's consumption model makes AI workloads show up directly as growth.",
+              why: "Ask every AI platform seller how usage converts to contracted revenue — and apply the same test internally. Adoption metrics are not returns until they move a number someone owns.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "TipRanks",
+                  url: "https://www.tipranks.com/news/why-salesforce-stock-tumbles-after-hours-as-snowflake-jumps-and-what-wall-street-sees-next"
+                }
+              ]
+            },
+            {
+              headline: "Devin launches inside AWS Transform for legacy modernization; OpenAI reverses planned Cursor/Grok Build model cutoff",
+              minutes: 8,
+              synopsis: "Cognition launched Devin in AWS Transform on December 2, 2026: Transform modernizes legacy code, Devin takes the app to production — refactoring, build/runtime fixes, infrastructure as code, CI/CD and monitoring, delivering PRs with test evidence for engineer approval. Mercedes-Benz cited Devin analyzing 200,000+ lines of COBOL, finishing eight-month-scoped work in eight days. Separately OpenAI agreed with SpaceX to keep its models (incl. Astra) available in Grok Build, formerly Cursor, reversing the planned cutoff, with stronger protections on model use and outputs.",
+              why: "The modernization bottleneck shifts from rewriting code to proving behaviour — tests, evidence, review. And check model-supply terms before standardizing on a tool whose models another deal can switch off.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Amazon Press Center",
+                  url: "https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale"
+                },
+                {
+                  name: "Superpower Daily",
+                  url: "https://superpowerdaily.com/posts/openai-reverses-planned-cursor-cutoff-with-new-spacex-agreement"
+                }
+              ]
+            },
+            {
+              headline: "Payments Canada Rule H6 update: non-CCIN billers brought into the bill-payment framework, paper remittances end",
+              minutes: 7,
+              synopsis: "Effective December 1, 2026, Payments Canada extended Rule H6 electronic bill payments to non-CCIN billers (previously handled via separate AFT credits), with uniform biller onboarding, elimination of paper remittances between banks, and guidance that a payment should count as made on the day the customer initiates it (guidance, not compulsory for all billers).",
+              why: "Most payment complaints are reconciliation failures, not money-movement failures. Uniform onboarding and remittance data cut exception handling across every bank at once — process standardization as competitive infrastructure.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Coinmonks/Medium",
+                  url: "https://medium.com/coinmonks/canadas-payments-system-is-changing-9afbd708ba45"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"The Most Important Skill for AI Engineers\": building evals with code checks, an LLM judge and human review",
+              minutes: 19,
+              synopsis: "A ~19-minute Prompt Engineering channel video building an eval set for a text-to-SQL agent: three grader types (code checks, LLM judge, human review), error analysis to find what is actually failing, calibrating the judge against human labels, fixing the agent and rerunning evals. Testing agents differs from regular software because the same input can produce different paths, so grade outcomes and traces, not just final answers.",
+              why: "Pairs with the FCA traceability point and the Salesforce lesson — without an eval set, a calibrated judge and a rerun after a fix, agent-quality claims are opinion.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube — Prompt Engineering · video",
+                  url: "https://www.youtube.com/embed/AyzLIRBuUN8?rel=0&modestbranding=1&enablejsapi=1"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Wednesday, December 2, 2026",
           iso: "2026-12-02",
           audio: [
