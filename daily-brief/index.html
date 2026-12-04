@@ -511,6 +511,166 @@
     <script>
       var EDITIONS = [
         {
+          date: "Friday, December 4, 2026",
+          iso: "2026-12-04",
+          audio: [
+            {
+              label: "Listen to this edition · 9:23",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-04.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "TD raises its AI value target to $1.5B+ and doubles structural cost savings to $4B by fiscal 2029",
+              minutes: 9,
+              synopsis: "TD reported Q4 fiscal 2026 adjusted net income of $4.2 billion, adjusted EPS $2.44 (+12% YoY, vs $2.49 consensus), and raised its dividend to $1.16. It lifted medium-term (fiscal 2029) targets: adjusted ROE to ~17%, cumulative structural cost reduction to $4 billion (from $2–2.5 billion), and expected AI value to $1.5 billion+ (from $1 billion). On the call, about a third of the larger savings target was attributed to AI, automation and distribution changes, with AI in mortgages, contact centres, claims and software development.",
+              why: "A Canadian peer has put a dated, dollar-denominated AI value target into its medium-term plan, tied to cost targets investors track quarterly — the benchmark is value booked against a public number, not pilots launched.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Seeking Alpha via TradingView",
+                  url: "https://www.tradingview.com/news/seekingalpha:6e14bcb5d094b:0-td-bank-q4-earnings-miss-revenue-beats-ratchets-up-cost-cutting-guidance/"
+                },
+                {
+                  name: "FF News",
+                  url: "https://ffnews.com/news/td-bank-group-reports-fourth-quarter-and-fiscal-2026-results-27d228b9"
+                },
+                {
+                  name: "TD via CNW",
+                  url: "https://www.newswire.ca/news-releases/td-bank-group-reports-fourth-quarter-and-fiscal-2026-results-852490887.html"
+                }
+              ]
+            },
+            {
+              headline: "NSA urges immediate post-quantum migration after AI discoveries; eight tech giants back it, NYDFS tells banks to inventory crypto",
+              minutes: 16,
+              synopsis: "On December 2, 2026 the NSA told national-security-system owners to \"immediately accelerate\" post-quantum migration after frontier AI companies disclosed discoveries affecting some cryptography in use; NSA/CISA/ONCD jointly said there is no immediate widespread threat, and Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed faster adoption of NIST standards. No agency named the affected algorithms; Anthropic's public lattice research is theoretical at deployed key sizes. NYDFS issued a December 3 advisory telling regulated firms to inventory cryptography (including at payment partners) and press vendors on upgrade testability; only 5% of EU banks report good visibility into critical providers' migration plans.",
+              why: "Act on the public part — crypto inventory and crypto agility across TLS, certificates, code signing and vendor connections. Harvest-now-decrypt-later makes data stolen today the exposure.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Digital Trends",
+                  url: "https://www.digitaltrends.com/computing/your-passwords-and-private-chats-are-why-the-us-wants-post-quantum-encryption-sooner/"
+                },
+                {
+                  name: "DataFLOQ",
+                  url: "https://datafloq.com/nsa-urges-immediate-post-quantum-migration-citing-discoveries-it-hasnt-described/"
+                },
+                {
+                  name: "PYMNTS",
+                  url: "https://www.pymnts.com/cybersecurity/2026/quantum-risk-puts-banks-payment-partners-under-scrutiny/"
+                }
+              ]
+            },
+            {
+              headline: "Regulators converge on agents: NYDFS requests information on consumer-facing agentic AI; BoE/FCA consortium says govern the system, map concentration",
+              minutes: 12,
+              synopsis: "NYDFS issued a December 3, 2026 request for information on consumer-facing agentic AI (agents that trade, shop, pay and cancel), covering use cases, data use, agent actions and controls, and cybersecurity; it flags agents violating instructions, prompt injection, and firms shifting risk to consumers. The Bank of England/FCA AI Consortium Report 2026 (December 3, 26 members, explicitly not regulator policy) urges governing the whole system not just the model, linking failure modes to warning signs and pre-agreed controls, and mapping shared-provider concentration that can spread disruption across firms.",
+              why: "Together they sketch the coming examination — who authorized the agent, within what limits, on what evidence, and what happens when a shared provider changes. Name an accountable owner per agent permission scope now.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Basil Puglisi",
+                  url: "https://basilpuglisi.com/financial-regulator-ai-agents-trade-shop-consumers-aig/"
+                },
+                {
+                  name: "FStech",
+                  url: "https://www.fstech.co.uk/fst/Bank_Of_England_Report_Warns_AI_Could_Amplify_Financial_System_Risks.php"
+                },
+                {
+                  name: "American Banker",
+                  url: "https://www.americanbanker.com/payments/news/nydfs-digs-deeper-on-agentic-ai-in-financial-services"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Acronis Backup plugin flaw CVE-2026-87887 actively exploited, added to CISA KEV — 1.9.4 users told to downgrade",
+              minutes: 13,
+              synopsis: "Acronis advisory SEC-12645 (December 3, 2026) confirms limited targeted exploitation of CVE-2026-87887 (CVSS 7.5), an improper-authorization flaw in the Acronis Backup plugin for cPanel & WHM (Plesk extension also vulnerable) letting an unauthenticated network attacker read sensitive information. CISA added it to KEV December 3 with a December 17 federal deadline. Fixed builds: cPanel & WHM 1.9.3.1031 and Plesk 1.8.12.659; version 1.9.4 has no fix yet and users are told to downgrade. Second exploited flaw in the same plugin family since September.",
+              why: "Backup tooling holds the keys to recovery. Ask any hosting partner: which build, patched when, and were protection plans and backup commands checked for tampering?",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Rescana",
+                  url: "https://www.rescana.com/post/acronis-backup-plugin-cve-2026-87887-information-disclosure-exploited-update-now"
+                },
+                {
+                  name: "Cyber Security News",
+                  url: "https://cybersecuritynews.com/hackers-exploit-acronis-backup-flaw/"
+                }
+              ]
+            },
+            {
+              headline: "SaaSpocalypse meets reality: 21% of companies have rebuilt vendor software with AI — edges first, systems of record stay bought",
+              minutes: 6,
+              synopsis: "IncQuery/Third Bridge research (December 3, 2026; 300 senior decision-makers, 112 replacement cases) finds 21% of companies replaced vendor software at least in part with AI-built alternatives. Reporting/dashboards were rebuilt in 79% of cases vs 39% for core databases/master data; customization gaps (56%) drove more replacements than cost (38%); category spending fell in 63% of cases, rose in 27%, and figures may exclude internal build and token costs.",
+              why: "Leverage in vendor negotiations and a build-vs-buy test in one — rebuild the frustrating, poorly integrated edges; keep systems of record with data gravity. Price maintenance and tokens before claiming the saving.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "GlobeNewswire / IncQuery",
+                  url: "https://www.globenewswire.com/news-release/2026/12/03/3414786/0/en/saaspocalypse-meets-reality-as-ai-unbundles-enterprise-software-one-component-at-a-time.html"
+                }
+              ]
+            },
+            {
+              headline: "GitHub Copilot code review is a committee: 3–8 independent reviewers across model families beat one bigger reviewer",
+              minutes: 12,
+              synopsis: "GitHub's November 30, 2026 engineering post details rebuilt Lite/Balanced tiers and a Max tier running 3–8 independent reviewers across model families, reconciled by voting or an aggregation agent that re-checks findings against the code. Mixing two frontier models at $3/PR caught 66.2% of critical bugs on ReviewBench vs 61.3% best single-model; Max reaches ~67% estimated recall at ~$7.90 median cost and 12-minute median duration, Balanced has the best precision (75%). Metrics are vendor-reported and partly agent-graded.",
+              why: "Independent reviewers with different blind spots beat one bigger reviewer, and verified aggregation keeps false positives from killing trust. Tier review effort by risk.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "WindowsForum",
+                  url: "https://windowsforum.com/news/github-copilot-code-review-uses-multiple-ai-agents-lite-balanced-and-max-compared.455108/"
+                }
+              ]
+            },
+            {
+              headline: "How Ramp builds with AI: Inspect in ~74% of merged PRs, reviewer agents debate the author agent, routing and flex tiers cut cost",
+              minutes: 9,
+              synopsis: "The Pragmatic Engineer podcast (December 2, 2026) with Ramp CTO Rahul Sengottuvelu and Head of Applied AI Veeral Patel: Inspect coding harness involved in ~74% of merged PRs, CTO merges 100–300 PRs/month, new engineers start in the cloud environment with no local setup. Review Buddy debates the author agent, Stamp Buddy decides if a human reviewer is needed, frontend fixes ship with before/after video; model routing, off-peak flex tiers at roughly half price, and no fine-tuning (obsoleted by each model release) control cost.",
+              why: "A regulated finance company whose advantage is boring infrastructure — sandboxes, tests, telemetry, routing, review — built before agents scaled. That sequence is the borrowable part.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "The Pragmatic Engineer",
+                  url: "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Agentic Engineering: 5 Terms Every AI Developer Should Know\": prompt, context, harness, loop, graph, software factory",
+              minutes: 11,
+              synopsis: "IBM Technology's Cedric Clyburn separates prompt engineering from context engineering (managing everything the model sees), harness engineering (runtime that executes and verifies actions), loop engineering (autonomous triggers), graph engineering (parallel multi-agent workflows) and software factories (task-specific agents across the SDLC with isolation, identity and observability).",
+              why: "Shared vocabulary is a management tool — when an agent fails, the five terms say where to look instead of blaming the model for everything.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "IBM Technology on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=SIZsFGvtClM"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Thursday, December 3, 2026",
           iso: "2026-12-03",
           audio: [
