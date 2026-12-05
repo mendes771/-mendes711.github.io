@@ -511,6 +511,142 @@
     <script>
       var EDITIONS = [
         {
+          date: "Saturday, December 5, 2026",
+          iso: "2026-12-05",
+          audio: [
+            {
+              label: "Listen to this edition · 11:12",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-05.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Big Six put cybersecurity atop 2027 tech budgets — Scotiabank ~$6B tech spend, 10–15% for cyber; RBC auditing providers, AI loan exposure ~1–1.5%",
+              minutes: 7,
+              synopsis: "Executives at four of Canada's Big Six addressed cybersecurity on Q4 earnings calls as AI raises the stakes. Scotiabank expects nearly $6 billion of technology spending in fiscal 2027 with 10–15% earmarked for cybersecurity, and its CEO called cybersecurity the top risk, worrying about operators outside the regulatory perimeter. RBC is auditing service providers and using advanced AI models to detect and fix breaches; RBC's AI ecosystem exposure is under 1.5% of loans, TD's 1%, and how banks will measure AI returns remains unclear.",
+              why: "The peer signal for 2027 planning is security spend justified at earnings-call level with percentages attached — the control budget that makes the AI ambition survivable.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Wisevoter",
+                  url: "https://wisevoter.com/world/ca/2026/12/04/big-six-banks-boost-cybersecurity-spending"
+                },
+                {
+                  name: "Wealth Professional",
+                  url: "https://www.wealthprofessional.ca/news/industry-news/big-bank-wealth-assets-offset-softer-trading-revenue/394167"
+                }
+              ]
+            },
+            {
+              headline: "BankGateBench: best model solves only 46.6% of banking escalation sets — misses 26.7% of required approvals or over-escalates 25.5%",
+              minutes: 25,
+              synopsis: "BankGateBench translates regulation and policy clauses into executable rules and tests whether an agent knows when a single proposed banking action needs human approval: 558 synthetic scenarios in 83 perturbation sets, 65 applicable rules plus 39 non-applicable EU/UK distractors, a set solved only if every near-identical variant is judged correctly. The best of three models solved 46.6% of sets despite ~79.7% individual accuracy; one strong model missed 26.7% of actions requiring approval, another escalated 25.5% that could proceed.",
+              why: "Consistency across boundary cases, not average accuracy, is the deployment bar — deterministic rules should decide gate or go, because a human cannot stop an action the agent never surfaces.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "arXiv",
+                  url: "https://arxiv.org/abs/2612.04538v1"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Azure APIM (9.8) and PingIDM (9.3) on CISA KEV due Dec 7; TeamCity build-agent takeover exploited within a day",
+              minutes: 28,
+              synopsis: "On December 4 CISA added three flaws to Known Exploited Vulnerabilities with a December 7 federal deadline. CVE-2026-139934 (9.8) in Azure API Management Classic tiers let an unauthenticated attacker run admin operations and read stored secrets; Microsoft fixed the platform November 19, but exposed secrets stay valid until rotated. PingIDM CVE-2026-80325/-80326 (9.3 each) need upgrade plus the advisory's configuration change, and TeamCity On-Premises CVE-2026-136858 (9.1) build-agent impersonation saw exploitation attempts within a day of disclosure.",
+              why: "Identity servers, API gateways and build agents are where one flaw becomes everyone's flaw — use the Monday deadline as a forcing date: version, patch date, which secrets were rotated.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Carthage Electronics",
+                  url: "https://carthageelectronics.com/december-4-2026-cve-threat-brief/"
+                }
+              ]
+            },
+            {
+              headline: "Core banking modernisation tops 2027 priorities at 57%, ahead of AI automation — security/fraud is the single top initiative",
+              minutes: 4,
+              synopsis: "Mambu's Noise vs. Signal research (300 decision-makers) ranks core banking modernisation the trend most demanding action in 2027 at 57%, ahead of technology/data control (54%) and AI automation of internal operations and fraud (53%). For a single priority initiative, security and fraud prevention came first (19%), internal AI/automation second (16%), customer-facing AI third (12%); about 40% of capabilities are expected to need fundamental redesign within five years.",
+              why: "AI value lands on foundations — core, data control, security. Modernisation is not the alternative to the AI agenda; it is its first line.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CFOtech Asia",
+                  url: "https://cfotech.asia/story/core-banking-modernisation-tops-2027-fintech-priorities"
+                }
+              ]
+            },
+            {
+              headline: "Salesforce ships Agent Identity and Agent Memory — distinct agent identities, scoped access, governed shared memory",
+              minutes: 6,
+              synopsis: "Salesforce launched Agent Identity, giving each AI agent a distinct identity with Scoped Access permissions limiting it to approved data and actions, and Agent Memory, shared governed cross-agent memory built on Data 360. Agent Memory is generally available now; Agent Identity and Scoped Access reach general availability December 8, 2026.",
+              why: "Who the agent is, what it may touch, and what it may remember are becoming shipped product features — the three-question governance checklist whatever platform wins.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "AI Agent Update",
+                  url: "https://aiagentupdate.com/post/salesforce-agent-identity-2026-12-04"
+                }
+              ]
+            },
+            {
+              headline: "Cognition raises $3B+ at $78B valuation — Devin merged PRs up 95%, security now ~20% of sessions",
+              minutes: 3,
+              synopsis: "Cognition raised more than $3 billion on December 4 at a $78 billion valuation, up from $48 billion in September. It reports annualized revenue run rate over $1.4 billion and daily merged Devin pull requests up 95% since September (company-reported, unaudited); capital targets collaborative agent engineering teams and software security, with about 20% of Devin sessions involving security work.",
+              why: "The category's growth story is as much vulnerability-finding as code-writing — interrogate the merged-PR metric: merged by whom, reviewed how, what escaped.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "NewsAffinity",
+                  url: "https://newsaffinity.com/ai-coding-startup-cognition-raises-more-than-3-billion-at-78-billion-valuation/"
+                }
+              ]
+            },
+            {
+              headline: "MiniMax M4: 2.74T-parameter open-weight model, weights still pending — $0.80/$3.10 API pricing, strong self-reported finance scores",
+              minutes: 6,
+              synopsis: "MiniMax released M4, a 2.74-trillion-parameter mixture-of-experts model (66B active per token, 1M-token context), billed as open-weight but with weights not yet released and no license posted. API pricing is $0.80 per million input tokens and $3.10 output, with self-reported best open-weight scores on 27 of 30 benchmarks and a serving design aimed at memory-constrained accelerators.",
+              why: "Treat benchmarks as vendor claims until weights and license land, but price and hardware independence are real signals that strengthen the hand in model-pricing negotiations.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "MarkTechPost",
+                  url: "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Building Agents Is Trivial Now, Context Is the Next Frontier\": the context engine, not the agent, is the hard part",
+              minutes: 13,
+              synopsis: "Jeff Ng (Unblocked) shows a demo agent recommending re-enabling a dispatch change that had caused an outage days earlier, because the Slack thread and postmortem were outside its context. His fix is a context engine between agent and company systems — permission-scoped, conflict-resolving, returning synthesized understanding instead of raw search results — plus persisted run state and sandboxed execution.",
+              why: "Engineers are currently the context layer; background agents remove that human, so decision history must be engineered in or errors go silent.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "AI Engineer on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=HvMyYLTfvhg"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Friday, December 4, 2026",
           iso: "2026-12-04",
           audio: [
