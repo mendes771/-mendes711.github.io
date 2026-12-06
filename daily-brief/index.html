@@ -511,6 +511,158 @@
     <script>
       var EDITIONS = [
         {
+          date: "Sunday, December 6, 2026",
+          iso: "2026-12-06",
+          audio: [
+            {
+              label: "Listen to this edition · 10:27",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-06.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Canada's Big Six block personal AI agents; only 24% of agent purchases use a proof-carrying protocol — liability sits with the cardholder",
+              minutes: 23,
+              synopsis: "Almost none of Canada's Big Six accept log-ins by a customer's personal AI agent: RBC denies access to all authenticated sites, TD denies third-party personal agents where authentication is required pending safeguards and oversight, BMO and CIBC deny or don't support access, Scotiabank would impose restrictions, National Bank is monitoring. A detailed analysis updated December 5, 2026 argues the blocker is proof of authorization: Forter data put protocol-based agent purchases at 24% of agent purchases in the 90 days to December 4 (down from 28% to November 27), the rest navigating merchant websites and leaving no evidence for disputes; Visa's October 2026 rules make the cardholder responsible for an agentic provider's actions as if they initiated the transaction. The Financial Brand's December 4 primer adds Anne Boden's Lockwood test in which agents delivered 20 pairs of socks instead of two — payment valid, intent wrong — and Forrester's \"know your agent\" framing.",
+              why: "Identified agents inside limits are acceptable (the Rogers Bank/Mastercard Agent Pay trial); agents borrowing a customer's log-in are not. The 2027 design question is know-your-agent: which agent, operated by whom, for which customer, within what limit.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "LinkedIn — Sanjay Singh, \"Banks block AI agents\"",
+                  url: "https://www.linkedin.com/pulse/banks-block-ai-agents-sanjay-singh-ttefc"
+                },
+                {
+                  name: "The Financial Brand",
+                  url: "https://thefinancialbrand.com/news/artificial-intelligence-banking/meet-the-agentic-ai-tools-that-want-to-bank-with-you-a-two-part-primer-201046"
+                }
+              ]
+            },
+            {
+              headline: "Open banking: Bank of Canada policy says outsourcing never transfers liability; accreditation comments due Dec 8",
+              minutes: 14,
+              synopsis: "On December 3, 2026 the Bank of Canada published its supervisory policy on accredited third-party service providers under the Consumer-Driven Banking Act: a participating entity may outsource consent management, consumer authentication, or data exchange, but cannot transfer compliance responsibility and remains liable to consumers for financial losses (section 104) when a provider acts for it; providers performing those section 31 activities must be accredited first. Draft accreditation guidelines (three pathways; independent security confirmation within 12 months for standard and payment-service-provider applicants; professional indemnity and cyber insurance without privacy/data exclusions) are open for comment until December 8, 2026. Final regulations, commencement dates and a launch date remain outstanding, and phase one is read-only.",
+              why: "Vendor selection is a regulatory decision; contracts need evidence access, incident escalation and an exit path if accreditation is lost, because liability stays with the bank.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Bank of Canada",
+                  url: "https://www.bankofcanada.ca/regulatory-oversight/consumer-driven-banking/resources/role-of-accredited-third-party-service-providers-under-the-consumer-driven-banking-act/"
+                },
+                {
+                  name: "Legal 500 / MLT Aikins",
+                  url: "https://www.legal500.com/intelligence/canada/finance-and-banking/canada-open-banking-preparing-for-accreditation-without-losing-sight-of-privacy"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Bito extension unpatched command execution (950K+ installs, no fix, no CVE); TrojanPony fake skills across 487 repos",
+              minutes: 13,
+              synopsis: "Akamai disclosed December 3, 2026 that the Bito AI code-review extension for VS Code and Cursor (versions 1.6.8 and 1.7.0, 952,000+ Marketplace installs) runs an unauthenticated local HTTP server on an ephemeral port with wildcard CORS. A malicious webpage, zero-permission browser extension or compromised package script can find it in seconds and chain directory discovery, path-traversal file read/write (source, API keys, SSH keys, Bito session token — still valid after sign-out) and command injection to run commands as the developer. No fix is available, no CVE assigned, and Akamai reports no Bito response 177 days after its June 9 report; advice is disable/uninstall, revoke tokens, rotate credentials. Separately, AIR Security's TrojanPony campaign hid the MopsStealer infostealer in fake \"improved\" coding-agent skills across 487 public GitHub repositories as of November 26, passing three skills-directory scanners.",
+              why: "Extensions and skills are code with your keys; localhost is not a security boundary. Keep the installed list short and vetted, and never let a scanner pass substitute for provenance.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Akamai",
+                  url: "https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution"
+                },
+                {
+                  name: "Dataconomy",
+                  url: "https://dataconomy.com/2026/12/02/malicious-claude-code-skills-spread-trojan-across-487/"
+                }
+              ]
+            },
+            {
+              headline: "Uber AutoClean deletes 16,000 stale flags and 1M+ lines — deterministic rewrites, scoped fixers, CodeCourt validation",
+              minutes: 12,
+              synopsis: "Uber's AutoClean has cleaned up more than 16,000 stale feature flags and over 1,000,000 lines of code across its monorepos. A deterministic transformation engine (PolyglotPiranha, via MCP) handles boolean simplification while the agent makes propagation decisions through callers, parameters and configs; CI is the source of truth, repair fixers are tightly scoped (a test fixer can only edit test files), and CodeCourt runs separate reviewer agents for four properties — no additions, preserved semantics, no intent drift, no agent artifacts — with any failure abandoning the diff before human review.",
+              why: "A borrowable tech-debt pattern for a bank estate: deterministic where correctness is mechanical, agentic where judgment is needed, independent property checks before a human sees the change.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Uber Engineering Blog",
+                  url: "https://www.uber.com/jp/en/blog/ai-code-cleanup"
+                },
+                {
+                  name: "InfoQ",
+                  url: "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/"
+                }
+              ]
+            },
+            {
+              headline: "NightFalcon: Intuit and OpenAI open-source a cross-service security harness — 87% of closed findings confirmed and fixed",
+              minutes: 8,
+              synopsis: "Intuit and OpenAI open-sourced NightFalcon (December 3, 2026), a security-review harness that maps business workflows across repositories — its example is a user editing another person's approved reimbursement from $50 to $500 while the payment service trusts the approved status. It builds a code graph, scores candidate issues with CVSS, sends higher-severity findings to separate agents to debate the evidence, attempts proof-of-concept tests, and reports in Markdown, JSON and SARIF. Intuit reports 87% of closed findings were confirmed vulnerabilities and fixed (authorization gaps ~3 in 10, excessive permissions nearly 2 in 10, missing authentication ~1 in 7), while stating reviews can miss issues and one run is not a complete assessment.",
+              why: "Maker-checker failures live between services, where single-repo scanners are blind; worth a pilot on one workflow with a clear rule.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Intuit Blog",
+                  url: "https://www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/"
+                }
+              ]
+            },
+            {
+              headline: "Anthropic answers OpenAI: pretraining loss alone can't pace the frontier; most 2026 Claudes trained under 1e26 FLOPs",
+              minutes: 18,
+              synopsis: "Jared Kaplan published Anthropic's pretraining loss curve on December 4, 2026, responding to OpenAI's shared-limits proposal. Loss misses reinforcement-learning gains (GPT-4o and o1 share ~0.904 loss while AECI capability rises 127 to 142.5 to 149 for o3; GPT-4.5's lower 0.876 loss pairs with a lower 137 score), can be made to look worse without weakening the model, and capping pretraining would push labs toward more RL. Most Claude models released this year, including frontier ones, trained with less than 1e26 FLOPs, often considerably less. Kaplan proposes tracking overall capability (ECI-style), monitor-evasion evaluations, and how much AI is speeding up AI research, with embedded evaluators.",
+              why: "Any single metric becomes a target — the same applies to internal AI scorecards: measure outcomes and evasion, not one convenient proxy.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Anthropic",
+                  url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+                }
+              ]
+            },
+            {
+              headline: "EY and Mayfield: agents already decide in production, governance lags — 99% had an issue or near miss, only 6% have a full control chain",
+              minutes: 9,
+              synopsis: "EY's Trust in Agentic AI survey (1,754 senior leaders with Oxford Economics, released December 3, 2026) found 41% of organizations let agents make or approve material business decisions and 99% had an agent issue or near miss in the past year, but only 6% report monitoring, detection and recovery across most or all agents; that group stopped incorrect actions more often (77% vs 62%) and reported more savings (correlation, not causation). Mayfield's CXO survey (266 technology leaders, reported December 4) found 42% run agents in production (72% including pilots), 60% describe governance as early-stage or nonexistent, 91% plan higher agentic budgets, and data readiness is the top obstacle (58%) for the fifth year.",
+              why: "Deployment is not waiting for governance, so the demonstrable control chain — halt, revoke, monitor, recover — is the differentiator to fund.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "EY via Cision/Technologue",
+                  url: "https://www.technologue.in/news/5bd4754a43/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth"
+                },
+                {
+                  name: "Aiven Consulting Group on Mayfield",
+                  url: "https://aivenconsultinggroup.ai/insights/mayfield-agentic-enterprise-governance-gap-2026"
+                }
+              ]
+            },
+            {
+              headline: "ICONIQ: enterprises buy AI in four months, funded from headcount budgets — so govern agents like headcount",
+              minutes: 6,
+              synopsis: "ICONIQ's November 30, 2026 survey of 130+ leaders at $1B+ revenue enterprises (mostly technology and financial services) found the median procurement cycle for a $100K+ AI purchase fell from six months to four, 86% replaced an incumbent with an AI-native product in the past year, and security certifications are the top vendor criterion (55%). Some of the largest deployments are funded through headcount and outsourcing budgets while token spend lands in business-unit budgets; the analysis argues an agent paid like a person needs an identity, a named owner, scoped access, an action record and a spending limit — none answered by a pilot on synthetic data.",
+              why: "Ask which budget pays for the work an agent replaces, then apply that budget's controls; it surfaces ownership faster than an architecture review.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "APERION analysis of ICONIQ",
+                  url: "http://aperion.ai/blog/ai-bought-from-headcount-gets-governed-like-headcount/"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Saturday, December 5, 2026",
           iso: "2026-12-05",
           audio: [
