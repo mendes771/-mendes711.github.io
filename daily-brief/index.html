@@ -511,6 +511,142 @@
     <script>
       var EDITIONS = [
         {
+          date: "Monday, December 7, 2026",
+          iso: "2026-12-07",
+          audio: [
+            {
+              label: "Listen to this edition · 9:07",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-07.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Interac discloses AI-assisted breach of back-office reporting tools — debit, e-Transfer and Real-Time Rail unaffected",
+              minutes: 4,
+              synopsis: "Interac said December 5, 2026 that on November 23 an unauthorized party using AI-assisted methods accessed non-critical administrative reporting tools used by some financial institutions for routine back-office reporting, contained within 24 hours of detection as confirmed by an independent firm. Interac Debit, e-Transfer, Interac Verified, Konek, Interac Direct, financial institution systems and the Real-Time Rail were not affected. Information accessed relates to fewer than 3,600 financial institution customers and fewer than 4,300 employees: basic contact details plus limited payment card numbers not linked to names and without data needed to make a payment.",
+              why: "The weak surface was the reporting tool beside the rail, not the rail. Inventory administrative tools and hold them to customer-facing standards for authentication, logging and data minimization.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Interac Corp.",
+                  url: "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/"
+                },
+                {
+                  name: "CyberPresso",
+                  url: "https://cyberpresso.com/blog/interac-ai-assisted-attack-back-office-reporting-tools"
+                }
+              ]
+            },
+            {
+              headline: "National Bank: AI is a complement, not an advantage — defence first, governance framework still rolling out",
+              minutes: 30,
+              synopsis: "Presenting its plan to fiscal 2029 on December 4, 2026, National Bank CEO Laurent Ferreira said AI's first priority is protecting the bank against cyber and fraud threats, advisory roles will not be replaced by an AI-generated script, and AI is a complement rather than a competitive advantage; Julie Lévesque said the bank will partner, buy or build rather than outspend AI labs, targeting routine operations and contact-centre work within C$300–350M of cost savings by fiscal 2029. The 2026 annual report the same day says an AI governance framework is rolling out — inventory, classification and assessment of AI initiatives, specific governance for agentic AI, risk-proportionate oversight — ahead of OSFI Guideline E-23 taking effect May 2027.",
+              why: "Defence first, advisers augmented, and a regulator-ready AI inventory is a defensible sequence against value-target headlines.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BankingNewsAI",
+                  url: "https://www.bankingnewsai.com/banks/national-bank-of-canada"
+                }
+              ]
+            },
+            {
+              headline: "HSBC pauses non-mandatory tech change through year-end, redirects all technology effort to cyber-resilience",
+              minutes: 2,
+              synopsis: "HSBC group CIO Stuart Riley told staff the bank is redirecting all technology effort for the remainder of 2026 to cyber-resilience, pausing non-mandatory changes by agreement with its operating committee; the move is precautionary, not a response to a specific incident. It follows NCSC warnings on frontier models' offensive cyber capability and comes as the Bank of England plans a December cross-authority exercise on concurrent AI-enabled cyber incidents.",
+              why: "A change freeze is a capacity decision partners understand; ring-fencing a sprint for patching, key rotation and recovery rehearsals — naming what it displaces — is the borrowable version.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "DIGIT",
+                  url: "https://www.digit.fyi/hsbc-puts-entire-tech-workforce-on-cyber-defence-duty/"
+                }
+              ]
+            },
+            {
+              headline: "Truist writes customer AI agents into its banking agreement: approved method only, and none is approved yet",
+              minutes: 3,
+              synopsis: "Truist's online and mobile banking agreement, effective January 14, 2027, adds a Customer AI Agents section (and a Client AI Agents section for business): agents may access accounts or use customer credentials only through an Approved Method Truist designates in writing, and no AI agent or third-party platform is an Approved Method at this time. Truist may block an agent or refuse instructions it believes an agent submitted, and may treat an agent's instructions as authorized by the customer, subject to applicable law, until credentials change or authorization is revoked.",
+              why: "The forming contract pattern is a named approved channel, a right to refuse, and liability following the credential; designing that channel with agent identity and limits is the product work inside the clause.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Truist",
+                  url: "https://www.truist.com/digital-banking/service-agreement-updates"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: decoy LLM servers drew 426,832 requests in four weeks — recon, secret-hunting and MCP probing",
+              minutes: 5,
+              synopsis: "Vectoral's 14 decoy LiteLLM, Ollama and vLLM servers, made to look misconfigured for free inference, took 426,832 requests from 11,312 addresses in four weeks, the first malicious request within five hours. Inventory and recon was 76.5% of requests, secret and config hunting 7.5%, exploits aimed at other software 6.4%, unauthorized model use 5.8%, and 2,161 requests probed for internal MCP tool servers; some callers tried to create models from system files or swap the served model.",
+              why: "An unauthenticated model endpoint is found within minutes and the prize is keys and tool access; scan your estate for listening model ports as an attacker would.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Vectoral",
+                  url: "https://vectoral.com/blog/llm-honeypot-network"
+                }
+              ]
+            },
+            {
+              headline: "SQLite's last fully human-written release: Hipp's team answers the AI bug flood with supervised, sandboxed agents",
+              minutes: 28,
+              synopsis: "D. Richard Hipp says SQLite 3.54.1 was 100% human written and the last release of its kind. Machine-written bug reports surged from mid-October against a team used to three or four a day, some days over forty; the team now uses tightly supervised agents on disposable isolated servers to propose patches and tests, with humans reviewing everything and doing every check-in, after finding unsupervised agents did not work out well. The project assumes agent-written code is public domain, untested legal ground.",
+              why: "Exhaustive tests first, agents supervised and sandboxed, a named human accountable for every commit — a model for adoption under load.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Bruce Li",
+                  url: "https://zbruceli.org/blog/sqlite-hipp-2050/"
+                }
+              ]
+            },
+            {
+              headline: "Anything shuts down its AI app builder a year after a $100M valuation — hosting ends January 4",
+              minutes: 3,
+              synopsis: "Anything, which raised $11M at a $100M valuation just over a year ago and claims 1.5 million builders, told users over the weekend it will no longer be an AI app builder: editor disabled December 11, 2026, hosting discontinued January 4, 2027, projects permanently deleted after March 4 unless exported or migrated (Replit recommended, ZIP export available). Its Skydive agent platform winds down January 4 as well; no reason was given.",
+              why: "Vendor-exit risk with about a month of hosting notice; require tested code and data export from any AI builder and keep the system of record under your control.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "TechCrunch",
+                  url: "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+                }
+              ]
+            },
+            {
+              headline: "F5 to acquire Zenity for ~$700M — agent inventory and intent-based control become a platform category",
+              minutes: 9,
+              synopsis: "F5 announced December 3, 2026 its intent to acquire Zenity for approximately $700M plus retention equity, closing expected in its second fiscal quarter of 2027 subject to approvals. Zenity maps an enterprise's agents, learns what each is meant to do and can reach, and enforces boundaries across SaaS, endpoints and cloud; F5 will integrate it into one AI security platform covering users, models, agents, apps and APIs, arguing permission is not intent. F5 cited an April 2026 Cloud Security Alliance survey in which 47% of organizations reported an AI agent security incident in the past year.",
+              why: "If you cannot list your agents and their reach today, that inventory is the first purchase, whoever sells it.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "F5",
+                  url: "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Sunday, December 6, 2026",
           iso: "2026-12-06",
           audio: [
