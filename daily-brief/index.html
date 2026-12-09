@@ -511,6 +511,169 @@
     <script>
       var EDITIONS = [
         {
+          date: "Wednesday, December 9, 2026",
+          iso: "2026-12-09",
+          audio: [
+            {
+              label: "Listen to this edition · 8:53",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-09.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "California and New York question bank terms putting AI-agent losses on customers",
+              minutes: 9,
+              synopsis: "California's Rohit Chopra told Reuters his office is monitoring revised agreements at Wells Fargo, JPMorganChase, Bank of America and Citi, warning terms may overstate banks' authority to shift agent losses; New York DFS asked how agents ensure only authorized actions, responses due Feb 16, 2027. Regulation E limits consumer liability and generally bars waiving protections; delegated access for agents is unsettled.",
+              why: "The contract is the first word, not the last — disputes turn on the record of permissions, actions and revocation.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "PYMNTS",
+                  url: "https://www.pymnts.com/legal/2026/california-scrutinizes-bank-terms-that-put-ai-agent-losses-on-customers/"
+                },
+                {
+                  name: "WAYLOCK on Medium",
+                  url: "https://medium.com/@waylockhq/your-bank-says-your-ai-agents-mistakes-are-yours-regulators-just-started-asking-why-72ff48a75815"
+                }
+              ]
+            },
+            {
+              headline: "Axos runs its AML program on Sphinx's agentic platform, vendor says",
+              minutes: 6,
+              synopsis: "Sphinx said Dec 8 Axos retired its legacy AML monitoring and case-management system and runs every transaction-monitoring alert on its agentic platform, after evaluating 16 vendors and parallel-testing each workflow; Axos has not published its own statement.",
+              why: "Parallel-run each workflow against the system of record; retire the old one only when the agent matches it alert for alert.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BankingNewsAI",
+                  url: "https://www.bankingnewsai.com/ai-agents-in-banking/2026-q4"
+                }
+              ]
+            },
+            {
+              headline: "Patch Tuesday fixes 1,329 flaws; NemesIIS .NET RCE (9.8) exploited",
+              minutes: 10,
+              synopsis: "Microsoft's Dec 8 release fixes 1,329 vulnerabilities, over 100 critical. CVE-2026-142748 lets one unauthenticated request run code on IIS with ASP.NET Framework; exploitation recorded; fix needs a restart. Exchange OWA zero-day still unpatched; Azure APIM secrets exposed before Nov 19 work until rotated.",
+              why: "Patch internet-facing IIS first and restart, rotate APIM secrets, confirm Exchange mitigation applied everywhere.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "SOCRadar via malware.news",
+                  url: "https://malware.news/t/december-2026-patch-tuesday-1-329-flaws-exchange-zero-day-still-open/128090"
+                }
+              ]
+            },
+            {
+              headline: "Models found P-256 weaknesses; Chrome distrusts P-256 CA keys Mar 15, 2027",
+              minutes: 11,
+              synopsis: "OpenAI and Anthropic confirmed unreleased models found mathematical weaknesses in P-256 cryptography; Chrome stops trusting P-256 CA keys Mar 15, 2027, Microsoft removes P-256 roots in February, both labs pulled post-quantum migration into H1 2027. Anthropic's Dec 8 policy bars using Claude to develop crypto attacks.",
+              why: "Inventory P-256 certificates and keys now — browser trust deadlines set the migration date.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Pivot News",
+                  url: "https://pivotnews.ai/security/openai-and-anthropic-say-their-ai-models-found-weaknesses"
+                },
+                {
+                  name: "On The Wire",
+                  url: "https://onthewire.ai/article/daily-update-9-december-2026-anthropic-says-its-usage-policy-now-prohibits-using"
+                }
+              ]
+            },
+            {
+              headline: "EY: security over speed; NewCore: confidence outruns agent control",
+              minutes: 9,
+              synopsis: "EY's Dec 8 survey of 504 US leaders: 69% prioritize security over time-to-market, 85% call single-vendor reliance a significant risk. NewCore: 61% confident they could inventory every agent, yet 60% of those found an unapproved agent in the past year and only 35% can shut one down in a single action.",
+              why: "Confidence is not control — named owner per agent, task-scoped permissions, one off switch.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "EY",
+                  url: "https://www.ey.com/en_us/newsroom/2026/12/ey-survey-c-suites-prioritize-ai-trust-and-data-control-over-deployment-speed"
+                },
+                {
+                  name: "NewCore via PR Newswire",
+                  url: "https://en.prnasia.com/story/archive/5113905_AE13905_0"
+                }
+              ]
+            },
+            {
+              headline: "Gartner: 35% locked in the AI pilot phase",
+              minutes: 6,
+              synopsis: "Gartner's Dec 8 survey of 298 infrastructure and operations leaders finds 35% restrict AI to a few production areas and 31% cite inability to show measurable value as the main scaling barrier; Gartner calls it an operating model problem, not an AI problem.",
+              why: "Count production areas and find the approval bottleneck — the constraint is decision rights.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "O-Pro summarizing Gartner",
+                  url: "https://www.o-pro.online/2026/12/gartner-35-of-organizations-are-stuck.html"
+                }
+              ]
+            },
+            {
+              headline: "Obin raises $28M for governed finance agents — model reads, compiler decides",
+              minutes: 4,
+              synopsis: "Obin's $28M Series A ($35M total, New York Life strategic) scales agents run under institutional controls: experts encode policies, agents are evaluated against contracts and past decisions pre-production, and a language model reads documents while a financial compiler determines the number.",
+              why: "Separating reading from deciding is a pattern for any defensible-number workflow.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Unite.AI",
+                  url: "https://www.unite.ai/obin-raises-28m-series-a-to-scale-governed-ai-agents-in-finance/"
+                }
+              ]
+            },
+            {
+              headline: "Digits' ledger-native agents hit 97.8%; Brex acquires Logic",
+              minutes: 7,
+              synopsis: "Digits' agents run classification, payroll, accruals and month-end close inside the ledger, at 97.8% categorization accuracy vs 79.5% for standalone models. Brex will acquire Logic for auditable finance agents after cutting its own close from 8 days to 1.5.",
+              why: "Agents inside the system of record beat agents copying data out of it.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "FF News",
+                  url: "https://ffnews.com/news/digits-launches-the-first-ledger-harnessed-agents-for-smb-accounting-955f150b"
+                },
+                {
+                  name: "Unite.AI",
+                  url: "https://www.unite.ai/brex-to-acquire-logic-to-build-auditable-ai-agents-for-finance/"
+                }
+              ]
+            },
+            {
+              headline: "AI code editors split six ways; Cursor rebrands as Grok Build",
+              minutes: 20,
+              synopsis: "A Dec 9 comparison of Cursor/Grok Build, Copilot, Zed, Windsurf/Devin Desktop, Antigravity and Kiro finds vendors selling agent platforms priced free to $200/month, metered as credits, quotas or bring-your-own-key.",
+              why: "The question is which billing meter, agent surface and vendor risk the team can live with.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Tech Insider",
+                  url: "https://tech-insider.org/ai-code-editors-compared-cursor-copilot-zed-antigravity-kiro-devin/"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Tuesday, December 8, 2026",
           iso: "2026-12-08",
           audio: [
