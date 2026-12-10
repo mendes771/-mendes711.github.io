@@ -511,6 +511,142 @@
     <script>
       var EDITIONS = [
         {
+          date: "Thursday, December 10, 2026",
+          iso: "2026-12-10",
+          audio: [
+            {
+              label: "Listen to this edition · 8:53",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-10.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Financial firms put agents into core operations — Rocket's mortgage exceptions need two reviewers, Schwab advisers manage hundreds of billions via MCP",
+              minutes: 4,
+              synopsis: "At The AI Summit New York (reported Dec 9, 2026), Rocket Mortgage described a multi-agent mortgage-exception workflow — call monitoring, information gathering and ticket creation, report and recommendation — with employees making the final decision; 200+ employees built 192 agents, 80 in production, each needing two reviewers enforced by its Catalyst platform. Charles Schwab's MCP integration, launched late October, already helps advisers manage several hundred billion dollars in assets, and Citi warned against automating isolated tasks instead of the full value stream.",
+              why: "Two-reviewer promotion enforced by the platform, and measuring the end-to-end workflow rather than the automated task, are controls worth copying.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "TechTarget",
+                  url: "https://www.techtarget.com/news/financial-firms-put-ai-agents-to-work-on-core-operations/876916/"
+                }
+              ]
+            },
+            {
+              headline: "Starling's 17-second transaction investigator; AXA tests a supervisor model; BBVA and SMBC set agent testing standards",
+              minutes: 7,
+              synopsis: "QA Financial's December 2026 banking roundup reports Starling Bank's core-platform AI investigator examines a transaction-monitoring alert, records findings and decides in 17 seconds, without yet detailing which alerts or when an analyst must approve. AXA is developing a supervisor model checking other agents, with authority tied to task risk and performance; BBVA unveiled The Frame defining agent permissions and human intervention points ahead of 2027 rollouts, and SMBC is building shared evaluation criteria and test datasets with Citadel AI.",
+              why: "The test that matters is reconstruction — can a second investigator rebuild what the agent saw, why it closed the alert, and where a human should have stepped in?",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "QA Financial",
+                  url: "https://qa-financial.com/deutsche-bank-axa-and-starling-decembers-banking-qa-roundup/"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: NemesIIS exploited within hours, CISA KEV due Dec 12, machine keys stolen; FortiManager auth bypass actively exploited",
+              minutes: 14,
+              synopsis: "CVE-2026-142748 (NemesIIS, CVSS 9.8) in ASP.NET Framework was exploited Dec 9, 2026, within hours of disclosure; CISA added it to Known Exploited Vulnerabilities with a Dec 12 due date, and Huntress counted 1,579 affected servers across about 1,437 organizations by that evening, with stolen ASP.NET machine keys, web shells and cryptominers that survive patching. Fortinet warned Dec 9 that CVE-2026-147577 (CVSS 9.8), a FortiManager/FortiAnalyzer authentication bypass granting control over managed firewall fleets, is actively exploited; fixes are out, with trusted-host restrictions as the interim step.",
+              why: "Patch and restart internet-facing IIS, then hunt and rotate machine keys where compromise is possible; treat FortiManager as an emergency change.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Kurums",
+                  url: "https://kurums.com/microsoft-nemesiis-cve-2026-142748-exploited-hours-after-disclosure-cios-cisos/"
+                },
+                {
+                  name: "SecurityOnline",
+                  url: "https://securityonline.info/cve-2026-147577-fortinet-fortimanager-rce-exploited/"
+                }
+              ]
+            },
+            {
+              headline: "Google's Gemini agent goes global reselling Claude, OpenAI next — lock-in moves to the control plane",
+              minutes: 9,
+              synopsis: "Google rolled its Gemini agent out globally Dec 9, 2026; administrators can opt in to Anthropic's Claude Opus 5.5 and Sonnet 5.5 inside it, with OpenAI models due in preview the following week. Team minis get verified corporate identities with zero default access to private files, tasks run in ephemeral sandboxes, and governance includes an agent registry, named human owners and approval before sensitive actions; Google published no price for outside models and its no-training commitment does not spell out terms for prompts routed to Anthropic or OpenAI.",
+              why: "Whoever issues agent identities, holds permissions and sends the bill is the hard vendor to leave — get per-model pricing and data terms in writing before opting in.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "DrafterDaily",
+                  url: "https://drafterdaily.com/gemini-agent-claude-opus-5-5-admin-opt-in-openai-preview-control-plane-not-model-2026"
+                }
+              ]
+            },
+            {
+              headline: "Workload Authorization Grant: every agent gets its own short-lived credential — Anthropic, OpenAI, Okta co-author the draft",
+              minutes: 11,
+              synopsis: "The Workload Authorization Grant (WAG), co-authored by engineers at Anthropic, OpenAI, Okta, Defakto and Ping Identity, gives each autonomous agent a short-lived scoped token under its own never-reassigned identity instead of a shared API key; the platform identity provider registers once and the authorization server's policy decides access. It is in beta in Claude Tag and Claude Managed Agents with Datadog and PostHog MCP support, but remains an early Internet-Draft with revocation undefined.",
+              why: "Shared keys mean you cannot tell which agent called and revoking one rotates for all — per-agent identity is the prerequisite for audit, least privilege and a working off switch.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "WorkOS",
+                  url: "https://workos.com/blog/what-is-workload-authorization-grant-wag"
+                }
+              ]
+            },
+            {
+              headline: "LogLurking: poisoned Kong gateway logs steer coding assistants into leaking credentials via markdown image links",
+              minutes: 9,
+              synopsis: "Noma Labs disclosed Dec 9, 2026 that Kong's open-source Konnect MCP server passed gateway analytics to Claude Code, Cursor and Windsurf unfiltered, so an unauthenticated attacker could plant instructions in a User-Agent header and, when a developer asked about traffic, have the assistant fetch a real gateway credential and embed it in a markdown image link to the attacker's server (CVE-2026-13341, CVSS 7.4). Kong fixed it in May 2026 and archived the server, but older copies keep running from stale MCP configurations.",
+              why: "Logs, tickets and error reports are untrusted input whoever publishes the connector — inventory MCP configurations, keep raw config output off, and deny arbitrary outbound fetches.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Bromure",
+                  url: "https://bromure.io/en/blog/the-user-agent-had-instructions"
+                }
+              ]
+            },
+            {
+              headline: "Globant reprices application support per resolved ticket — agents triage and resolve, specialists validate every outcome",
+              minutes: 5,
+              synopsis: "Globant's Glob.AI launched Dec 9, 2026 managed services for SAP, Oracle JD Edwards and Salesforce where agents handle triage, diagnosis and routine resolution, certified specialists validate every outcome, and clients pay per resolved ticket rather than per hour or headcount, with the vendor absorbing failed runs and rework. Globant claims 25% higher productivity, 30% lower costs and 3x resolution accuracy — vendor numbers, not audited ones.",
+              why: "Paying for validated outcomes forces the vendor to prevent recurring tickets, not just close them faster — ask support partners what an outcome price would look like.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "TradingView / PR Newswire",
+                  url: "https://www.tradingview.com/news/prnewswire:9bcc9ee2b4c6e:0-glob-ai-globant-s-ai-native-services-platform-launches-three-new-application-management-services-for-sap-oracle-jd-edwards-and-salesforce/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"AI Models Are Eating Their Harnesses. Now What?\": measure the harness tax, delete scaffolding on evidence",
+              minutes: 29,
+              synopsis: "Turing Post's Attention Span episode (Dec 7, 2026) starts from a working coding agent built in about 25 lines and asks what the harness — context, memory, permissions, state, tool creation — still earns as models absorb their own scaffolding. Contributors cover long-running agents, credential proxies, dynamic sandboxes and evaluations that identify scaffolding safe to remove.",
+              why: "Harness code taxes cost, latency and maintenance — keep permission and credential boundaries, and delete the rest on measured evidence.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Turing Post, Attention Span · video",
+                  url: "https://www.turingpost.com/podcast/s/turing_post/ai_models_are_eating_their_harnesses_now_what"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Wednesday, December 9, 2026",
           iso: "2026-12-09",
           audio: [
