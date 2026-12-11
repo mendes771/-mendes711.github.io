@@ -511,6 +511,169 @@
     <script>
       var EDITIONS = [
         {
+          date: "Friday, December 11, 2026",
+          iso: "2026-12-11",
+          audio: [
+            {
+              label: "Listen to this edition · 10:26",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-11.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "LHV lets Claude and ChatGPT prepare payments over MCP — the customer still signs in the bank app",
+              minutes: 6,
+              synopsis: "Estonian bank LHV announced Dec 10, 2026 that customers can connect Claude, ChatGPT or another assistant over MCP with customer-chosen scopes (read balances, prepare payments, prepare securities orders); the assistant fills in the form and no money moves until the customer confirms in the LHV app with Smart-ID, Mobile-ID, ID card or biometrics. The invoice pitch — assistant reads a bill from a linked inbox and prepares payment — moves fraud risk to the confirmation step, since forged invoices get prepared too, and account data reaching the assistant falls under that tool's terms.",
+              why: "Narrow scopes, expiring proposals and signing inside the bank's own app are the pattern to copy — with a loud signing-screen warning when a payee is new or its account number changed.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "i10X News",
+                  url: "https://i10x.ai/news/lhv-agentic-payments-claude-chatgpt-mcp-bank-what-to-check"
+                }
+              ]
+            },
+            {
+              headline: "FDIC final stablecoin rule: bank-subsidiary coins get no deposit insurance, tokenized deposits keep it",
+              minutes: 7,
+              synopsis: "On Dec 10, 2026 the FDIC adopted its final GENIUS Act rule, effective Jan 18, 2027: supervised banks may apply to issue payment stablecoins through a separate subsidiary holding identifiable reserves, with redemption generally within two business days. Stablecoin holders get no pass-through deposit insurance (reserves are insured only as the issuer's corporate deposit), while tokenized deposits that meet the legal definition of a deposit keep normal insurance treatment; the Federal Reserve's rules remain pending.",
+              why: "The obligor, not the token, decides insurance and redemption — design tokenized-deposit work around who owes the customer and on whose books.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Goodman Macro",
+                  url: "https://www.goodman-macro.com/en/articles/20261211-crypto-policy/"
+                },
+                {
+                  name: "Crypto Grows News",
+                  url: "https://cryptogrowsnews.com/news/fdic-genius-act-stablecoin-final-rule-bank-subsidiaries/"
+                }
+              ]
+            },
+            {
+              headline: "Databricks Genie for Financial Services: five read-only Context Engines grounded in the firm's own definitions",
+              minutes: 9,
+              synopsis: "Databricks launched Genie for Financial Services Dec 10, 2026 with five Context Engines — credit risk, finance and treasury, KYC/AML, underwriting, investment research — each packaging an ontology, reference metric definitions and benchmark questions with expected answers, mapped to the firm's tables by an installation skill that routes low-confidence matches to firm experts. The agents are read-only (no credit approval, trades or SAR filing), run under Unity Catalog permissions with lineage, and Databricks counts 9 of the top 10 G-SIBs among customers; Aon reports 20+ further agents in its pipeline.",
+              why: "Every bank can rent the same model; your definitions are the asset, and benchmark questions with known answers prove an agent speaks your bank's language before go-live.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Databricks",
+                  url: "https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: second exploited IIS flaw in three days — emergency out-of-band patch, CISA deadline Dec 13",
+              minutes: 13,
+              synopsis: "Microsoft shipped an out-of-band update Dec 10, 2026 for CVE-2026-105519 (CVSS 8.1, rated Critical), an IIS path-equivalence bypass already exploited in the wild; exploitation requires ASP.NET Forms authentication with configuration-based access restrictions, with impact from data exposure to remote code execution depending on configuration. CISA added it to KEV with a Dec 13, 2026 federal deadline; the fix is separate from Dec 8's NemesIIS .NET patch, and Huntress counted 3,247 servers hit by NemesIIS by Dec 10 evening, with machine-key theft surviving patching.",
+              why: "Patch internet-facing IIS first, restart, verify both December fixes separately, and hunt for stolen machine keys where compromise is possible.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Windows Forum",
+                  url: "https://windowsforum.com/news/cisa-sets-december-13-federal-deadline-for-exploited-iis-flaw-cve-2026-105519.456358/"
+                },
+                {
+                  name: "The Hacker News",
+                  url: "http://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+                }
+              ]
+            },
+            {
+              headline: "Klique survey: 87% of tech leaders can't price their agents, 12% give every agent its own identity",
+              minutes: 6,
+              synopsis: "Klique's Dec 10, 2026 survey of 603 CIOs, CTOs and infrastructure leaders at firms with 2,000+ employees already running agentic AI found only 13% can produce last month's agent costs immediately from one system, only 12% give every agent a unique scoped identity, only 5% ship AI initiatives on schedule (top sticking point: prototype-to-production rework, 48%), and 98% report AI activity outside sanctioned tools. Vendor survey of adopters only, margin of error ±4 points.",
+              why: "Into 2027 budgets the fundable platform work is cost, identity and evidence per agent, answerable from one system.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Klique via Newswire",
+                  url: "https://www.newswire.com/newsroom/en/computers-technology-and-internet/blank-checks-for-ai-agents-87-of-enterprise-tech-leaders-cant-tell-the-1552087"
+                }
+              ]
+            },
+            {
+              headline: "NIST draft SI RMF 2.0: same four functions and 72 subcategories, agentic systems now in scope",
+              minutes: 6,
+              synopsis: "NIST released the draft Super Intelligence Risk Management Framework 2.0 on Dec 9, 2026, successor to the 2023 AI RMF and renamed under the September 2026 executive order; structure is unchanged (Govern, Map, Measure, Manage; 72 subcategories) and backward-compatible, with agentic and generative systems explicitly in scope and lifecycle roles clarified. Comments close Feb 8, 2027; webinar Dec 15, 2026.",
+              why: "Keep existing RMF mappings; gap-check agents — inventory, owner, identity, permissions, pre-action policies, evidence — before the comment window closes.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "NIST",
+                  url: "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks"
+                },
+                {
+                  name: "Drata",
+                  url: "https://drata.com/blog/nist-si-rmf-2?ref=news.dxable.com"
+                }
+              ]
+            },
+            {
+              headline: "Microsoft MAI Code 2.1 ties GPT-6.2 Astra on the Coding Agent Index at ~$0.52 a task — with catches",
+              minutes: 5,
+              synopsis: "Artificial Analysis scored MAI Code 2.1 at 53 on its Coding Agent Index Dec 10, 2026, level with GPT-6.2 Astra in Codex and up 14 points from MAI Code 2, at about $0.52 per task on promotional pricing. It tied for best at repository Q&A (68%) but trailed on terminal tasks (54% vs Astra's 64%), averaged ~208 turns and ~10M tokens per task, has no public API yet, and was measured only inside GitHub Copilot CLI; Microsoft says it is coming to Copilot and Foundry.",
+              why: "Benchmark the stack — harness, turns, tokens, price card — and route repo Q&A to the cheap strong reader, frontier models to terminal-heavy work.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "DEV Community",
+                  url: "https://dev.to/yehechuhai/microsofts-mai-code-21-ties-gpt-62-astra-on-the-coding-agent-index-at-052-a-task-heres-the-3ebm"
+                }
+              ]
+            },
+            {
+              headline: "Agent economics with receipts: Spring Financial voice agents cut cost 58%; Rogo raises $400M past $100M ARR",
+              minutes: 7,
+              synopsis: "Canadian lender Spring Financial says (vendor case study, Dec 10, 2026) its ElevenLabs Foundation voice agent lifted conversion 15% and cut cost per funded account 58% versus its human team's average at ~26,000 calls a week, its Evergreen agent funds in 3 days versus 27 with ~70% never speaking to a person, agents identify as AI and obtain verbal consent, and go-live took 45 days. Rogo raised a $400M Series E at a $3.75B valuation Dec 10, passing $100M ARR across 500+ financial institutions including seven of the eight largest global investment banks.",
+              why: "Vendor-reported, so verify before quoting — but narrow workflow plus designed consent and escalation is where agent ROI is actually showing up.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "AI Briefing on ElevenLabs case study",
+                  url: "https://aibriefing.imbch.dev/en/article/13567318"
+                },
+                {
+                  name: "i10X News",
+                  url: "https://i10x.ai/news/rogo-series-e-400-million-3-75-billion-100-million-arr-seat-math"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How Evals and Prompts Shape Agent Behavior\": test the negatives, read the traces",
+              minutes: 19,
+              synopsis: "Google's YouTube Ads team (AI Engineer talk, Jul 24, 2026) built evals for an agent turning messy ad creatives into reusable assets: reliability is a function of capabilities, guard rails and evals; start with small intuition-based evals, test forbidden actions explicitly, calibrate LLM judges against human ratings, and inspect traces — aggregate pass rates hid an agent removing a legal disclaimer it was told never to touch. Launch gates and refreshed golden sets come before scaling.",
+              why: "Borrow the loop for any agent you ship — small eval first, negatives tested, traces inspected, regressions checked before every prompt change.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "AI Engineer talk · video",
+                  url: "https://www.youtube.com/watch?v=xyL2Ltkh-SA"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Thursday, December 10, 2026",
           iso: "2026-12-10",
           audio: [
