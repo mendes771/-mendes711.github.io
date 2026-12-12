@@ -96,6 +96,11 @@
 
 <details>
   <summary>Debug log (raw Bluetooth packets)</summary>
+  <div class="row" style="margin-top:10px">
+    <input id="hexIn" placeholder="hex command, e.g. f0 a0 01 01 92" autocapitalize="off" autocorrect="off"
+      style="flex:1;min-width:0;background:#0e141c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px">
+    <button id="hexSend" class="sec" style="flex:none;padding:10px 14px;font-size:14px">Send</button>
+  </div>
   <pre id="log">Nothing yet.</pre>
 </details>
 
@@ -114,7 +119,17 @@
   const INIT_CMDS = [
     [0xF0, 0xA1, 0x00, 0x91],
     [0xF0, 0xA3, 0x00, 0x93],
+    [0xF0, 0xB0, 0x01, 0x01, 0xA2],   // start / enable workout data
   ];
+  const KEEPALIVE = [0xF0, 0xA0, 0x01, 0x01, 0x92];  // polled every second
+  let writeChar = null, pollTimer = null;
+  async function send(bytes, quiet) {
+    if (!writeChar) { log('No connection: connect first'); return; }
+    const u8 = new Uint8Array(bytes);
+    try { await (writeChar.writeValueWithoutResponse ? writeChar.writeValueWithoutResponse(u8) : writeChar.writeValue(u8)); }
+    catch (e) { await writeChar.writeValue(u8); }
+    if (!quiet) log('TX ' + bytes.map(b => b.toString(16).padStart(2, '0')).join(' '));
+  }
   const KMH_PER_RPM = 0.375;      // estimate used by community integrations
   const MAX_RES = 32;
   const KM_PER_MI = 1.609344;
@@ -215,12 +230,10 @@
       const nt = await svc.getCharacteristic(NOTIFY_C);
       await nt.startNotifications();
       nt.addEventListener('characteristicvaluechanged', onNotify);
-      for (const c of INIT_CMDS) {
-        const u8 = new Uint8Array(c);
-        try { await (wr.writeValueWithoutResponse ? wr.writeValueWithoutResponse(u8) : wr.writeValue(u8)); }
-        catch (e) { await wr.writeValue(u8); }
-        log('TX ' + c.map(b => b.toString(16).padStart(2, '0')).join(' '));
-      }
+      writeChar = wr;
+      for (const c of INIT_CMDS) { await send(c); await new Promise(r => setTimeout(r, 150)); }
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => { send(KEEPALIVE, true).catch(() => {}); }, 1000);
       state.connected = true;
       setStatus('on', 'Connected: ' + (device.name || 'bike'));
       $('connectBtn').textContent = 'Disconnect';
@@ -232,6 +245,7 @@
     }
   }
   function onDisconnect() {
+    if (pollTimer) clearInterval(pollTimer); pollTimer = null; writeChar = null;
     state.connected = false;
     setStatus('', 'Disconnected');
     $('connectBtn').textContent = 'Connect to bike';
@@ -269,6 +283,11 @@
     state.units = u; render();
     try { localStorage.setItem('ex5.units', u); } catch (e) {}
   }
+  $('hexSend').onclick = () => {
+    const bytes = $('hexIn').value.trim().split(/[\s,]+/).filter(Boolean).map(h => parseInt(h, 16));
+    if (!bytes.length || bytes.some(n => isNaN(n) || n < 0 || n > 255)) { log('Bad hex'); return; }
+    send(bytes).catch(e => log('ERR ' + e.message));
+  };
   $('uMetric').onclick = () => setUnits('metric');
   $('uImperial').onclick = () => setUnits('imperial');
 
