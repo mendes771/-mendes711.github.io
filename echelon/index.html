@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Echelon Bike Display</title>
+<style>
+  :root{
+    --bg:#e9edf1; --panel:#ffffff; --panel2:#f2f5f8; --ink:#141a21; --muted:#5b6773;
+    --line:#d5dce3; --accent:#e63e21; --accent-ink:#ffffff; --good:#12805c; --warn:#9a6200;
+    --warn-bg:#fff3d6; --warn-line:#e8c96a; --track:#ccd5de; --log-bg:#141a21; --log-ink:#c8f7d4;
+    --shadow:0 10px 30px rgba(20,26,33,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1015; --panel:#161d26; --panel2:#1d2632; --ink:#f2f6fa; --muted:#9fb0c0;
+      --line:#2a3644; --accent:#ff5233; --accent-ink:#ffffff; --good:#3ddc97; --warn:#ffc24d;
+      --warn-bg:#2b2110; --warn-line:#6b5518; --track:#334252; --log-bg:#070a0e; --log-ink:#a9e8bd;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:disabled{opacity:.38;cursor:not-allowed}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+
+  /* Status */
+  .status-row{display:flex;align-items:center;gap:10px}
+  .dot{width:14px;height:14px;border-radius:50%;background:#8a97a5;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#8a97a5 22%,transparent)}
+  .dot.on{background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent)}
+  .dot.busy{background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 25%,transparent);animation:pulse 1s infinite alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.25)}}
+  @media (prefers-reduced-motion:reduce){.dot.busy{animation:none}html{scroll-behavior:auto}}
+  #statusText{font-weight:700;font-size:1.05rem;line-height:1.25}
+  #deviceName{color:var(--muted);font-size:.9rem;margin-top:2px;word-break:break-word}
+  .sim-badge{display:none;margin-left:auto;flex:none;background:var(--warn-bg);color:var(--warn);
+    border:1.5px dashed var(--warn-line);font-weight:800;font-size:.78rem;letter-spacing:.06em;
+    padding:6px 10px;border-radius:999px}
+  body.simulating .sim-badge{display:block}
+
+  .banner{display:none;background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:16px;
+    padding:14px 16px;margin-bottom:14px;line-height:1.45}
+  .banner.show{display:block}
+  .banner strong{display:block;margin-bottom:4px}
+  .banner a{color:inherit;font-weight:700}
+
+  .connect-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  .btn{border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+    font-weight:700;padding:14px 16px;font-size:1rem;width:100%}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-size:1.15rem;padding:18px}
+  .btn.btn-primary small{color:rgba(255,255,255,.88)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn[hidden]{display:none}
+  .btn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:2px}
+  .btn-sim{padding:10px 14px;font-size:.92rem;color:var(--muted)}
+  .btn-all{border:2px solid var(--accent);background:var(--panel);color:var(--accent);
+    font-size:1.05rem;padding:16px}
+  .btn-all small{color:var(--muted)}
+  .connect-hint{margin:0 2px}
+
+  /* Units toggle */
+  .unit-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:8px}
+  .unit-toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;
+    border-radius:10px;padding:10px 8px;font-size:1rem}
+  .unit-toggle button.active{background:var(--accent);color:var(--accent-ink)}
+
+  /* Readouts */
+  .dial-wrap{position:relative;width:min(250px,72vw);margin:4px auto 0;aspect-ratio:1}
+  .dial-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .dial-track{fill:none;stroke:var(--track);stroke-width:14}
+  .dial-arc{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+  .dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .dial-label{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  #currentLevel{font-size:5.4rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .dial-of{color:var(--muted);font-weight:600}
+  #readoutState{min-height:1.5em;text-align:center;font-weight:650;margin:10px 4px 0;line-height:1.4;color:var(--muted)}
+  #readoutState.pending{color:var(--warn)}
+  #readoutState.ok{color:var(--good)}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;min-width:0}
+  .stat .v{font-size:2.45rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+  .stat .k{color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+  .est-note{color:var(--muted);font-size:.85rem;line-height:1.45;text-align:center;margin:14px 4px 0}
+  .btn-reset{margin-top:12px;padding:10px 14px;font-size:.92rem;color:var(--muted)}
+
+  .hint{color:var(--muted);font-size:.88rem;line-height:1.45;margin:12px 2px 0}
+  h2.section{margin:0 0 10px;font-size:1.05rem}
+  ol.steps{margin:0;padding-left:1.35em;line-height:1.55}
+  ol.steps li{margin-bottom:7px}
+  .note{color:var(--muted);line-height:1.5;margin:10px 0 0}
+  .note strong{color:var(--ink)}
+
+  details.card{padding:0;overflow:hidden}
+  details summary{padding:16px 18px;font-weight:700;cursor:pointer;min-height:44px;list-style-position:inside}
+  .log-box{padding:0 18px 18px}
+  .log-box .btn{margin-top:10px}
+  .log-box .btn:first-of-type{margin-top:0}
+  #log{background:var(--log-bg);color:var(--log-ink);border-radius:12px;padding:12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.55;
+    height:180px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin:0 0 10px}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;line-height:1.5;padding:4px 12px 0}
+  @media (max-width:380px){
+    #currentLevel{font-size:4.7rem}
+    .stat .v{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="banner" id="noBtBanner" role="alert">
+    <strong>This browser can&rsquo;t reach Bluetooth.</strong>
+    Safari, Chrome on iPhone, and the Muse in-app browser don&rsquo;t expose Web Bluetooth, so this page
+    can&rsquo;t connect to your bike from here. On iPhone, install
+    <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Bluefy &ndash; Web BLE Browser</a>
+    (free, App Store), then open this same page&rsquo;s address inside Bluefy and tap Connect.
+    On a computer or Android phone, Chrome or Edge works directly.
+  </div>
+
+  <section class="card" aria-label="Connection">
+    <div class="status-row">
+      <div class="dot" id="statusDot" aria-hidden="true"></div>
+      <div>
+        <div id="statusText" aria-live="polite">Not connected</div>
+        <div id="deviceName">No device connected</div>
+      </div>
+      <div class="sim-badge">SIMULATOR</div>
+    </div>
+    <div class="connect-grid">
+      <button class="btn btn-primary" id="connectBtn">Connect to bike<small>Searches all devices &mdash; pick ECHEX-5-&hellip; in the list</small></button>
+      <button class="btn btn-all" id="reconnectBtn" hidden>Reconnect to selected bike<small id="reconnectName"></small></button>
+      <div class="btn-row">
+        <button class="btn" id="fallbackBtn">Can&rsquo;t see it?<small>Search by &ldquo;ECHEX&rdquo; name instead</small></button>
+        <button class="btn" id="disconnectBtn" disabled>Disconnect</button>
+      </div>
+      <button class="btn btn-sim" id="serviceFilterBtn">Service-filter search<small>Usually empty on the EX-5 &mdash; it doesn&rsquo;t advertise the Echelon service</small></button>
+      <p class="hint connect-hint"><strong>Connect to bike</strong> searches all nearby devices
+        (the EX-5 doesn&rsquo;t advertise the Echelon service, so a service-filtered list comes
+        up empty). In the device list, pick <strong>ECHEX-5-&hellip;</strong>
+        (that&rsquo;s how the EX-5 advertises itself), or another <strong>ECH&hellip;</strong> name
+        that appears when you pedal.
+        Don&rsquo;t pick a TV, watch, headphones, or other unrelated device &mdash; if you pick the
+        wrong one, this page will say so and disconnect without changing anything.</p>
+      <button class="btn btn-sim" id="simBtn">Try the simulator (test only, no bike needed)</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Bike readouts">
+    <div class="unit-toggle" role="group" aria-label="Units">
+      <button type="button" id="unitMetric" aria-pressed="true">Metric</button>
+      <button type="button" id="unitImperial" aria-pressed="false">Imperial</button>
+    </div>
+    <div class="dial-wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="dial-track" cx="100" cy="100" r="86"></circle>
+        <circle class="dial-arc" id="dialArc" cx="100" cy="100" r="86"></circle>
+      </svg>
+      <div class="dial-center">
+        <div class="dial-label">Resistance</div>
+        <div id="currentLevel">&ndash;</div>
+        <div class="dial-of">of 32</div>
+      </div>
+    </div>
+    <p id="readoutState">Connect to see resistance, cadence, speed, distance, output, and ride time.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="cadenceVal">&ndash;</div><div class="k">Cadence rpm</div></div>
+      <div class="stat"><div class="v" id="elapsedVal">0:00</div><div class="k">Ride time</div></div>
+      <div class="stat"><div class="v" id="speedVal">&ndash;</div><div class="k" id="speedLabel">Speed km/h</div></div>
+      <div class="stat"><div class="v" id="distanceVal">0.000</div><div class="k" id="distanceLabel">Distance km</div></div>
+      <div class="stat"><div class="v" id="outputVal">&ndash;</div><div class="k">Output W est.</div></div>
+      <div class="stat"><div class="v" id="maxOutputVal">0</div><div class="k">Max output W est.</div></div>
+    </div>
+    <p class="est-note">Speed, distance, and output are estimated from cadence and resistance &mdash;
+      the bike doesn&rsquo;t report them directly, so they may differ a little from the Echelon app.
+      Distance, ride time, and max output count from when you connect (or last reset).</p>
+    <button class="btn btn-reset" id="resetBtn" disabled>Reset session (distance, time &amp; max)</button>
+  </section>
+
+  <section class="card" aria-label="How to connect">
+    <h2 class="section">Connecting from your iPhone</h2>
+    <ol class="steps">
+      <li>Close the Echelon app (and any other fitness app) &mdash; the bike usually allows only one Bluetooth connection at a time.</li>
+      <li>Wake the bike: pedal a few turns. On the <strong>EX-5</strong>, a <strong>flashing blue light</strong> means the bike is advertising and ready to connect.</li>
+      <li>Open this page in the <strong>Bluefy</strong> browser app &mdash; Safari and Chrome on iPhone can&rsquo;t do Web Bluetooth. (On a computer or Android, Chrome/Edge works as-is.) In iPhone <strong>Settings &rarr; Privacy &amp; Security &rarr; Bluetooth</strong>, make sure <strong>Bluefy</strong> is allowed.</li>
+      <li>Tap <strong>Connect to bike</strong> &mdash; it searches <strong>all devices</strong>, because the EX-5 doesn&rsquo;t advertise the Echelon service (a service-filtered list comes up empty). Choose <strong>ECHEX-5-&hellip;</strong> &mdash; that&rsquo;s the EX-5&rsquo;s advertised name (the number after it is your bike&rsquo;s serial).</li>
+      <li><strong>Blue light flashing but the bike isn&rsquo;t listed?</strong> Keep pedalling and try <strong>&ldquo;Can&rsquo;t see it? Search by ECHEX name&rdquo;</strong> above, then pick <strong>ECHEX-5-&hellip;</strong>. If a connection attempt fails after you&rsquo;ve picked it, tap <strong>Reconnect to selected bike</strong> to retry without reopening the picker.</li>
+      <li><strong>Picker or connection hangs?</strong> Tap <strong>Cancel attempt</strong> &mdash; the buttons reset immediately, and a late pick is ignored (close Bluefy&rsquo;s picker if it&rsquo;s still open, then search again). The picker also times out on its own after 60 seconds, and each connection stage after 10&ndash;15 seconds, so the page can&rsquo;t stay locked.</li>
+      <li><strong>You tap ECHEX-5-&hellip; in Bluefy&rsquo;s list and nothing happens?</strong> Cancel the attempt, open <strong>Diagnostics log</strong> below, and tap <strong>&ldquo;Picker test: no optionalServices&rdquo;</strong>, then pick the bike again. That variant drops an option Bluefy may mishandle when you tap a device; if the pick goes through, the page still connects and reads the bike as normal. Either way, copy the log and send it to Roman &mdash; it records the exact picker options used.</li>
+    </ol>
+    <p class="note"><strong>EX-5s / EX-8s:</strong> the built-in screen&rsquo;s app may already hold the
+      Bluetooth connection. Leave the screen idle on its home screen (don&rsquo;t start a class), or close
+      the workout, then connect here.</p>
+  </section>
+
+  <details class="card">
+    <summary>Diagnostics log</summary>
+    <div class="log-box">
+      <pre id="log" aria-label="Diagnostics log"></pre>
+      <button class="btn" id="copyLogBtn">Copy log</button>
+      <p class="hint">If something doesn&rsquo;t work, copy this log and send it to Roman &mdash; it shows
+        exactly what the bike said back.</p>
+      <p class="hint"><strong>Tapping ECHEX-5-&hellip; in Bluefy&rsquo;s list does nothing?</strong>
+        Try a picker test below &mdash; same device list, but without the
+        <code>optionalServices</code> option Bluefy may be choking on. If picking the bike
+        works here, this page still tries to connect and read it as normal.</p>
+      <button class="btn" id="pickerTestAllBtn">Picker test: no optionalServices<small>Search all devices, no optionalServices option</small></button>
+      <button class="btn" id="pickerTestNameBtn">Picker test: ECHEX name, no optionalServices<small>Search by &ldquo;ECHEX&rdquo; name, no optionalServices option</small></button>
+    </div>
+  </details>
+
+  <footer>Everything runs locally between this page and your bike &mdash; no account, no cloud.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Echelon BLE protocol (read-only) ---------- */
+  var SERVICE_UUID = "0bf669f1-45f2-11e7-9598-0800200c9a66";
+  /* Picker-options variant: Bluefy's Web Bluetooth shim may mishandle a
+     lowercase custom UUID in optionalServices at device-selection time
+     (observed: tapping ECHEX-5-… in its picker did nothing and
+     requestDevice never settled). The main name/all searches therefore pass
+     the UPPERCASE UUID in optionalServices, and Diagnostics offers picker
+     tests with no optionalServices at all, to isolate the cause. GATT stages
+     keep the canonical lowercase UUID. */
+  var SERVICE_UUID_UPPER = SERVICE_UUID.toUpperCase();
+  var WRITE_UUID   = "0bf669f2-45f2-11e7-9598-0800200c9a66";
+  var NOTIFY_UUID  = "0bf669f4-45f2-11e7-9598-0800200c9a66";
+
+  // Init + keepalive only. This page never sends a resistance-setting frame.
+  var INIT_FRAMES = [
+    { label:"A1 device info",      bytes:[0xF0,0xA1,0x00,0x91] },
+    { label:"A3 resistance range", bytes:[0xF0,0xA3,0x00,0x93] },
+    { label:"B0 start stream",     bytes:[0xF0,0xB0,0x01,0x01,0xA2] }
+  ];
+  var KEEPALIVE = [0xF0,0xA0,0x01,0x01,0x92];
+
+  /* Derived metrics: the bike reports only resistance (D2) and, in D1,
+     elapsed seconds, a cumulative revolution count, and cadence.
+     Speed/distance/output are estimated the way the Echelon app derives them. */
+  var SPEED_KMH_PER_RPM = 0.37497622;   // speed_kmh = cadence_rpm * this
+  var KM_PER_REV = 0.0062496037;        // = SPEED_KMH_PER_RPM / 60
+  var KM_PER_MILE = 1.609344;
+  // Output model fitted to Echelon-app values (echbt power.h):
+  //   watts = 3.737140 * 1.023652^cadence * 1.095726^resistance
+  function estimateOutputWatts(cadence, level){
+    if (!cadence || cadence <= 0 || !level || level <= 0) return 0;
+    var w = 3.737140 * Math.pow(1.023652, cadence) * Math.pow(1.095726, level);
+    return Math.max(0, Math.min(1200, w));
+  }
+
+  function hex(bytes){
+    return Array.prototype.map.call(bytes, function(b){
+      return ("0" + b.toString(16)).slice(-2).toUpperCase();
+    }).join(" ");
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* ---------- DOM ---------- */
+  function $(id){ return document.getElementById(id); }
+  var statusDot=$("statusDot"), statusText=$("statusText"), deviceName=$("deviceName"),
+      connectBtn=$("connectBtn"), reconnectBtn=$("reconnectBtn"), reconnectName=$("reconnectName"),
+      fallbackBtn=$("fallbackBtn"), serviceFilterBtn=$("serviceFilterBtn"),
+      pickerTestAllBtn=$("pickerTestAllBtn"), pickerTestNameBtn=$("pickerTestNameBtn"),
+      disconnectBtn=$("disconnectBtn"),
+      simBtn=$("simBtn"), currentLevelEl=$("currentLevel"), dialArc=$("dialArc"),
+      readoutState=$("readoutState"), cadenceVal=$("cadenceVal"), elapsedVal=$("elapsedVal"),
+      speedVal=$("speedVal"), speedLabel=$("speedLabel"),
+      distanceVal=$("distanceVal"), distanceLabel=$("distanceLabel"),
+      outputVal=$("outputVal"), maxOutputVal=$("maxOutputVal"), resetBtn=$("resetBtn"),
+      unitMetricBtn=$("unitMetric"), unitImperialBtn=$("unitImperial"),
+      logEl=$("log"), noBtBanner=$("noBtBanner");
+
+  var CIRC = 2 * Math.PI * 86;
+  dialArc.style.strokeDasharray = CIRC;
+  dialArc.style.strokeDashoffset = CIRC;
+
+  /* ---------- State ---------- */
+  var mode = "none";            // none | real | sim
+  var device = null, writeChar = null, notifyChar = null;
+  var connected = false, connecting = false;
+  var ignoreNextDisconnect = false; // set when we disconnect after a failed connect
+  var setupInProgress = false;      // picker done, GATT setup/init still running
+  var disconnectedDuringSetup = false;
+  var cancelRequested = false;
+  var connectStage = "idle";        // current setup stage, for error reporting
+  /* Attempt token: every picker/setup run gets one. Cancelling (or starting
+     a new attempt) invalidates the token, so a Bluetooth promise that
+     settles late — Bluefy's requestDevice can hang minutes after the picker
+     interaction — is ignored instead of locking or hijacking the UI. */
+  var attemptSeq = 0;
+  var activeAttempt = null;         // {id, kind, cancelled, stage, startedAt, heartbeat, waiters[]}
+  var pickerNoOptional = false;     // last pick came from a no-optionalServices picker test
+  var listenerDevice = null;        // device that already has our disconnect listener
+  var notifyListenerChar = null;    // characteristic that already has our notify listener
+  var seenD1 = false, seenD2 = false; // first-frame logging, reset per connection
+  var currentLevel = null;
+  var keepaliveTimer = null, keepaliveBusy = false;
+  var writeChain = Promise.resolve();
+  var wakeLock = null;
+  var sim = null;
+
+  /* Session metrics (reset on each new connection, or via Reset session) */
+  var units = "metric";               // metric | imperial
+  try {
+    var savedUnits = window.localStorage.getItem("echelon-bike-units");
+    if (savedUnits === "imperial" || savedUnits === "metric") units = savedUnits;
+  } catch(e){ /* storage unavailable (e.g. private mode) — default stands */ }
+  var cadence = null;                 // rpm, latest D1
+  var sessionTimeSec = 0;             // accumulated D1 elapsed deltas
+  var distanceKm = 0;                 // this session
+  var currentOutput = null;           // smoothed watts, null until cadence+level known
+  var maxOutput = 0;                  // max smoothed watts this session
+  var outputSamples = [];             // last raw watt estimates (rolling average)
+  var lastElapsedRaw = null;          // last D1 elapsed value (baseline for deltas)
+  var lastRev = null;                 // last D1 revolution count (baseline for deltas)
+  var distanceMode = "undecided";     // undecided | rev | integrate
+  var expectedRevsPending = 0;        // revs expected while counter hasn't moved
+
+  /* ---------- Log ---------- */
+  var logLines = [];
+  function log(msg){
+    var t = new Date();
+    var stamp = ("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2)+":"+("0"+t.getSeconds()).slice(-2);
+    logLines.push("["+stamp+"] "+msg);
+    if (logLines.length > 250) logLines.splice(0, logLines.length - 250);
+    logEl.textContent = logLines.join("\n");
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function formatError(err){
+    if (!err) return "unknown error (no error object)";
+    var out = (err.name || "Error") + ": " + (err.message || String(err));
+    if (err.code !== undefined && err.code !== null) out += " (code " + err.code + ")";
+    return out;
+  }
+
+  /* ---------- UI helpers ---------- */
+  function setStatus(text, kind){ // kind: "" | "on" | "busy"
+    statusText.textContent = text;
+    statusDot.className = "dot" + (kind ? " " + kind : "");
+  }
+  // Top subtitle shows only the selected/connecting/connected device's name,
+  // or a plain placeholder when there is none — no static model text.
+  function setDeviceNameLabel(devOrName){
+    if (!devOrName) deviceName.textContent = "No device connected";
+    else if (typeof devOrName === "string") deviceName.textContent = devOrName;
+    else deviceName.textContent = devOrName.name || "Unnamed device";
+  }
+  function setReadoutState(text, kind){
+    readoutState.textContent = text;
+    readoutState.className = kind || "";
+  }
+  function fmtTime(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    var mm = h ? ("0"+m).slice(-2) : String(m);
+    return (h ? h+":" : "") + mm + ":" + ("0"+s).slice(-2);
+  }
+  function renderLevel(){
+    currentLevelEl.textContent = currentLevel == null ? "–" : currentLevel;
+    var frac = currentLevel == null ? 0 : currentLevel / 32;
+    dialArc.style.strokeDashoffset = CIRC * (1 - frac);
+  }
+  function renderStats(){
+    cadenceVal.textContent = cadence == null ? "–" : cadence;
+    elapsedVal.textContent = fmtTime(sessionTimeSec);
+    if (cadence == null){
+      speedVal.textContent = "–";
+    } else {
+      var kmh = cadence * SPEED_KMH_PER_RPM;
+      speedVal.textContent = (units === "metric" ? kmh : kmh / KM_PER_MILE).toFixed(1);
+    }
+    speedLabel.textContent = units === "metric" ? "Speed km/h" : "Speed mph";
+    var dist = units === "metric" ? distanceKm : distanceKm / KM_PER_MILE;
+    distanceVal.textContent = dist.toFixed(dist < 1 ? 3 : 2);
+    distanceLabel.textContent = units === "metric" ? "Distance km" : "Distance mi";
+    outputVal.textContent = currentOutput == null ? "–" : Math.round(currentOutput);
+    maxOutputVal.textContent = Math.round(maxOutput);
+    resetBtn.disabled = !connected && distanceKm === 0 && maxOutput === 0 && sessionTimeSec === 0;
+  }
+  function setUnits(u, save){
+    units = u;
+    unitMetricBtn.classList.toggle("active", u === "metric");
+    unitImperialBtn.classList.toggle("active", u === "imperial");
+    unitMetricBtn.setAttribute("aria-pressed", u === "metric" ? "true" : "false");
+    unitImperialBtn.setAttribute("aria-pressed", u === "imperial" ? "true" : "false");
+    if (save){
+      try { window.localStorage.setItem("echelon-bike-units", u); } catch(e){}
+      log("Units: " + u + " (speed " + (u === "metric" ? "km/h, distance km" : "mph, distance mi") + ")");
+    }
+    renderStats();
+  }
+  // Restart distance/time/max. Baselines stay at the last D1 values seen, so the
+  // next frame's delta counts from zero; before any D1 they baseline on arrival.
+  function resetSession(manual){
+    distanceKm = 0;
+    sessionTimeSec = 0;
+    expectedRevsPending = 0;
+    outputSamples = [];
+    if (manual && cadence != null && currentLevel != null){
+      currentOutput = estimateOutputWatts(cadence, currentLevel);
+      outputSamples = [currentOutput];
+      maxOutput = currentOutput;
+    } else {
+      maxOutput = 0;
+      if (cadence == null) currentOutput = null;
+    }
+    renderStats();
+    if (manual) log("Session reset — distance, ride time and max output restarted.");
+  }
+  function renderButtons(){
+    var busy = connecting || setupInProgress;
+    var showReconnect = !!device && !connected && !busy && mode !== "sim";
+    reconnectBtn.hidden = !showReconnect;
+    reconnectBtn.disabled = connected || busy;
+    if (device) reconnectName.textContent = device.name || "(unnamed device)";
+    connectBtn.disabled = connected || busy;
+    fallbackBtn.disabled = connected || busy;
+    serviceFilterBtn.disabled = connected || busy;
+    pickerTestAllBtn.disabled = connected || busy;
+    pickerTestNameBtn.disabled = connected || busy;
+    disconnectBtn.disabled = !connected && !busy;
+    disconnectBtn.textContent = busy ? "Cancel attempt" : "Disconnect";
+    simBtn.disabled = connected || busy;
+    renderStats();
+  }
+
+  /* ---------- Write queue (init + keepalive only) ---------- */
+  function enqueueWrite(bytes, label, quiet, attempt, timeoutMs){
+    var targetChar = writeChar, targetMode = mode;
+    var run = function(){
+      if (targetMode === "sim") return simWrite(bytes, label);
+      // Drop writes queued for a connection that has since been torn down,
+      // so a stale frame can never land on a later connection.
+      if (!targetChar || writeChar !== targetChar)
+        return Promise.reject(new Error("not connected (stale write dropped)"));
+      var data = new Uint8Array(bytes);
+      var p = (typeof targetChar.writeValueWithResponse === "function")
+        ? targetChar.writeValueWithResponse(data)
+        : targetChar.writeValue(data);
+      return Promise.resolve(p).then(function(){ if (!quiet) log("→ " + label + "  " + hex(bytes)); });
+    };
+    // A hung write times out instead of wedging the queue (and the UI) forever.
+    var result = withTimeout(writeChain.then(run, run), timeoutMs || 8000,
+                             "write " + label, attempt || null);
+    writeChain = result.then(function(){}, function(){});
+    return result;
+  }
+
+  /* ---------- Notifications ---------- */
+  function handleFrame(bytes){
+    if (!bytes || bytes.length < 2 || bytes[0] !== 0xF0) return;
+    var type = bytes[1];
+    if (type === 0xD2 && bytes.length >= 4){
+      var level = bytes[3];
+      if (!seenD2){ seenD2 = true; log("← First D2 frame received (resistance = " + level + ")  " + hex(bytes)); }
+      else log("← D2 resistance = " + level + "  " + hex(bytes));
+      currentLevel = level;
+      renderLevel();
+      setReadoutState(mode === "sim" ? "Simulator — all readouts are updating." :
+                                       "Live from your bike.", "ok");
+    } else if (type === 0xD1 && bytes.length >= 11){
+      var elapsedRaw = (bytes[3] << 8) | bytes[4];
+      var prevCadence = cadence;
+      cadence = (bytes[9] << 8) | bytes[10];
+      var rev = bytes.length >= 9
+        ? bytes[5]*16777216 + bytes[6]*65536 + bytes[7]*256 + bytes[8]
+        : null;
+      if (!seenD1){
+        seenD1 = true;
+        log("← First D1 frame received (cadence = " + cadence + " rpm, elapsed = " + elapsedRaw +
+            "s, revolutions = " + rev + ")  " + hex(bytes));
+      }
+
+      /* Ride time: accumulate elapsed deltas from the connect/reset baseline.
+         A backwards jump (counter reset/wrap) re-baselines without subtracting. */
+      var dt = 0;
+      if (lastElapsedRaw == null){
+        lastElapsedRaw = elapsedRaw;
+      } else {
+        var elapsedDelta = elapsedRaw - lastElapsedRaw;
+        lastElapsedRaw = elapsedRaw;
+        if (elapsedDelta < 0){
+          log("D1 elapsed went backwards (" + elapsedRaw + ") — re-baselined, session time kept.");
+        } else {
+          sessionTimeSec += elapsedDelta;
+          dt = elapsedDelta;
+        }
+      }
+      var dtInt = Math.min(dt, 10); // cap speed-integration over long gaps
+
+      /* Distance: prefer revolution-count deltas. If the counter is absent or
+         stays still while pedalling, fall back to integrating speed — once a
+         method is chosen it sticks, so the two never double-count. */
+      var addedCatchUp = false;
+      if (rev == null){
+        if (distanceMode !== "rev") distanceMode = "integrate";
+      } else if (lastRev == null){
+        lastRev = rev; // baseline: session distance starts at zero
+      } else {
+        var revDelta = rev - lastRev;
+        lastRev = rev;
+        if (revDelta < 0){
+          log("Revolution counter reset/wrapped — re-baselined, session distance kept.");
+          revDelta = 0;
+        }
+        var maxPlausible = Math.max(10, cadence * Math.max(dt,1) / 60 * 4 + 10);
+        if (revDelta > maxPlausible){
+          log("Implausible revolution jump (+" + revDelta + ") ignored.");
+          revDelta = 0;
+        }
+        if (distanceMode === "rev"){
+          distanceKm += revDelta * KM_PER_REV;
+        } else if (distanceMode === "undecided"){
+          if (revDelta > 0){
+            distanceMode = "rev";
+            distanceKm += revDelta * KM_PER_REV;
+            expectedRevsPending = 0;
+            log("Distance from revolution counter (bytes 5–8).");
+          } else if (cadence > 0 && dtInt > 0){
+            expectedRevsPending += cadence * dtInt / 60;
+            if (expectedRevsPending >= 6){
+              distanceMode = "integrate";
+              distanceKm += expectedRevsPending * KM_PER_REV;
+              expectedRevsPending = 0;
+              addedCatchUp = true;
+              log("Revolution counter static while pedalling — distance now integrates speed.");
+            }
+          }
+        }
+        // distanceMode === "integrate": revolution counter ignored on purpose.
+      }
+      if (distanceMode === "integrate" && !addedCatchUp && dtInt > 0){
+        var avgCadence = prevCadence == null ? cadence : (prevCadence + cadence) / 2;
+        distanceKm += avgCadence * SPEED_KMH_PER_RPM * dtInt / 3600;
+      }
+
+      /* Output: estimate from cadence + resistance, smoothed over the last
+         3 samples so Max Output isn't a one-frame spike. */
+      if (currentLevel == null){
+        currentOutput = null;
+      } else if (cadence === 0){
+        outputSamples = [];
+        currentOutput = 0;
+      } else {
+        outputSamples.push(estimateOutputWatts(cadence, currentLevel));
+        if (outputSamples.length > 3) outputSamples.shift();
+        var sum = 0;
+        for (var i = 0; i < outputSamples.length; i++) sum += outputSamples[i];
+        currentOutput = sum / outputSamples.length;
+        if (currentOutput > maxOutput) maxOutput = currentOutput;
+      }
+      renderStats();
+    }
+    // D0 and anything else: ignore safely.
+  }
+  function onNotification(event){
+    if (mode !== "real" || !connected) return; // late frame after cancel/disconnect
+    var v = event.target.value;
+    var bytes = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    handleFrame(bytes);
+  }
+
+  /* ---------- Keepalive ---------- */
+  function startKeepalive(){
+    stopKeepalive();
+    keepaliveTimer = setInterval(function(){
+      if (!connected || mode !== "real" || keepaliveBusy) return;
+      keepaliveBusy = true;
+      enqueueWrite(KEEPALIVE, "A0 keepalive", true)
+        .catch(function(err){ log("Keepalive failed: " + err.message); })
+        .then(function(){ keepaliveBusy = false; });
+    }, 1000);
+  }
+  function stopKeepalive(){
+    if (keepaliveTimer) clearInterval(keepaliveTimer);
+    keepaliveTimer = null; keepaliveBusy = false;
+  }
+
+  /* ---------- Wake lock (keep screen on while riding) ---------- */
+  function requestWakeLock(){
+    if (navigator.wakeLock && navigator.wakeLock.request){
+      navigator.wakeLock.request("screen").then(function(lock){
+        wakeLock = lock; log("Screen wake lock on");
+      }).catch(function(){ /* not critical */ });
+    }
+  }
+  function releaseWakeLock(){
+    if (wakeLock){ wakeLock.release().catch(function(){}); wakeLock = null; }
+  }
+
+  /* ---------- Connection lifecycle ---------- */
+  function onConnected(name){
+    connected = true; connecting = false;
+    seenD1 = false; seenD2 = false;
+    currentLevel = null;
+    cadence = null;
+    lastElapsedRaw = null;
+    lastRev = null;
+    distanceMode = "undecided";
+    resetSession(false);
+    renderLevel(); renderButtons();
+    setStatus(mode === "sim" ? "Simulator running" : "Connected", "on");
+    setDeviceNameLabel(name);
+    setReadoutState("Connected. Waiting for the bike to report…", "pending");
+    requestWakeLock();
+  }
+  function onDisconnected(reason){
+    var wasConnected = connected || connecting;
+    connected = false; connecting = false; setupInProgress = false;
+    stopKeepalive(); releaseWakeLock();
+    writeChain = Promise.resolve(); // a hung queued write must not block the next attempt
+    // Note: `device` is deliberately kept so "Reconnect to selected bike"
+    // can retry the same bike without reopening the picker.
+    writeChar = null; notifyChar = null;
+    document.body.classList.remove("simulating");
+    mode = "none"; sim = null;
+    setStatus("Not connected", "");
+    setDeviceNameLabel(null);
+    // Keep distance / ride time / max as the finished session summary;
+    // live-only values clear. Reconnecting starts a fresh session.
+    cadence = null;
+    currentOutput = null;
+    outputSamples = [];
+    if (wasConnected){
+      setReadoutState(reason || "Disconnected. Tap Connect to reconnect.", "");
+      log("Disconnected" + (reason ? ": " + reason : ""));
+    }
+    renderButtons();
+  }
+
+  /* ---------- Connection setup with retries + stage logging ----------
+     Every stage logs start/success, and every rejection logs the stage plus
+     error.name / error.message / code. Bluefy (WKWebView) is flakier than
+     Chrome here: service discovery right after gatt.connect() can fail
+     transiently, so we settle ~500ms, retry each discovery step a few times,
+     and if the link drops mid-setup we retry the whole setup on the same
+     selected device. The selected device object is kept after a failure so
+     "Reconnect to selected bike" can retry without reopening the picker. */
+
+  /* ---------- Attempt tokens, timeouts, cancellation ----------
+     Bluefy's requestDevice promise can hang indefinitely after the picker
+     interaction (observed: status stuck on “Choose your bike…”, every button
+     but Disconnect disabled, no selection/rejection ever logged). So every
+     stage races a timeout, the picker logs a heartbeat while it waits, and
+     Cancel/Disconnect invalidates the attempt token and resets the UI
+     immediately — a late settlement is logged and ignored, and a late
+     device/GATT server is disconnected rather than adopted. */
+
+  function cancelledError(){
+    var e = new Error("cancelled by user (Cancel attempt / Disconnect tapped)");
+    e.name = "AbortError";
+    return e;
+  }
+  function timeoutError(stage, ms){
+    var e = new Error("stage “" + stage + "” timed out after " + Math.round(ms/1000) +
+                      "s with no answer from Bluefy/Bluetooth");
+    e.name = "TimeoutError";
+    return e;
+  }
+  function beginAttempt(kind){
+    var attempt = { id: ++attemptSeq, kind: kind, cancelled: false,
+                    stage: "starting", startedAt: Date.now(),
+                    heartbeat: null, waiters: [] };
+    activeAttempt = attempt;
+    cancelRequested = false;
+    return attempt;
+  }
+  function isAttemptCurrent(attempt){
+    return !!attempt && activeAttempt === attempt && !attempt.cancelled;
+  }
+  function endAttempt(attempt){
+    if (!attempt) return;
+    if (attempt.heartbeat){ clearInterval(attempt.heartbeat); attempt.heartbeat = null; }
+    if (activeAttempt === attempt) activeAttempt = null;
+  }
+  function setAttemptStage(attempt, stage){
+    if (attempt) attempt.stage = stage;
+    connectStage = stage;
+  }
+  function throwIfStale(attempt){
+    if (!isAttemptCurrent(attempt)) throw cancelledError();
+  }
+  // A device/server that arrives after its attempt was cancelled or timed
+  // out: never adopt it; drop its GATT link so the bike is free again.
+  function handleLateValue(value, stage){
+    var gatt = null;
+    if (value && value.gatt && typeof value.gatt.disconnect === "function") gatt = value.gatt;
+    else if (value && typeof value.disconnect === "function" && "connected" in value) gatt = value;
+    if (!gatt || !gatt.connected) return;
+    if (connected && device && value.id && device.id === value.id){
+      log("Late result from “" + stage + "” is the bike already connected — leaving that link alone.");
+      return;
+    }
+    try {
+      gatt.disconnect();
+      log("Disconnected the late-arriving device from “" + stage + "” so the bike is free to reconnect.");
+    } catch (e) {
+      log("Could not disconnect late-arriving device from “" + stage + "”: " + formatError(e));
+    }
+  }
+  function withTimeout(promise, ms, stage, attempt, quietLate){
+    return new Promise(function(resolve, reject){
+      var settled = false, waiter = null;
+      function cleanup(){
+        clearTimeout(timer);
+        if (attempt && waiter){
+          var i = attempt.waiters.indexOf(waiter);
+          if (i >= 0) attempt.waiters.splice(i, 1);
+        }
+      }
+      var timer = setTimeout(function(){
+        if (settled) return;
+        settled = true; cleanup();
+        reject(timeoutError(stage, ms));
+      }, ms);
+      if (attempt){
+        waiter = function(err){
+          if (settled) return;
+          settled = true; cleanup();
+          reject(err);
+        };
+        attempt.waiters.push(waiter);
+        if (attempt.cancelled) waiter(cancelledError());
+      }
+      Promise.resolve(promise).then(function(value){
+        if (settled){
+          if (!quietLate) log("Late result from “" + stage + "” ignored — that attempt was already cancelled or timed out.");
+          handleLateValue(value, stage);
+          return;
+        }
+        settled = true; cleanup();
+        if (attempt && !isAttemptCurrent(attempt)){
+          log("Result from “" + stage + "” arrived after cancellation — ignoring it.");
+          handleLateValue(value, stage);
+          reject(cancelledError());
+          return;
+        }
+        resolve(value);
+      }, function(err){
+        if (settled){
+          if (!quietLate) log("Late error from “" + stage + "” ignored — that attempt was already cancelled or timed out: " + formatError(err));
+          return;
+        }
+        settled = true; cleanup();
+        reject(err);
+      });
+    });
+  }
+  function cancellableSleep(ms, attempt){
+    return withTimeout(sleep(ms), ms + 5000, "wait", attempt, true);
+  }
+  // Disconnect/Cancel during picker or setup: reset everything NOW, without
+  // waiting for the hung Bluetooth promise, and invalidate its token.
+  function cancelActiveAttempt(){
+    var attempt = activeAttempt;
+    if (attempt){
+      attempt.cancelled = true;
+      if (attempt.heartbeat){ clearInterval(attempt.heartbeat); attempt.heartbeat = null; }
+      var waiters = attempt.waiters.slice();
+      attempt.waiters = [];
+      activeAttempt = null;
+      attemptSeq++; // invalidate the token for any late settlement
+      log("Cancelling connection attempt #" + attempt.id + " at stage “" +
+          (attempt.stage || connectStage) + "” — buttons reset immediately; " +
+          "any late Bluetooth result will be ignored.");
+      for (var i = 0; i < waiters.length; i++) waiters[i](cancelledError());
+    } else {
+      log("Cancel tapped with no active attempt — resetting connection UI.");
+    }
+    cancelRequested = true;
+    connecting = false; setupInProgress = false; connected = false;
+    stopKeepalive(); releaseWakeLock();
+    writeChain = Promise.resolve();
+    if (device && device.gatt && device.gatt.connected){
+      ignoreNextDisconnect = true;
+      try {
+        device.gatt.disconnect();
+        log("GATT disconnected as part of cancel; selected device kept for reconnect.");
+      } catch (e) { log("Cancel disconnect failed: " + formatError(e)); }
+    }
+    writeChar = null; notifyChar = null; notifyListenerChar = null;
+    document.body.classList.remove("simulating");
+    if (mode === "real") mode = "none";
+    cadence = null; currentOutput = null; outputSamples = [];
+    setStatus("Cancelled — not connected", "");
+    setDeviceNameLabel(null);
+    setReadoutState("Connection attempt cancelled and buttons reset. If Bluefy's device " +
+      "picker is still open, close it — a late pick will be ignored. Then tap " +
+      (device ? "“Reconnect to selected bike” or search again."
+              : "“Connect to bike” again."), "pending");
+    renderButtons();
+  }
+
+  function withRetries(stageLabel, fn, attempts, delayMs, timeoutMs, attempt){
+    return (async function(){
+      var lastErr = null;
+      for (var i = 1; i <= attempts; i++){
+        throwIfStale(attempt);
+        try {
+          log(stageLabel + " — attempt " + i + "/" + attempts +
+              " (timeout " + Math.round((timeoutMs || 12000)/1000) + "s)…");
+          var result = await withTimeout(fn(i), timeoutMs || 12000, stageLabel, attempt);
+          throwIfStale(attempt);
+          log(stageLabel + " — success (attempt " + i + "/" + attempts + ")");
+          return result;
+        } catch (err) {
+          if (!isAttemptCurrent(attempt)) throw err; // cancelled — unwind quietly
+          lastErr = err;
+          log(stageLabel + " — attempt " + i + "/" + attempts + " failed: " + formatError(err));
+          if (err && err.name === "TimeoutError"){
+            log(stageLabel + " timed out — not retrying this stage; resetting so you can reconnect.");
+            throw err;
+          }
+          if (i < attempts){
+            log("Retrying " + stageLabel + " in " + delayMs + " ms…");
+            await cancellableSleep(delayMs, attempt);
+          }
+        }
+      }
+      throw lastErr;
+    })();
+  }
+
+  function onGattDisconnected(){
+    log("gattserverdisconnected event received (connected=" + connected +
+        ", setupInProgress=" + setupInProgress + ", stage=“" + connectStage + "”)");
+    if (ignoreNextDisconnect){
+      ignoreNextDisconnect = false;
+      log("(Expected disconnect — we closed the link ourselves after a failed attempt.)");
+      return;
+    }
+    if (setupInProgress){
+      disconnectedDuringSetup = true;
+      log("Link dropped during setup — the retry logic will try again on the same selected device.");
+      return;
+    }
+    if (connected){
+      onDisconnected("The bike dropped the connection. Pedal to wake it (flashing blue light), " +
+                     "then tap “Reconnect to selected bike”.");
+    } else {
+      log("Disconnect event while not connected — nothing to tear down; selected device kept for reconnect.");
+      renderButtons();
+    }
+  }
+
+  function attachDisconnectListener(dev){
+    if (listenerDevice === dev) return;
+    listenerDevice = dev;
+    dev.addEventListener("gattserverdisconnected", onGattDisconnected);
+    log("Disconnect listener attached to selected device.");
+  }
+
+  function handleSetupFailure(err, stage){
+    var label = device ? (device.name || "(unnamed device)") : "(no device)";
+    log("Connection FAILED at stage “" + stage + "” for device “" + label + "”: " + formatError(err));
+    stopKeepalive();
+    if (device && device.gatt && device.gatt.connected){
+      ignoreNextDisconnect = true; // keep the specific error below, not the generic drop message
+      try { device.gatt.disconnect(); log("Disconnected cleanly after failed setup; selected device kept."); }
+      catch (e) { log("Cleanup disconnect also failed: " + formatError(e)); }
+    }
+    writeChar = null; notifyChar = null; notifyListenerChar = null;
+    connected = false; connecting = false; // already logged the specific failure above;
+    onDisconnected(); // no generic "Disconnected" line, messages set below
+    setStatus("Connection failed", "");
+    setDeviceNameLabel(null);
+    if (err && err.name === "TimeoutError"){
+      setReadoutState("Timed out at “" + stage + "” — Bluefy/Bluetooth didn't answer, so the " +
+        "attempt was reset and the buttons are free again. Keep pedalling so the blue light " +
+        "flashes, make sure the Echelon app is closed, then tap “Reconnect to selected bike” " +
+        "to retry without the picker.", "pending");
+    } else if (pickerNoOptional &&
+               (stage.indexOf("Echelon service") === 0 || stage.indexOf("characteristic") !== -1)){
+      setReadoutState("Good diagnostic result: the picker test (no optionalServices) returned " +
+        "“" + label + "”, so optionalServices is the likely culprit when tapping the bike did " +
+        "nothing — but Bluefy then blocked reading the Echelon service without it (" +
+        formatError(err) + "). Copy the diagnostics log below and send it to Roman. Nothing " +
+        "was changed on the bike.", "pending");
+    } else if (stage.indexOf("Echelon service") === 0 || stage.indexOf("characteristic") !== -1){
+      setReadoutState("“" + label + "” connected, but the Echelon service/characteristics " +
+        "couldn't be found after retries (" + formatError(err) + "). Either it isn't the bike, " +
+        "or another app (Echelon) still holds it. Close the Echelon app, keep pedalling so the " +
+        "blue light flashes, then tap “Reconnect to selected bike” — or search again and pick " +
+        "ECHEX-5-…. Nothing was changed on the bike.", "pending");
+    } else {
+      setReadoutState("Connection failed at “" + stage + "” (" + formatError(err) + "). " +
+        "Keep pedalling so the blue light flashes, make sure the Echelon app is closed, then tap " +
+        "“Reconnect to selected bike” to retry without the picker. If it keeps failing, copy the " +
+        "diagnostics log below and send it to Roman.", "pending");
+    }
+    renderButtons(); // reveals "Reconnect to selected bike"
+  }
+
+  // Runs GATT connect -> service -> characteristics -> notifications -> init
+  // on the already-selected `device`. Used both right after the picker and
+  // from the Reconnect button. Never throws; failures land in the log + UI.
+  async function setupSelectedDevice(source, attempt){
+    if (!attempt) attempt = beginAttempt(source);
+    var label = device.name || "(unnamed device)";
+    connecting = true; setupInProgress = true; cancelRequested = false;
+    setDeviceNameLabel(device);
+    renderButtons();
+    setStatus("Connecting…", "busy");
+    log((source === "reconnect" ? "Reconnecting" : "Connecting") +
+        " to selected device: name=“" + label + "” id=" + (device.id || "(none reported)") +
+        (source === "reconnect" ? " (picker skipped — reusing selected device)" : ""));
+
+    for (var setupAttempt = 1; setupAttempt <= 3; setupAttempt++){
+      disconnectedDuringSetup = false;
+      try {
+        throwIfStale(attempt);
+        setAttemptStage(attempt, "GATT connect (gatt.connect)");
+        var server;
+        if (device.gatt && device.gatt.connected){
+          log("gatt.connect() — already connected, reusing existing GATT server.");
+          server = device.gatt;
+        } else {
+          server = await withRetries("gatt.connect()", function(){ return device.gatt.connect(); },
+                                     3, 700, 15000, attempt);
+          if (!server) server = device.gatt;
+        }
+        throwIfStale(attempt);
+        log("GATT connected to “" + label + "”. Waiting 500 ms before service discovery (Bluefy/iOS settle)…");
+        await cancellableSleep(500, attempt);
+        throwIfStale(attempt);
+
+        setAttemptStage(attempt, "Echelon service (getPrimaryService)");
+        var service = await withRetries("getPrimaryService(Echelon " + SERVICE_UUID + ")",
+          function(){ return server.getPrimaryService(SERVICE_UUID); }, 3, 450, 10000, attempt);
+
+        setAttemptStage(attempt, "write characteristic (getCharacteristic)");
+        writeChar = await withRetries("getCharacteristic(write " + WRITE_UUID + ")",
+          function(){ return service.getCharacteristic(WRITE_UUID); }, 3, 450, 10000, attempt);
+
+        setAttemptStage(attempt, "notify characteristic (getCharacteristic)");
+        notifyChar = await withRetries("getCharacteristic(notify " + NOTIFY_UUID + ")",
+          function(){ return service.getCharacteristic(NOTIFY_UUID); }, 3, 450, 10000, attempt);
+
+        setAttemptStage(attempt, "notifications (startNotifications)");
+        if (notifyListenerChar !== notifyChar){
+          notifyChar.addEventListener("characteristicvaluechanged", onNotification);
+          notifyListenerChar = notifyChar;
+          log("Notification listener attached to notify characteristic.");
+        }
+        await withRetries("startNotifications()",
+          function(){ return notifyChar.startNotifications(); }, 3, 450, 10000, attempt);
+        throwIfStale(attempt);
+
+        mode = "real";
+        onConnected(label); // resets session + first-frame flags; setup flag stays on through init
+        setupInProgress = true; connecting = true; // busy (Cancel offered) until init finishes
+        renderButtons();
+
+        setAttemptStage(attempt, "init frames");
+        log("Notifications on. Sending init frames (A1, A3, B0 — read-only, no resistance commands)…");
+        for (var f = 0; f < INIT_FRAMES.length; f++){
+          log("Sending init frame " + INIT_FRAMES[f].label + "  " + hex(INIT_FRAMES[f].bytes) + "…");
+          await enqueueWrite(INIT_FRAMES[f].bytes, INIT_FRAMES[f].label, false, attempt, 10000);
+          throwIfStale(attempt);
+          log("Init frame " + INIT_FRAMES[f].label + " — sent.");
+          await cancellableSleep(300, attempt);
+        }
+
+        throwIfStale(attempt);
+        startKeepalive();
+        setupInProgress = false; connecting = false;
+        setAttemptStage(attempt, "connected");
+        endAttempt(attempt);
+        log("Setup complete: init done, keepalive running (1/s). Waiting for first D1/D2 frames…");
+        renderButtons();
+        return true;
+      } catch (err) {
+        if (!isAttemptCurrent(attempt)){
+          // Cancel/timeout already reset the UI; this late unwind must not touch it.
+          log("Setup for attempt #" + attempt.id + " unwound after cancellation — ignoring: " + formatError(err));
+          endAttempt(attempt);
+          renderButtons();
+          return false;
+        }
+        var stageAtFailure = attempt.stage || connectStage;
+        log("Setup attempt " + setupAttempt + "/3 failed at stage “" + stageAtFailure + "”: " + formatError(err));
+        stopKeepalive();
+        var linkDropped = disconnectedDuringSetup || !(device.gatt && device.gatt.connected);
+        // gatt.connect() already retried itself 3x; a whole-setup retry is for
+        // the link dropping after connect (during discovery/notifications/init).
+        // A timeout resets immediately instead — the stage already waited 10–15s.
+        if (setupAttempt < 3 && linkDropped && !(err && err.name === "TimeoutError") &&
+            stageAtFailure.indexOf("GATT connect") !== 0){
+          log("Link dropped during setup — retrying whole setup on the same selected device in 800 ms " +
+              "(setup attempt " + (setupAttempt + 1) + "/3)…");
+          connected = false; connecting = true;
+          writeChar = null; notifyChar = null; notifyListenerChar = null;
+          setStatus("Reconnecting…", "busy");
+          renderButtons();
+          try {
+            await cancellableSleep(800, attempt);
+          } catch (sleepErr) {
+            log("Setup retry for attempt #" + attempt.id + " cancelled while waiting — ignoring.");
+            endAttempt(attempt);
+            renderButtons();
+            return false;
+          }
+          continue;
+        }
+        setupInProgress = false; connecting = false;
+        handleSetupFailure(err, stageAtFailure);
+        endAttempt(attempt);
+        renderButtons();
+        return false;
+      }
+    }
+    return false;
+  }
+
+  // searchMode: "service" (Echelon service filter) | "name" (ECHEX prefix,
+  // UPPERCASE optionalServices) | "all" (acceptAllDevices — no filter, for an
+  // EX-5 whose advertisement doesn't carry the service UUID or name the other
+  // searches filter on; UPPERCASE optionalServices) |
+  // "all-no-optional" / "name-no-optional" (Diagnostics picker tests: same
+  // searches with NO optionalServices at all, isolating whether Bluefy's shim
+  // mishandles that option when a device row is tapped).
+  // Every mode runs the exact same setupSelectedDevice() flow after the
+  // picker — including the picker tests, which still attempt GATT connect +
+  // getPrimaryService in case Bluefy allows service access without
+  // optionalServices.
+  async function connectReal(searchMode){
+    if (connected || connecting || setupInProgress){
+      log("Connect tapped while already " + (connected ? "connected" : "connecting") + " — ignoring.");
+      return;
+    }
+    if (!navigator.bluetooth){
+      noBtBanner.classList.add("show");
+      noBtBanner.scrollIntoView({behavior:"smooth", block:"start"});
+      log("navigator.bluetooth missing — this browser can't do Web Bluetooth");
+      return;
+    }
+    var attempt = beginAttempt("picker");
+    connecting = true; cancelRequested = false; renderButtons();
+    setStatus("Choose your bike…", "busy");
+    var options, searchLabel;
+    pickerNoOptional = (searchMode === "all-no-optional" || searchMode === "name-no-optional");
+    if (searchMode === "all"){
+      options = { acceptAllDevices:true, optionalServices:[SERVICE_UUID_UPPER] };
+      searchLabel = "Connect/search all devices (acceptAllDevices, no filter, UPPERCASE optionalServices)";
+    } else if (searchMode === "name"){
+      options = { filters:[{ namePrefix:"ECHEX" }], optionalServices:[SERVICE_UUID_UPPER] };
+      searchLabel = "namePrefix ECHEX, UPPERCASE optionalServices";
+    } else if (searchMode === "all-no-optional"){
+      options = { acceptAllDevices:true };
+      searchLabel = "PICKER TEST all devices (acceptAllDevices, NO optionalServices)";
+    } else if (searchMode === "name-no-optional"){
+      options = { filters:[{ namePrefix:"ECHEX" }] };
+      searchLabel = "PICKER TEST namePrefix ECHEX, NO optionalServices";
+    } else {
+      options = { filters:[{ services:[SERVICE_UUID] }], optionalServices:[SERVICE_UUID] };
+      searchLabel = "Echelon service filter";
+    }
+    setAttemptStage(attempt, "device picker (requestDevice)");
+    log("Opening device picker: requestDevice (" + searchLabel + "). Pick ECHEX-5-… when it " +
+        "appears. (Picker times out after 60s; “Cancel attempt” resets immediately.)");
+    log("requestDevice options JSON: " + JSON.stringify(options));
+    attempt.heartbeat = setInterval(function(){
+      if (!isAttemptCurrent(attempt)) return;
+      var elapsed = Math.round((Date.now() - attempt.startedAt) / 1000);
+      log("Still waiting for the device picker… " + elapsed + "s elapsed (auto-timeout at 60s; " +
+          "tap “Cancel attempt” to reset now).");
+    }, 15000);
+
+    var dev;
+    try {
+      dev = await withTimeout(navigator.bluetooth.requestDevice(options), 60000,
+                              "device picker (requestDevice)", attempt);
+    } catch (err) {
+      if (!isAttemptCurrent(attempt)){
+        // Cancel already reset the UI; don't overwrite it with this late unwind.
+        log("Device picker for attempt #" + attempt.id + " unwound after cancellation — ignoring: " +
+            formatError(err));
+        endAttempt(attempt);
+        renderButtons();
+        return;
+      }
+      endAttempt(attempt);
+      connecting = false; setupInProgress = false;
+      if (err && err.name === "TimeoutError"){
+        log("Device picker TIMED OUT after 60s — Bluefy never returned a selection or a " +
+            "rejection. Buttons reset; a late pick will be ignored.");
+        onDisconnected();
+        setStatus("Picker timed out — not connected", "");
+        setReadoutState("The device picker timed out after 60 seconds, so the attempt was reset " +
+          "and the buttons are free again. If Bluefy's picker is still open, close it — a late " +
+          "pick will be ignored. If you tapped ECHEX-5-… and nothing happened, open " +
+          "Diagnostics below and tap “Picker test: no optionalServices”, then pick the bike " +
+          "again. Otherwise keep pedalling so the blue light flashes, then tap " +
+          (device ? "“Reconnect to selected bike”, or search again and pick ECHEX-5-…."
+                  : "“Connect to bike” and pick ECHEX-5-…."), "pending");
+      } else if (err && err.name === "NotFoundError"){
+        // Picker cancelled or nothing matched — NOT a connection failure.
+        log("Device picker closed with no device selected (cancelled, or nothing found): " + formatError(err));
+        onDisconnected();
+        setStatus("No device selected", "");
+        setReadoutState("No device was selected, so nothing tried to connect. Keep pedalling so the " +
+          "blue light flashes, close the Echelon app, check Bluefy is allowed under Settings → " +
+          "Privacy & Security → Bluetooth, then tap “Connect to bike” (it searches all " +
+          "devices) and pick ECHEX-5-….", "pending");
+      } else {
+        log("Device picker failed at stage “device picker (requestDevice)”: " + formatError(err));
+        onDisconnected();
+        setStatus("Connection failed", "");
+        setReadoutState("The device picker failed (" + formatError(err) + "). Copy the diagnostics " +
+          "log below and send it to Roman.", "pending");
+      }
+      renderButtons();
+      return;
+    }
+
+    if (attempt.heartbeat){ clearInterval(attempt.heartbeat); attempt.heartbeat = null; }
+    if (!isAttemptCurrent(attempt)){
+      log("Device arrived after cancellation — ignoring it and disconnecting its GATT link if needed.");
+      handleLateValue(dev, "device picker (requestDevice)");
+      endAttempt(attempt);
+      renderButtons();
+      return;
+    }
+    device = dev;
+    setDeviceNameLabel(dev);
+    log("Device selected in picker: name=“" + (dev.name || "(unnamed device)") +
+        "” id=" + (dev.id || "(none reported)"));
+    if (pickerNoOptional){
+      log("Picker test result: selection RETURNED with no optionalServices — so if tapping " +
+          "the bike did nothing in the other searches, optionalServices is the likely culprit. " +
+          "Now attempting GATT connect + getPrimaryService(" + SERVICE_UUID + ") anyway, in " +
+          "case Bluefy allows service access without optionalServices.");
+    }
+    attachDisconnectListener(dev);
+    try {
+      await setupSelectedDevice("picker", attempt);
+    } catch (err) {
+      // setupSelectedDevice handles its own failures; this is a safety net so
+      // the buttons can never stay locked by an unexpected throw.
+      if (isAttemptCurrent(attempt)){
+        log("Unexpected setup error: " + formatError(err) + " — resetting buttons.");
+        connecting = false; setupInProgress = false;
+        endAttempt(attempt);
+        onDisconnected();
+        setStatus("Connection failed", "");
+        setReadoutState("Connection failed (" + formatError(err) + "). Tap “Reconnect to " +
+          "selected bike” to retry, or copy the diagnostics log and send it to Roman.", "pending");
+      }
+    } finally {
+      renderButtons();
+    }
+  }
+
+  /* ---------- Simulator (test only) ---------- */
+  function simWrite(bytes, label){
+    log("→ [sim] " + label + "  " + hex(bytes));
+    return sleep(60);
+  }
+  function startSimulator(){
+    device = null; // simulator replaces any selected bike; hide Reconnect
+    mode = "sim";
+    document.body.classList.add("simulating");
+    // revs starts at a large cumulative count, like a real bike mid-life,
+    // so the session-distance baseline logic gets exercised too.
+    sim = { level:12, elapsed:0, tick:0, revs:12345.6 };
+    log("Simulator started — this is NOT a real bike");
+    onConnected("Simulated Echelon (demo only)");
+    setTimeout(function(){
+      if (mode === "sim" && sim)
+        handleFrame(new Uint8Array([0xF0,0xD2,0x01,sim.level,(0xA2+sim.level)&0xff]));
+    }, 400);
+    sim.timer = setInterval(function(){
+      if (mode !== "sim" || !sim) return;
+      sim.tick++; sim.elapsed++;
+      var simCadence = Math.round(84 + 16*Math.sin(sim.tick/5) + (Math.random()*4-2));
+      sim.revs += simCadence / 60;
+      var revInt = Math.floor(sim.revs);
+      var d1 = new Uint8Array(13);
+      d1[0]=0xF0; d1[1]=0xD1; d1[2]=0x09;
+      d1[3]=(sim.elapsed>>8)&0xff; d1[4]=sim.elapsed&0xff;
+      d1[5]=(revInt>>>24)&0xff; d1[6]=(revInt>>>16)&0xff;
+      d1[7]=(revInt>>>8)&0xff;  d1[8]=revInt&0xff;
+      d1[9]=(simCadence>>8)&0xff; d1[10]=simCadence&0xff;
+      handleFrame(d1);
+      // Simulate the rider turning the knob: level drifts up, then back down,
+      // so output climbs, max output captures the peak, then eases off.
+      if (sim.tick % 4 === 0){
+        sim.level += (Math.floor(sim.tick/24) % 2 === 0) ? 1 : -1;
+        sim.level = Math.max(6, Math.min(24, sim.level));
+        handleFrame(new Uint8Array([0xF0,0xD2,0x01,sim.level,(0xA2+sim.level)&0xff]));
+      }
+    }, 1000);
+  }
+
+  /* ---------- Controls (connection only) ---------- */
+  unitMetricBtn.addEventListener("click", function(){ setUnits("metric", true); });
+  unitImperialBtn.addEventListener("click", function(){ setUnits("imperial", true); });
+  resetBtn.addEventListener("click", function(){ resetSession(true); });
+  connectBtn.addEventListener("click", function(){ connectReal("all"); });
+  reconnectBtn.addEventListener("click", function(){
+    if (!device || connected || connecting || setupInProgress) return;
+    log("“Reconnect to selected bike” tapped for “" + (device.name || "(unnamed device)") + "”.");
+    attachDisconnectListener(device);
+    setupSelectedDevice("reconnect");
+  });
+  fallbackBtn.addEventListener("click", function(){ connectReal("name"); });
+  serviceFilterBtn.addEventListener("click", function(){ connectReal("service"); });
+  pickerTestAllBtn.addEventListener("click", function(){ connectReal("all-no-optional"); });
+  pickerTestNameBtn.addEventListener("click", function(){ connectReal("name-no-optional"); });
+  simBtn.addEventListener("click", startSimulator);
+  disconnectBtn.addEventListener("click", function(){
+    if (mode === "sim"){
+      if (sim && sim.timer) clearInterval(sim.timer);
+      onDisconnected("Simulator stopped.");
+    } else if (connecting || setupInProgress || activeAttempt){
+      log("Cancel/Disconnect tapped during picker/setup — cancelling attempt and resetting UI now.");
+      cancelActiveAttempt();
+    } else if (device && device.gatt && device.gatt.connected){
+      log("Disconnect tapped — closing GATT link (selected device kept for reconnect).");
+      device.gatt.disconnect(); // fires gattserverdisconnected
+    } else {
+      onDisconnected();
+    }
+  });
+
+  $("copyLogBtn").addEventListener("click", function(){
+    var text = logLines.join("\n");
+    function done(){ log("Log copied to clipboard"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(); });
+    } else fallbackCopy();
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ log("Copy failed — long-press the log to select it manually"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible" && connected) requestWakeLock();
+  });
+
+  /* ---------- Startup ---------- */
+  if (!navigator.bluetooth){
+    noBtBanner.classList.add("show");
+    log("Web Bluetooth not available in this browser (expected in Safari / Muse). Use Bluefy on iPhone.");
+  } else {
+    log("Web Bluetooth available.");
+    if (navigator.bluetooth.getAvailability){
+      navigator.bluetooth.getAvailability().then(function(ok){
+        log("Bluetooth adapter available: " + ok);
+        if (!ok) setReadoutState("Bluetooth looks switched off on this device — turn it on, then connect.", "pending");
+      }).catch(function(){});
+    }
+  }
+  log("Search modes: “Connect to bike” = acceptAllDevices (search all) with UPPERCASE " +
+      "optionalServices — primary, because the EX-5 doesn't advertise the Echelon service " +
+      "so a service-filtered list is empty; “ECHEX name” = namePrefix ECHEX (the EX-5 " +
+      "advertises as ECHEX-5-…) with UPPERCASE optionalServices; demoted “Service-filter " +
+      "search” = Echelon service filter. Diagnostics also has " +
+      "picker tests with NO optionalServices (all devices, and ECHEX name) for when tapping " +
+      "ECHEX-5-… in Bluefy's list does nothing. Every attempt logs its exact requestDevice " +
+      "options JSON. After a failed attempt, “Reconnect to selected bike” retries the same " +
+      "device without the picker.");
+  log("Hang protection: picker times out after 60s (heartbeat log every 15s while waiting); " +
+      "GATT connect 15s, service/characteristic/notification/init stages 10s each. " +
+      "“Cancel attempt” during picker/setup resets buttons immediately and late Bluetooth " +
+      "results are ignored.");
+  log("Read-only display: resistance (D2), cadence + ride time (D1). No resistance-setting frames are sent.");
+  log("Speed = cadence × 0.37497622 km/h; distance from revolution counter (×0.0062496037 km/rev) " +
+      "or speed integration if the counter is static; output estimated from cadence + resistance. " +
+      "Estimates may differ from the Echelon app.");
+
+  setUnits(units, false);
+  renderLevel(); renderButtons();
+})();
+</script>
+</body>
+</html>
