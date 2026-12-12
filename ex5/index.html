@@ -50,7 +50,7 @@
 </head>
 <body>
 <header>
-  <h1>EX-5 Dashboard</h1>
+  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v2</span></h1>
   <div class="status"><span id="dot" class="dot"></span><span id="statusText">Disconnected</span></div>
 </header>
 
@@ -123,6 +123,7 @@
   ];
   const KEEPALIVE = [0xF0, 0xA0, 0x01, 0x01, 0x92];  // polled every second
   let writeChar = null, pollTimer = null;
+  const lastRx = {};
   async function send(bytes, quiet) {
     if (!writeChar) { log('No connection: connect first'); return; }
     const u8 = new Uint8Array(bytes);
@@ -201,8 +202,12 @@
 
   // ---- BLE packet parsing ----
   function onNotify(ev) {
-    const d = new Uint8Array(ev.target.value.buffer);
-    log('RX ' + [...d].map(b => b.toString(16).padStart(2, '0')).join(' '));
+    const v = ev.target.value;
+    const d = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    const hex = [...d].map(b => b.toString(16).padStart(2, '0')).join(' ');
+    const key = ev.target.uuid.slice(4, 8);
+    // only log a packet when it differs from the previous one on that characteristic
+    if (lastRx[key] !== hex) { lastRx[key] = hex; log('RX[' + key + '] ' + hex); }
     if (d[0] !== 0xF0) return;
     if (d[1] === 0xD1 && d.length >= 11) {
       update({ cadence: (d[9] << 8) | d[10] });
@@ -230,6 +235,17 @@
       const nt = await svc.getCharacteristic(NOTIFY_C);
       await nt.startNotifications();
       nt.addEventListener('characteristicvaluechanged', onNotify);
+      try {   // diagnostics: list every characteristic and listen on any other notifier
+        const all = await svc.getCharacteristics();
+        for (const ch of all) {
+          const p = ch.properties;
+          log('CHAR ' + ch.uuid.slice(4, 8) + ' ' + ['read', 'write', 'writeWithoutResponse', 'notify', 'indicate'].filter(k => p[k]).join(','));
+          if (ch.uuid !== NOTIFY_C && (p.notify || p.indicate)) {
+            await ch.startNotifications();
+            ch.addEventListener('characteristicvaluechanged', onNotify);
+          }
+        }
+      } catch (e) { log('ENUM ' + e.message); }
       writeChar = wr;
       for (const c of INIT_CMDS) { await send(c); await new Promise(r => setTimeout(r, 150)); }
       if (pollTimer) clearInterval(pollTimer);
