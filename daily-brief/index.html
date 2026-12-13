@@ -511,6 +511,157 @@
     <script>
       var EDITIONS = [
         {
+          date: "Sunday, December 13, 2026",
+          iso: "2026-12-13",
+          audio: [
+            {
+              label: "Listen to this edition · 8:30",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-13.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "belairdirect quotes inside ChatGPT, ING plans payments by assistant — quote there, commit at home",
+              minutes: 4,
+              synopsis: "On Dec 11, 2026 belairdirect became the first Canadian auto insurer offering auto quotes in ChatGPT (eligible Ontario drivers, one vehicle/one driver), answering conversationally then reviewing and confirming; purchase still completes on belairdirect.com or by phone, and the plugin connects to its secure quoting tool with consents and disclosures built in. The same day ING was reported planning a Q1 2027 Netherlands assistant that carries out customer payments.",
+              why: "The copyable pattern is quote in the assistant, commit in the institution's own channel — decide where that line sits before assistants execute.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Cantech Letter",
+                  url: "https://www.cantechletter.com/newswires/belairdirect-becomes-first-canadian-auto-insurer-to-offer-auto-insurance-quoting-in-chatgpt/"
+                },
+                {
+                  name: "The World of AI",
+                  url: "https://theworldofai.org/ai-news/14f48fd8/"
+                }
+              ]
+            },
+            {
+              headline: "Citizens Bank: containment doubled to 60% — concierge plus hard-coded rules",
+              minutes: 3,
+              synopsis: "Citizens Bank's AWS re:Invent session reported self-service containment doubling from 30% to 60% with satisfaction rising, intents growing from 6 to 30+, and development cycles shrinking from months to weeks, starting in credit-card services. The design pairs an agentic concierge with deterministic identity and disclosure rules that override generation; one rollout was stopped when human escalation was inconsistent.",
+              why: "Demand containment paired with satisfaction, and treat breakout-to-human as a release gate, not a feature.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Newsfilter (AWS re:Invent session summary)",
+                  url: "https://newsfilter.io/interviews/citizens-bank-building-ai-native-cx-from-vision-to-production-eb765ff43cac5e1dbd98f5dc193dea77"
+                }
+              ]
+            },
+            {
+              headline: "Only 20% of bank leaders see sustained AI value — Citi, Ally and Schwab explain their filters",
+              minutes: 6,
+              synopsis: "Accenture finds 20% of bank leaders report widespread, sustained AI value, while Evident reports banks advanced AI use roughly three times faster in 2025. Citi refuses to fund work without a pre-defined value path; Ally screens for 10x rather than 10% improvement; Schwab screens on strategy, ROI and scalability, with client trust outranking ROI — none credited model selection.",
+              why: "The filter is the strategy — a written value path before code, order-of-magnitude screening, trust as a binding constraint.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CFO Observer",
+                  url: "https://cfoobserver.com/articles/only-20-of-bank-leaders-see-sustained-ai-value-accenture-finds"
+                }
+              ]
+            },
+            {
+              headline: "Real-Time Rail: live with eight participants, no Big Six — RBC plans Q2 2027",
+              minutes: 10,
+              synopsis: "Payments Canada launched the Real-Time Rail Nov 9, 2026 with eight participants and no Big Six bank; payments settle in seconds 24/7 only between connected institutions, with RBC planning to connect in Q2 2027. ISO 20022 data travels with each payment and four centralized fraud controls are mandatory, but confirmation of payee covers consumer accounts only at launch.",
+              why: "Build reconciliation that reads ISO 20022 data, and keep your own call-back check on supplier bank-detail changes — instant settlement cannot easily be pulled back.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Think Insights",
+                  url: "https://thinkinsights.net/community/canadas-real-time-rail-arrives"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: HashiCorp HCP Terraform breach reaches customers — service still suspended",
+              minutes: 25,
+              synopsis: "HashiCorp suspended HCP Terraform Dec 9, 2026 after unauthorized access and on Dec 11 confirmed a small subset of customers were impacted and notified directly; as of Dec 12 the service remained in full outage with no return date. Two HashiCorp GitHub bot accounts had pushed secret-exfiltrating workflows into 12 repositories including the AWS, Azure and Google providers; no published release was compromised and self-hosted products are unaffected.",
+              why: "Treat long-lived workspace-variable keys as compromised, pin versions, disable auto-upgrades, audit cloud logs back to Dec 5, and suspend the service's repo access while it is down.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Scalr",
+                  url: "https://scalr.com/learning-center/hashicorp-ci-breach-what-terraform-users-should-do"
+                }
+              ]
+            },
+            {
+              headline: "Next.js security release Tuesday Dec 15: eight highs, patch only on 16.5.x",
+              minutes: 10,
+              synopsis: "Next.js's scheduled Dec 15, 2026 security release fixes eight high, one medium and one low severity issues, plus one medium in Vercel's integration, shipping only on the 16.5.x line. No components, CVEs or exploitation status are disclosed before release, and whether the 15.5 line gets backports is unstated.",
+              why: "Anything on 16.4 or older takes a minor upgrade Tuesday, not a patch bump — schedule the branch and test slot now.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Erratums",
+                  url: "https://www.erratums.com/blogs/nextjs-security-release-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "Mozilla: GPT-6 Cyber pipeline found 146 Firefox bugs in three weeks, 17 high severity",
+              minutes: 4,
+              synopsis: "Mozilla's agentic GPT-6 Cyber workflow found 146 bugs in current Firefox code in about three weeks, 17 high severity, with roughly 8x more bugs found and fixed in 2026 than 2025. The pipeline is a thin Python wrapper on the Codex SDK: one VM per target, a deterministic crash gate, an independent second checking agent, variant scans, and two engineers reviewing every patch.",
+              why: "Borrow the pattern — deterministic gate first, independent checker second, humans own the fix.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Growth Engineer",
+                  url: "https://growthengineer.ai/news/mozilla-finds-146-firefox-bugs-in-three-weeks-with-gpt-6-cyber"
+                }
+              ]
+            },
+            {
+              headline: "Claude Code 2.1.346: sandbox can clone repos (opt-in), program files read-only, plugin secrets warned",
+              minutes: 9,
+              synopsis: "Claude Code 2.1.346 (Dec 11, 2026) adds opt-in sandbox repository creation on macOS, makes its own program files read-only in the sandbox, warns on plugin uninstall about leftover saved secrets, and adds a switch controlling whether system prompts enter trace output. A reported issue flags sandboxed Bash hangs when recursive read-deny globs traverse large trees.",
+              why: "Set sandbox, telemetry and plugin-secret postures explicitly in team configuration — an unchosen default is still a policy.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "JoinNextDev",
+                  url: "https://www.joinnextdev.com/blog/ai-tools-weekly-claude-code-21346-sandbox-3-more-updates"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How to Build AI Agents That Don't Die After the Demo\": five phases, five questions",
+              minutes: 17,
+              synopsis: "The Applied AI runs one IT help-desk agent through five phases — Build, Ground, Run & optimize, Govern, Surface — with cost illustrations for model routing and per-ticket caps. It closes with a five-question go-live test covering ownership, permission-trimmed knowledge, a real-case scorecard under a cost cap, identity and audit, and living where people work.",
+              why: "Run the five questions as a go-live gate in one meeting — any \"not yet\" means it is not ready.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "The Applied AI · video",
+                  url: "https://www.youtube.com/watch?v=l-1aHLt8PJU"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Saturday, December 12, 2026",
           iso: "2026-12-12",
           audio: [
