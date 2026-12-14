@@ -511,6 +511,176 @@
     <script>
       var EDITIONS = [
         {
+          date: "Monday, December 14, 2026",
+          iso: "2026-12-14",
+          audio: [
+            {
+              label: "Listen to this edition · 9:22",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-14.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "RBC and Bell fund a $20M AI security institute at U of T — secure agent architecture on the agenda",
+              minutes: 7,
+              synopsis: "On Dec 14, 2026 RBC ($8.5M) and Bell Canada ($1.5M) donations, matched by the University of Toronto for a $20M total, establish the RBC Institute in AI Security (housing the Bell AI Security Innovation Fund), led by Nicolas Papernot. Its four approaches: specialized open-source models with transparent data provenance, rigorous AI safety/security evaluation, secure multi-layer AI-agent architecture for high-risk environments such as financial institutions, and sovereign/decentralized infrastructure including verifying an agent's safety and reputation before it exchanges corporate data.",
+              why: "A Canadian bank is buying a seat where agent-security standards get written — and building the talent pipeline partners will hire from.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "University of Toronto",
+                  url: "https://defygravitycampaign.utoronto.ca/news-and-stories/rbc-and-bell-canada-new-ai-security-institute-at-u-of-t/"
+                }
+              ]
+            },
+            {
+              headline: "Axos Bank runs agents on five platforms and builds its own harness — only 30% scope access before launch",
+              minutes: 5,
+              synopsis: "Axos Bank runs AI agents on Anthropic, Azure, AWS, n8n and Kindo simultaneously rather than standardizing (IDC: only 8% of organizations plan a single agentic vendor, 73% multi-vendor), and its CISO says no vendor yet gives one governance view across all of them, so the bank builds its own harness: access scope, contacts, job end, output review. Gravitee's November survey of 900 leaders found only 30% define agent access scope before go-live, 23% of agents run fully autonomously, 52% reported an agent security/privacy incident in the past year, and preparedness fell from 47% to 29% in six months.",
+              why: "Multi-vendor is the default; the harness you own is the governance — build the layers carrying your standards, buy the commodity loop.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "CIO Monitor",
+                  url: "https://ciomonitor.com/articles/axos-runs-agents-across-five-ai-platforms-and-builds-its-own-harness"
+                }
+              ]
+            },
+            {
+              headline: "LMAX opens institutional market data to agents over MCP — liquidity is the missing link",
+              minutes: 2,
+              synopsis: "On Dec 14, 2026 LMAX Group launched an MCP server (via LMAX Omnia, listed in leading registries) giving AI agents direct access to its fiat and digital-asset pricing and market data, with Omnia acting as an any-to-any conversion and execution layer across on-chain and off-chain settlement with no minimum transaction size. CEO David Mercer's argument: agentic-payments work focuses on moving value; the missing link is connecting those flows to real liquidity and markets.",
+              why: "Market data is becoming an agent-native interface — entitlements, rate limits and per-query audit trails are the design questions.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "Disruption Banking",
+                  url: "https://www.disruptionbanking.com/2026/12/14/lmax-group-brings-institutional-market-data-to-agentic-finance/"
+                }
+              ]
+            },
+            {
+              headline: "iFAST's AI Stella prepares payments from chat or a bill photo — customer still confirms",
+              minutes: 4,
+              synopsis: "On Dec 14, 2026 iFAST Global Bank (UK) launched an enhanced AI Stella co-pilot that prepares payments and transfers from natural-language text/voice or uploaded bill/invoice images, identifies recipients, answers from an approved knowledge base, and generates spending insights. It is opt-in, and every payment requires customer review and confirmation with existing Digital Token authentication, transaction limits and fraud prevention unchanged.",
+              why: "Prepare in the assistant, commit under existing authentication — the belairdirect line, now applied to payments.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "ValueSpectrum / GlobeNewswire",
+                  url: "https://www.valuespectrum.com/corporate_news/1546135-ifast-global-bank-advances-conversational-banking-with-enhanced-ai-stella"
+                }
+              ]
+            },
+            {
+              headline: "Japan sets a timetable: 41 banks live on tokenized-deposit settlement in January 2027",
+              minutes: 7,
+              synopsis: "From January 2027, 41 Japanese banks are expected to begin live interbank settlement using tokenized deposits (led by GMO Aozora Net Bank; only GMO Aozora and Hokkoku Bank use them in practice today), while the Bank of Japan technically tests tokenizing banks' current-account reserve deposits and the ruling LDP asks for a roadmap on tokenized government bonds and money-market funds by end of fiscal 2026 and listed shares/corporate bonds by summer 2027. The central bank's stated worry is format fragmentation blocking transfers between banks issuing in different formats; a public-private council roadmap is expected January 2027.",
+              why: "Interoperability first, volume second — Canada's tokenized-deposit conversation hits the same fork.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "ASA News",
+                  url: "https://asiastablecoin.substack.com/p/japan-sets-a-timetable-for-tokenized"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: F5 AI Guardrails zero-day exploited; Letta ships default superuser credentials (9.8)",
+              minutes: 16,
+              synopsis: "F5 confirms two zero-days exploited before fixes: CVE-2026-145717 (CVSS 9.8 unauthenticated RCE in BIG-IP APM with a VDI profile configured; ~13,964 APM systems internet-reachable Dec 12 per Shadowserver; engineering hotfix, iRule workaround via Support) and CVE-2026-144435 (SSRF in AI Guardrails / AI Red Team by a high-privilege admin when private workflow URLs are enabled; fixed in 10.160.5.1; no workaround except revoking untrusted access; both on CISA KEV). Separately, CVE-2026-150649 (CVSS 9.8, published Dec 12): Letta through 0.16.8 ships a compose.yaml exposing its PostgreSQL superuser on port 5432 with default letta/letta credentials, letting an unauthenticated attacker read/modify every tenant's agents, messages and secrets and run OS commands via COPY FROM PROGRAM; no fix listed yet.",
+              why: "Patch the guardrail and audit its admins; hunt the estate for default-credential agent infrastructure and treat any exposure as presumptive compromise.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "ITdaily",
+                  url: "https://itdaily.com/news/security/f5-big-ip-apm-flaws-exploited/"
+                },
+                {
+                  name: "Security Arsenal",
+                  url: "https://securityarsenal.com/blog/cve-2026-150649-lettas-exposed-postgresql-superuser-detection-and-remediation-guide-for-a-98-critical-default-credential-flaw"
+                }
+              ]
+            },
+            {
+              headline: "Twenty coding agents caught zero of 12 planted bugs — deterministic gates, not second reviewers",
+              minutes: 13,
+              synopsis: "Google Cloud's Dec 12, 2026 study (1,300+ graded runs, 90 security simulations) found 20 parallel workers passed 81.2% of standard checks but caught 0 of 12 planted faults; 27 of 37 runs passing the agent's own tests failed a hidden answer key; agents told to double-check claimed 304 corner cases but tested 37; and a second AI reviewer blocked none of the first's missed attacks (same-family reviewers passed 87–100% of misses). What worked: deterministic merge-path gates — mutation testing, a ratchet blocking deleted/regressed tests, a zero-mock check — run from the protected target branch; the final setup caught 12 of 12 faults. A separate arXiv preprint (Dec 8, not peer-reviewed) found four coding agents followed only 38.4–52.5% of process rules in their instructions across 100 tasks.",
+              why: "A green checkmark is a claim, the exit code is evidence — put gates the agent cannot edit in the merge path.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Medium / Akhil",
+                  url: "https://medium.com/@AkhilAIWorld/google-ran-20-ai-coding-agents-in-parallel-they-caught-zero-of-12-planted-bugs-5d813c642a2d"
+                },
+                {
+                  name: "Bleen",
+                  url: "https://bleen.au/articles/preprint-finds-four-coding-agents-followed-only-38-4-to-52-5-cda24"
+                }
+              ]
+            },
+            {
+              headline: "Coding-agent economics: routing halves cost, releases triple, hourly billing squeezes",
+              minutes: 6,
+              synopsis: "Databricks reports Smart Router model routing cut internal coding-agent costs up to 50% in a trial with nearly 800 engineers (longest sessions nearly half, typical interactive sessions over a third less, no measurable quality/productivity drop; 43% of Claude Code and 38% of Codex benchmark tasks routed to open-weight models). Hacobell reports median PR-to-merge time falling from ~75 hours to 20–30 and production releases rising from 4–9 to 12–15 per month with agents on implementation/tests and people on requirements/acceptance. Morningstar's Luke Yang warns hourly-billed IT services firms bill less for the same work as coding speeds up, with some exploring fixed-price or outcome-based fees (no signed example cited).",
+              why: "Route models by task, measure cost per accepted change, and expect vendor pricing models to move before rate cards do.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Vibe Coding Weekly",
+                  url: "https://vibecodingweekly.substack.com/p/vibe-coding-weekly-59"
+                }
+              ]
+            },
+            {
+              headline: "RGP: 84% expect AI impact in two years, 3% have the foundations to scale it",
+              minutes: 8,
+              synopsis: "RGP's 2026 CIO & CTO Perspectives study (400 C-level technology executives, Sept 2026) finds 84% confident of significant AI business impact within two years but only 3% with all four foundations: aligned AI strategy (30%), fully connected data (7%), extensively redesigned work (17%), AI integrated into decisions (23%). Seventy percent blame organizational rather than technical reasons for shortfalls; 97% expect to fund AI by redirecting existing resources, including 21% from cybersecurity or risk; organizations that extensively redesigned work report 86% of major initiatives hitting outcomes vs 34% that did not.",
+              why: "Confidence is not readiness — and funding AI out of the security budget should be an explicit trade, not drift.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "RGP / Business Wire",
+                  url: "https://rgp.com/press/rgp-study-84-of-technology-leaders-expect-significant-business-impact-from-ai-within-two-years-yet-just-3-have-the-foundations-to-scale-it/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"OpenAI Shipped a Million Lines of Code. No Human Wrote Them.\": the four-part harness",
+              minutes: 16,
+              synopsis: "BloomIntel's harness-engineering explainer gives one coding agent one job for seven nights, shows a smarter model and a better prompt failing, then builds the four harness parts: sensors (the agent sees what it built), memory (plain files for work too big for one sitting), guides (house rules before it acts), and guardrails (for irreversible mistakes), closing with three questions for any agent — what can it see, what does it remember, what stops it. It cites OpenAI's ~1,500 merged PRs with no manually written code and a preprint where changing only the harness lifted an open model from 51.8% to 80.7% on long tasks.",
+              why: "The model is rented; the harness is what your team builds, owns and can defend in an audit.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "BloomIntel on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=IP7Z3MaMx00"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Sunday, December 13, 2026",
           iso: "2026-12-13",
           audio: [
