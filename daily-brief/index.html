@@ -511,6 +511,176 @@
     <script>
       var EDITIONS = [
         {
+          date: "Thursday, December 17, 2026",
+          iso: "2026-12-17",
+          audio: [
+            {
+              label: "Listen to this edition · 10:02",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-17.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "OpenAI: agents produce 76% of enterprise AI output (62% in finance); frontier gap widens to 8.1×",
+              minutes: 6,
+              synopsis: "OpenAI's Enterprise Signals report (Dec 15, 2026) finds agentic products (Codex, ChatGPT Work, Dots) accounted for 76% of enterprise output tokens by end-November 2026, up from 38% six months earlier and 3% a year ago; finance and insurance stood at 62%. Typical firms more than doubled usage in a year, but frontier firms widened the gap to 8.1× output per active user (from 4.9× in May); BNY's legal agent cut vendor-contract review time 75% across 3,000+ agreements a year. Token volume measures depth of use, not business value.",
+              why: "Seats activated measures the shrinking part — measure delegated work and the capability gaps (computer use, plugins, reusable skills) behind it.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "OpenAI",
+                  url: "https://openai.com/index/enterprise-ai-in-2027/"
+                }
+              ]
+            },
+            {
+              headline: "Nasdaq AxiomSL Regulatory Gateway Agent: lineage-traced answers inside regulatory reporting",
+              minutes: 3,
+              synopsis: "Announced Dec 15, 2026, Nasdaq's AxiomSL Regulatory Gateway Agent investigates unexpected movements (e.g. a capital ratio) by invoking the platform's comparison, calculation, validation and data-lineage tools, and traces any reported figure back to source data for regulators and internal reviewers. AxiomSL is used by 90% of global systemically important banks across 170+ regulators; Nasdaq benchmark testing showed time savings up to 59% on critical processes.",
+              why: "The safe shape for bank agents — evidence assembled inside existing controls and lineage, a human still owns the number that leaves the building.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "FinTech Global",
+                  url: "https://fintech.global/2026/12/16/nasdaq-axiomsl-bets-on-agentic-ai-to-cut-reporting-time/"
+                }
+              ]
+            },
+            {
+              headline: "Production agents with identity: Origin's sanctions workforce, Cross River's approval-gated AI HQ",
+              minutes: 10,
+              synopsis: "A Dec 16, 2026 roundup counts 209 dated Q4 bank AI-agent moves across 104 banks, only 40 describing production. Origin's Agentic AI Workforce for enhanced due diligence and sanctions reviews reportedly ran 412% more EDD reviews than its five-quarter average and, across 700 sanctions alerts, identified all confirmed suspicious activity with none missed (vendor spotlight); Cross River's AI HQ for compliance and partner reporting uses Claude Sonnet via Bedrock with non-human identity credentials for agents and human approval gates, several agents live and 100+ underway.",
+              why: "The production pattern is narrow workflows, agent identities and approval gates — and vendor numbers to re-measure on your own alerts.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BankingNewsAI",
+                  url: "https://www.bankingnewsai.com/ai-agents-in-banking/2026-q4"
+                }
+              ]
+            },
+            {
+              headline: "Canada open banking gets service levels: 95% within 1.5s, 99.5% availability, FDX designated",
+              minutes: 4,
+              synopsis: "On Dec 14, 2026 the Bank of Canada opened consultation (closing Jan 31, 2027) on draft data-sharing and complaint-handling guidelines under the Consumer-Driven Banking Act: at least 95% of data requests each hour within 1,500 ms, external sharing comparable to the bank's own apps, 99.5% monthly availability, up to 24 months of history. The Minister of Finance designated FDX as technical standard and OBSI as external complaints body, following the Dec 11 choice of FAPI 2.0 as security profile.",
+              why: "Equal access is becoming an engineering target — API latency, capacity and the complaint clock will be supervised against your own app.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "CCUA",
+                  url: "https://ccua.com/news/bank-of-canada-releases-two-consumer-driven-banking-guidelines-for-consultation/"
+                },
+                {
+                  name: "Open Finance OS / NCFA Canada",
+                  url: "https://openfinance-os.org/news/2026-12-14-bank-of-canada-opens-consultation-on-open-banking/"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: CISA adds 22 exploited flaws in a day — Cisco ASA/FTD 10.0 exploited since November",
+              minutes: 12,
+              synopsis: "On Dec 16, 2026 CISA added 22 vulnerabilities to KEV, its biggest single day since June 2022, with 18 due for federal agencies by Dec 19. First priority is CVE-2026-131524, a CVSS 10.0 heap overflow in Cisco Secure Firewall ASA/FTD VPN web server (unauthenticated, code as root, no workaround; Cisco says exploitation began in November, before the Dec 16 advisory). The batch also includes FortiWeb auth bypass CVE-2026-142383 (9.8), SAP NetWeaver signature-check CVE-2026-120017 (10.0), Windows HTTP.sys CVE-2026-145705, two Veeam Service Provider Console flaws, and Next.js middleware bypass CVE-2025-29927 (fixed in 15.2.3 / 14.2.25 / 13.5.9 / 12.3.5).",
+              why: "Treat exposed Cisco devices as possibly compromised, not just unpatched, and feed KEV into tooling — 22 flaws cannot be triaged by reading alerts.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Sulat AI & Tech News",
+                  url: "https://news.sulat.com/2026/12/17/cisa-kev-additions/?utm_source=feedly"
+                }
+              ]
+            },
+            {
+              headline: "Gemini Titanium gated to vetted defenders; Gemini Live 1 GA for real-time voice",
+              minutes: 7,
+              synopsis: "On Dec 16, 2026 Google DeepMind introduced Gemini Titanium, its frontier cybersecurity model, available only to approved critical-infrastructure operators, allied governments and vetted red-team providers through a tightly governed Fairwind Beacon tier; Google says it found 140 previously unknown Chromium vulnerabilities (Google's own figures). The same day Gemini Live 1 went GA on the Gemini API for real-time voice/video in 70+ languages, alongside full-duplex Gemini Live Duplex 1 in beta, with a warning against always-on use because it captures bystander audio/video.",
+              why: "Expect faster flaw discovery in software you depend on, hence more patches; price voice agents per minute and design consent before launch.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "IHA Cloud",
+                  url: "https://ihacloud.co/blog/ai-model-news-17-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "Portable agent guardrails: Agent Plugins 1.1 hooks; Claude Code defaults to 64 subagents",
+              minutes: 5,
+              synopsis: "Vercel's Agent Plugins 1.1 (Dec 16, 2026) adds executable hooks that travel across coding clients — supplying context, allowing or denying a pending tool call, requesting more work before the agent yields — with Portable Tool Profiles covering MCP calls, shell commands, file edits and web fetches; support launches in ChatGPT/Codex, Copilot, Antigravity, Grok Build and Kiro, and Google DeepMind joined the steering committee. Anthropic's Claude Code 2.1.349 raised the default concurrent subagents per session from 20 to 64.",
+              why: "Write guardrails once as hooks instead of per tool — and set fleet limits deliberately; 64 parallel agents is a cost and review decision.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "VibeCoding",
+                  url: "https://vibecoding.inc/articles/vercel-agent-plugins-1-1-portable-hooks-deepmind-joins-committee"
+                },
+                {
+                  name: "Everyday AI Hub",
+                  url: "http://everydayaihubhq.blogspot.com/2026/12/claude-code-now-runs-64-agents-at-once.html"
+                }
+              ]
+            },
+            {
+              headline: "EY: 69% choose security over speed; 85% fear single-vendor dependence",
+              minutes: 5,
+              synopsis: "EY's US AI Pulse Survey (reported Dec 16, 2026; 504 executives at SVP level or above) finds 69% of leaders at AI-investing organizations chose security and compliance over speed to market and 64% chose data control over deployment speed. Eighty-five percent see single-model-vendor reliance as a significant risk, and 49% expect a balanced proprietary/open-weight portfolio within two years (23% today); budget overruns were similar either way (26% open-weight vs 20% proprietary, no reliable difference).",
+              why: "Budget the hidden operating bill — oversight, workflow redesign, recovery — and treat open weights as an operational commitment you staff.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CIO Inc",
+                  url: "https://www.cio.inc/hidden-operating-bill-behind-enterprise-ai-a-33735"
+                }
+              ]
+            },
+            {
+              headline: "Bain: only 9% reworked talent systems for AI; 26% assess oversight judgment",
+              minutes: 5,
+              synopsis: "Bain's People & Organization Survey (Dec 16, 2026; 610 executives at AI-using firms over 5,000 employees) finds 83% have deployed AI across multiple functions but only 9% have broadly reworked hiring, onboarding, learning and rewards — and those report 1.5× the value. While 69% monitor AI licensing costs, only 26% formally assess people's judgment and oversight of AI, even as the AI-assisted share of work is expected to rise from 44% to 72% in three years; Bain frames this as \"expertise ROI\" alongside operating ROI.",
+              why: "If agents absorb the tasks juniors learned on, redesign apprenticeship on purpose — the machine produces the deliverable, the organisation must still produce the expert.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "HRM Asia",
+                  url: "https://hrmasia.com/only-9-of-organisations-have-reworked-their-talent-systems-for-ai-bain-finds/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Local AI in 19 Minutes\": open models, harnesses, hardware matched to the job",
+              minutes: 19,
+              synopsis: "Tina Huang's Dec 7, 2026 video walks three phases: choosing and running open models (quantization with Q4 as the sweet spot, sizing a model to RAM, llama.cpp vs Ollama), giving models tools and memory inside an agent harness (\"a model is a brain in a jar; the harness is what lets it act\"), and matching hardware to the product, from a Raspberry Pi memory system to always-on servers. A portion is sponsored.",
+              why: "The hands-on companion to the open-weight story — private, offline and free to run is real, and so is the engineering you take on.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Tina Huang on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=evmxl4KGqbY"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Wednesday, December 16, 2026",
           iso: "2026-12-16",
           audio: [
