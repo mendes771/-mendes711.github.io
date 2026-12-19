@@ -511,6 +511,165 @@
     <script>
       var EDITIONS = [
         {
+          date: "Saturday, December 19, 2026",
+          iso: "2026-12-19",
+          audio: [
+            {
+              label: "Listen to this edition · 8:44",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-19.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Banks under an AI-powered attack wave; 141 cyber claims in a week vs a 13 average",
+              minutes: 8,
+              synopsis: "WSJ reporting published Dec 18, 2026 says several major US banks internally assess a wave of AI-powered attacks as likely state-linked intelligence gathering (China suspected, Russia/North Korea examined; Beijing denied, US authorities unconfirmed). FT reported Marsh received 141 US cyber claims in one week vs a 2025 weekly average of 13; economists call the permanent defence bill the \"Anthropic tax,\" and JPMorgan's Dimon likened it to \"buying a fire extinguisher from the arsonists.\"",
+              why: "Treat security as a permanent operating cost of AI adoption, and shrink the legacy estate attackers probe.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "CoinAlertNews",
+                  url: "https://coinalertnews.com/news/2026/12/18/ai-cyberattacks-banks-permanent-cost"
+                },
+                {
+                  name: "FinanceFeeds",
+                  url: "https://financefeeds.com/us-banks-face-surge-in-ai-powered-cyberattacks-suspected-to-be-linked-to-china/"
+                }
+              ]
+            },
+            {
+              headline: "New York Fed: stablecoins vs tokenized deposits — neither wins outright",
+              minutes: 9,
+              synopsis: "Todd Keister's Dec 18, 2026 Liberty Street Economics post models stablecoins (cheap digital money backed by safe assets) against tokenized deposits (bank money connected to lending). The better form depends on bank-failure risk and regulatory balance-sheet costs; in the moderate middle, letting both compete is optimal. It is a research model, not Fed policy.",
+              why: "The argument for tokenized deposits is credit creation, not technology — the pitch regulators will hear as Canada's stablecoin consultation closes Dec 23.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "CryptoQuorum",
+                  url: "https://cryptoquorum.com/fed-weighs-stablecoins-vs-tokenized-deposits"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: eight exploited Mitel MiCollab flaws (due Dec 21); AWS Deep Java Library 9.8",
+              minutes: 6,
+              synopsis: "On Dec 18, 2026 CISA added eight Mitel MiCollab flaws to KEV (up to CVSS 9.9, incl. unauthenticated conferencing command injection), federal deadline Dec 21; fix is MiCollab 10.3 HF1, per the Canadian Cyber Centre. Same day AWS fixed a 9.8 in Deep Java Library before 0.37.0, where untrusted model packages could bundle Java source compiled and run at load time.",
+              why: "Check MiCollab exposure this weekend, keep conferencing off the internet until patched, and treat model artifacts like executable code.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Toller Daily CVE Briefing",
+                  url: "https://www.toller.io/briefings/2026-12-19"
+                }
+              ]
+            },
+            {
+              headline: "Cohere North Code: governance-first coding agents from Toronto",
+              minutes: 8,
+              synopsis: "Launched Dec 17, 2026, North Code bundles coding agents, optional PR security review, and one control plane: approved models from any provider, per-team tool/command/MCP policies teams can only tighten, spend caps, and an audit log of every model call. Dedicated Cohere infrastructure today; own-cloud and on-premises planned 2027; no public price.",
+              why: "The pitch to regulated firms is control, not capability — the checklist to hold every coding-agent vendor to.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Cohere",
+                  url: "https://cohere.com/blog/introducing-north-code"
+                },
+                {
+                  name: "Growth Engineer",
+                  url: "https://growthengineer.ai/news/cohere-launches-north-code-to-take-on-claude-code-and-codex"
+                }
+              ]
+            },
+            {
+              headline: "Coding-agent security breaks both sides of the gateway: LiteLLM 9.9, 16% of hooks fail open",
+              minutes: 13,
+              synopsis: "On Dec 18, 2026 BerriAI disclosed a CVSS 9.9 flaw in LiteLLM: a mixed-case header bypassed validation, letting a low-privilege virtual key steal the master key, mirror prompts, or rewrite responses into malicious tool calls; patch and rotate keys. An audit of 2,639 public hooks found 16.0% fail open, and Anthropic ends Claude Code client-side auto-mode checks Feb 16, 2027.",
+              why: "Laptop hooks are not a security boundary and the LLM gateway is a tier-one asset — patch it, rotate keys, sandbox at OS level.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "i10x",
+                  url: "https://i10x.ai/news/analysis-ai-coding-agent-security-gateway-hooks-claude-code-litellm"
+                }
+              ]
+            },
+            {
+              headline: "Mistral 5 Nano and Flash: open weights, 1M context, licence catch over $1B revenue",
+              minutes: 8,
+              synopsis: "Previewed Dec 17, 2026 with NVIDIA's Nemotron team, Nano (95B total / ~7B active) fits one H100/H200 and Flash (422B / 24B active) needs a multi-GPU node; both 1M-token context. Preview API pricing is cheap, but the open-weight licence requires a separate commercial licence for groups over US$1B revenue, including internal production use.",
+              why: "Open weights are not free for a bank — licence review before the pilot; self-hosting wins on data control, not price.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Digital Applied",
+                  url: "https://www.digitalapplied.com/blog/mistral-5-flash-nano-open-weights-hardware"
+                }
+              ]
+            },
+            {
+              headline: "Anthropic opens zero data retention to builders' customers",
+              minutes: 4,
+              synopsis: "On Dec 17, 2026 Anthropic opened Enterprise Frontier Safeguards ZDR in public beta to companies building on the Claude Platform: inputs/outputs land in customer- or builder-controlled storage encrypted with their keys, neither Anthropic nor the cloud provider retains a copy or does human review, and automated monitoring flags cross-request misuse as Safety Cases for the storage owner.",
+              why: "Monitoring without custody, evidence in your bucket, review duty explicitly assigned — the pattern to demand from any AI vendor.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Anthropic / Claude",
+                  url: "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+                }
+              ]
+            },
+            {
+              headline: "Lovable builds native iOS/Android apps from a prompt — and automates store paperwork",
+              minutes: 9,
+              synopsis: "Announced Dec 17, 2026 in beta on all plans, Lovable generates one Expo/React Native codebase for iPhone and Android, shares backend/login with an existing web app, tests in cloud phone previews, and prepares signing, listings, privacy answers and a reviewer test account; the Expo project is exportable to Git. Limits: one mobile app per project, no widgets/watch extensions, own developer accounts still required.",
+              why: "The moat is carrying builders through submission, not generating screens — automate the boring half of shipping on internal platforms too.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "TechCrunch",
+                  url: "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+                },
+                {
+                  name: "DEV Community",
+                  url: "https://dev.to/paullovelace/lovable-now-builds-native-ios-and-android-apps-expo-codebase-20-free-credits-and-the-store-limits-4o29"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Stop Prompting Your AI Agents. Build Loops That Can't Wreck\"",
+              minutes: 12,
+              synopsis: "Qualixar's 11:42 video builds the same agent twice: unbounded, it obeys a planted note and deletes the customer table; with one read-only bound, the database itself refuses. Checklist: least privilege, approval gates, output validation, a grounding verifier, circuit breakers and cost caps, full tracing, and treating instructions inside data as hostile.",
+              why: "The loop and its bounds are the architecture, not the prompt.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Qualixar · video",
+                  url: "https://qualixar.com/watch/stop-prompting-ai-agents"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Friday, December 18, 2026",
           iso: "2026-12-18",
           audio: [
