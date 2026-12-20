@@ -511,6 +511,153 @@
     <script>
       var EDITIONS = [
         {
+          date: "Sunday, December 20, 2026",
+          iso: "2026-12-20",
+          audio: [
+            {
+              label: "Listen to this edition · 9:20",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-20.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "CIBC builds its own AI platform: 7M hours saved, agentic workspace rationed by cost",
+              minutes: 18,
+              synopsis: "CIBC's in-house CAI platform reached 50,000+ employees and saved 7 million employee hours in fiscal 2026, with 30K+ staff-built agents and 1K+ shared in an internal marketplace. CAI 2.0 wraps OpenAI and Anthropic models in a CIBC-built harness but piloted with ~250 testers because per-user costs run $4–$250/month vs ~$3 for CAI 1.0; 4,000+ developers use AI at a claimed 20% productivity benefit. The Dec 9 Investor Day targeted $1.5B+ efficiency by 2030 through AI-enabled transformation, a figure that also counts non-AI levers.",
+              why: "The Canadian peer benchmark is a bank-owned harness with model access rationed by cost tier — and hours saved survives scrutiny better than fuzzy dollar attribution.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BankingNewsAI",
+                  url: "https://www.bankingnewsai.com/banks/cibc"
+                }
+              ]
+            },
+            {
+              headline: "Stripe Vault: single-use agentic tokens so agents never hold a card number",
+              minutes: 2,
+              synopsis: "Stripe introduced Vault on Dec 18, storing payment credentials for human- and agent-started transactions even when another processor settles, and provisioning agentic tokens with single-use cryptograms across Visa and Mastercard through one API, supporting Visa Intelligent Commerce and Mastercard Agent Pay. The agent passes token plus cryptogram to the seller and never handles the raw card number; Stripe claims 12B+ vaulted network tokens as a PCI Level 1 provider, with no published pricing.",
+              why: "The credential layer for agentic payments — scoped, single-use, network-recognized tokens with the PCI burden on the vault provider.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Wire Willow",
+                  url: "https://wirewillow.com/2026/12/19/stripe-vault-cards-agent-payments/"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: two exploited Acronis Backup plugin flaws (KEV, due Jan 1); HF6 follows",
+              minutes: 6,
+              synopsis: "On Dec 18 CISA added CVE-2026-152070 and CVE-2026-152079 (both CVSS 8.8, local privilege escalation) in the Acronis Backup plugin for cPanel/WHM on Linux to KEV, federal deadline Jan 1, 2027; fixed in 1.9.3 HF5, with 1.9.4 users told to downgrade. Same day Acronis shipped HF6 for three more flaws (two more 8.8 privilege escalations, one 3.3 info disclosure, no exploitation seen) — the fourth KEV set for this product since September.",
+              why: "Backup tooling holds the keys to what it protects — patch to HF6, check protection plans and pre/post-backup commands for tampering, rotate API credentials if compromise is possible.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Meerkat Updates",
+                  url: "https://meerkatupdates.com/en/posts/acronis-backup-plugin-kev-hf6/"
+                }
+              ]
+            },
+            {
+              headline: "Google SpannerCG: code-graph index cuts coding-agent tokens up to 50%",
+              minutes: 4,
+              synopsis: "Released Dec 19, Google's MIT-licensed SpannerCG indexes repository symbols, call paths and cross-repo dependencies into a Spanner graph that agents query over MCP instead of grepping and re-loading files each turn; Google reports up to 50% fewer tokens and 65% fewer tool calls in internal A/B tests, noting agents spend 40–60% of budget searching. Java is among the compiler-verified languages; figures are company-reported ceilings and CI must keep the index fresh.",
+              why: "Retrieval is a platform cost line — a maintained, shared code index beats every agent rediscovering the codebase at token prices.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Chip Dispatch",
+                  url: "https://chipdispatch.com/articles/google-opens-spannercg-reporting-up-to-50-fewer-agent-tokens"
+                }
+              ]
+            },
+            {
+              headline: "Qwen Code v0.30.8 embeds its Managed Agent in Spring Boot",
+              minutes: 2,
+              synopsis: "Qwen Code v0.30.8 (Dec 19) adds an official Spring Boot Starter for its embedded Managed Agent — disabled by default, enabled via one property — plus pinned AgentDefinition revisions, Web Shell improvements and a Rust parallel file-search rewrite; 70+ features, 100+ fixes, no known breaking changes.",
+              why: "Coding agents are moving into the service itself; for a Java shop ask what identity an embedded agent runs as, what it can touch, and whether it is off by default.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "vibecoding.inc",
+                  url: "https://vibecoding.inc/articles/qwen-code-v0-30-8-adds-spring-boot-starter-for-its-managed-agent"
+                }
+              ]
+            },
+            {
+              headline: "Model market splits: Gemini Helium GA, GPT-Live-1.2 video, Anthropic blocks pretraining help",
+              minutes: 12,
+              synopsis: "On Dec 18 Google made Gemini Helium GA at $1.50/$7.50 per million input/output tokens with a 1M context window, five thinking levels and a claim of 40%+ fewer output tokens at equal intelligence; OpenAI launched GPT-Live-1.2 full-duplex voice with live video over WebRTC ($0.05/min audio, $0.07 with video); Anthropic said its next Opus will block LLM-pretraining research and is migrating Claude API TLS certificates to P-384, so certificate-pinning and old-proxy teams should verify TLS 1.3/P-384 support now.",
+              why: "Route by task economics — cheap thinking tiers for volume, per-minute voice billing — and put the TLS migration on the platform checklist.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "IHA Cloud",
+                  url: "https://ihacloud.co/blog/ai-model-news-19-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "Mayfield CXO survey: 86% expect AI-first by 2030, 78% can't yet measure value",
+              minutes: 14,
+              synopsis: "Mayfield's 2026 CXO survey (250+ leaders) finds 86% expect to be AI-first or running autonomous workflows by 2030 vs 20% today, with 66% already running agentic AI in production somewhere. Yet 84% will raise AI budgets in 2027 while 78% rate value measurement early/emerging, 61% say governance is not formalized, agent identity is the least mature control, and only 4% plan a single model provider.",
+              why: "Budgets ahead of proof, governance behind production — the differentiator is naming the measurable outcome and the agent's owner before scaling.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Mayfield",
+                  url: "https://www.mayfield.com/enterprise-ai-2030/"
+                }
+              ]
+            },
+            {
+              headline: "Baker Tilly: 172,000-formula accrual workbook automated to the penny",
+              minutes: 3,
+              synopsis: "A life-sciences month-end clinical-trial accrual took ~40 hours in a 41-tab Excel workbook with ~172,000 formulas, of which only eight decisions needed human judgment. Claude mapped the workbook; the solution produced recomputed accruals, draft journal entries and exception reports with deterministic calculations, reconciling to the penny across ~200 validation checks in parallel testing and finding errors manual controls had missed.",
+              why: "The borrowable pattern — model maps and drafts, math stays deterministic, judgment flagged for humans, parallel-run before retiring the old process.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Baker Tilly",
+                  url: "https://www.bakertilly.com/insights/clinical-trial-accrual-automation"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How to NOT Evaluate an AI Agent\": evals on real Kafka clusters",
+              minutes: 34,
+              synopsis: "Matt Searle (Conduktor VP Engineering, Current 2026 San Francisco) describes giving agents real Kafka clusters, their own credentials and budgets, and scheduled unsupervised jobs. Writing goals as outcomes rather than recipes, and giving the agent an escape hatch to report nothing needs doing, lifted pass rates from 35% to 77%; evaluation is layered across tools, goals, models and production runs.",
+              why: "Before unsupervised agents touch bank operations, evals need real systems, outcome goals, and a legitimate \"no action required\" path.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Conduktor / Current 2026 · video",
+                  url: "https://www.youtube.com/watch?v=bMVBOqhrzvs"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Saturday, December 19, 2026",
           iso: "2026-12-19",
           audio: [
