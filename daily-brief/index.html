@@ -511,6 +511,157 @@
     <script>
       var EDITIONS = [
         {
+          date: "Monday, December 21, 2026",
+          iso: "2026-12-21",
+          audio: [
+            {
+              label: "Listen to this edition · 9:42",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-21.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Woori Bank wires AI agents into its core banking system via MCP; loans 10 days to 6",
+              minutes: 8,
+              synopsis: "Announced Dec 21, 2026 in Seoul, Woori Bank will deploy 150+ AI agents by year-end and 250+ by H1 2027 across eight areas, redesigning 800+ unit tasks covering ~67% of core work. Via MCP, agents call 360+ functions across 20+ systems including the core; in corporate lending they touch 23 of 37 steps, with loan execution expected to fall from 10 business days to 6. Safeguards: permission inheritance, separate approval for high-risk functions, human final decisions on loans and rates.",
+              why: "The reference architecture to interrogate — MCP as the core-banking integration layer, permission inheritance, human approval where the money decision sits.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Seoul Economic Daily",
+                  url: "https://en.sedaily.com/finance/2026/12/21/woori-bank-taps-ai-to-cut-corporate-loan-reviews-by-4-days"
+                },
+                {
+                  name: "BigGo Finance",
+                  url: "https://finance.biggo.com/news/0d3ea6d3-7b4c-4278-8d49-f9846f7c9c47"
+                }
+              ]
+            },
+            {
+              headline: "Canada's digital money: beat the Real-Time Rail, not the batch world",
+              minutes: 18,
+              synopsis: "Fireblocks' December 2026 analysis: the Real-Time Rail launched Nov 9, 2026 (C$100,000 cap, mandatory centralized fraud services), the Stablecoin Act is enacted but not in force with draft regulations closing for comment Dec 23, and OSFI has clarified tokenizing a deposit does not change its legal nature. Once RTR reaches the big banks, speed alone won't justify tokenized deposits — the case is programmability, conditional obligations and atomic delivery-versus-payment, judged on all-in cost per completed transaction.",
+              why: "Bring the five-gate test (modernize, tokenize, connect, protect, or do not build) to January tokenization proposals and make them beat the rail, not the old batch world.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Fireblocks",
+                  url: "https://www.fireblocks.com/blog/canada-rtr-money-inflection-point"
+                }
+              ]
+            },
+            {
+              headline: "What 210 Canadian fintechs run on: sponsor banks unnamed, compliance layer dark",
+              minutes: 12,
+              synopsis: "The Embedded Finance Index's Canada edition (generated Dec 21, 2026; 210 fintechs, 153 providers) finds the Big Six hold deposits while challengers run on partner banks, and only 33 of 210 name their sponsor bank. Stripe is the most-disclosed PSP (20%); KYC, fraud and sanctions vendors are largely undisclosed. Open banking arrives in halves — read access first, write access targeted mid-2027 — with ~9 million Canadians still sharing data by screen scraping.",
+              why: "The distribution threat is software platforms embedding finance invisibly, and the disclosure gap is where third-party risk hides.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "Embedded Finance Index",
+                  url: "https://www.embeddedfinanceindex.com/regions/canada"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Exalate Cloud breach exposes integration credentials; four platforms revoke tokens",
+              minutes: 6,
+              synopsis: "An intruder reached Exalate Cloud's hosting environment Dec 16, 2026, with ~10 hours of database access and a full backup of each customer node created at the intruder's instruction. Exalate syncs Jira, Salesforce, ServiceNow and Zendesk, so nodes held integration credentials plus synced content. All four platforms revoked tokens and disabled the apps; Zendesk was restored Dec 20 evening, Jira Cloud and Salesforce still down, preliminary root-cause analysis promised Dec 21.",
+              why: "Inventory every connector holding credentials into your systems, scope them like production passwords, and rehearse revocation before an incident forces it.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Keyrook",
+                  url: "https://keyrook.com/news/exalate-cloud-breach-integration-credentials-exposed-tokens-revoked/"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: Node.js 26 JSON.parse 9.8 (public PoC); Spring LDAP password-skip and open test server",
+              minutes: 8,
+              synopsis: "Node.js 26 CVE-2026-143945 (CVSS 9.8): use-after-free in V8's JSON.parse error paths — deeply nested malformed JSON corrupts memory and achieved code execution under specific conditions; public PoC, fixed in 26.15.1, Node 22/24 unaffected. Spring LDAP CVE-2026-59455 (9.4): embedded test LDAP server listens on all interfaces with anonymous access; CVE-2026-59484 (9.1): in one configuration LDAP authentication succeeds with any password for a known username. Fixes out across supported branches.",
+              why: "Check where Node 26 and Spring LDAP run in your estate this week — the password-skip flaw turns a directory into an open door.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Toller Daily CVE Briefing",
+                  url: "https://www.toller.io/briefings/2026-12-18"
+                }
+              ]
+            },
+            {
+              headline: "governr: a continuous AI risk function for banks, with regulator-ready evidence",
+              minutes: 4,
+              synopsis: "On Dec 21, 2026 First Rate Ventures invested in and partnered with governr, live since May 2026 with financial-services clients in the UK and US. It combines an AI asset registry (internal models, third-party AI, agents), live risk assessment, remediation and approval workflows and regulator-ready evidence, with planned ServiceNow and Archer integrations. Pitch: security tools watch attacks, governance tools track policies, observability gives telemetry — none says whether an agent should keep running.",
+              why: "Buy or build, the registry-plus-evidence layer is what examiners will ask for; an agent inventory you cannot produce is a finding waiting to happen.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "TechIntelPro",
+                  url: "https://techintelpro.com/news/finance/financial-services/first-rate-invests-in-governr-for-ai-risk-assurance"
+                }
+              ]
+            },
+            {
+              headline: "Anthropic's Rattle: code proved correct down to the x86 bytes — research preview, not production",
+              minutes: 15,
+              synopsis: "Released on GitHub Dec 17, 2026 under Apache 2.0, Rattle is a Rust-like language where functions carry requires/ensures contracts and a proved backend carries proofs to the x86-64 Linux executable; a verified zlib decompressor reportedly runs ~1.5× faster than libdeflate. Caveats are explicit: unmaintained research preview, not security audited, front end trusted with known bugs, do not use in production. The bet: when LLMs write most code, code should arrive with a machine-checkable proof.",
+              why: "Not a tool to adopt, but a direction to watch — contracts and proofs as the review artifact for agent-written code in critical paths.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Capital and Compute",
+                  url: "https://capitalandcompute.net/blog/what-is-anthropic-rattle/"
+                }
+              ]
+            },
+            {
+              headline: "Microsoft pulls post-quantum deadline to end of 2027, citing AI-found crypto attacks",
+              minutes: 4,
+              synopsis: "On Dec 18, 2026 Microsoft said critical products and services will move to hybrid (classical + post-quantum) cryptography by end of 2027, two years ahead of its June 2026 target, because frontier labs show AI can find new attacks on the mathematics behind today's cryptography; no algorithm has been publicly named as broken. It joined the Post-Quantum Cryptography Alliance to lead crypto-agility work — swapping algorithms by configuration — with a detailed roadmap due late January 2027.",
+              why: "Crypto-agility is a design requirement, not a migration project — know where certificates, TLS and code signing swap by configuration and where they cannot.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Quantum Research Center",
+                  url: "https://quantumresearch.center/news/articles/microsoft-pqc-transition-end-2027/index.html"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Let Your AI Agent Do ITS OWN Harness Engineering (Here's How)\"",
+              minutes: 16,
+              synopsis: "Cole Medin's ~16-minute walkthrough applies the coding-agent playbook to production agents: rules, skills and memory in versioned markdown. Two learning loops — uncertain answers escalate to a human inbox and corrections are stored as lessons; trace analysis proposes edits to core instructions — with human approval, versions and rollbacks for every change. On a small 14-question demo, accuracy rose from 4 to 13 correct.",
+              why: "Agents proposing their own improvements while people approve them — never an agent quietly rewriting its own guardrails.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Cole Medin on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=TVhhmhvCovg"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Sunday, December 20, 2026",
           iso: "2026-12-20",
           audio: [
