@@ -511,6 +511,176 @@
     <script>
       var EDITIONS = [
         {
+          date: "Tuesday, December 22, 2026",
+          iso: "2026-12-22",
+          audio: [
+            {
+              label: "Listen to this edition · 11:08",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-22.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Banks draw the agent-access line: read, prepare, don't pay alone",
+              minutes: 7,
+              synopsis: "A December 2026 roundup maps bank decisions on third-party AI agents in customer accounts: the Bank Policy Institute's Dec 8 seven principles (deny/limit/monitor/suspend, authorized channels not passwords or screen scraping, separate credentials, reconstructable records, customer-controlled scope and revocation, step-up approval for money movement, provider liability), Nubank's read-and-prepare Pix model with in-app approval, HSBC/JPMorgan blocking outside agents, and Santander's control layer where bank software executes after 2FA confirmation. No bank in the set lets an outside agent pay alone.",
+              why: "Design the agent door now — identity, scopes, approval, audit, revocation and kill switch — before partners or customers demand it.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Medium / Nikhil Pradip More",
+                  url: "https://medium.com/@nikupcm10/ai-agents-and-bank-account-access-where-banks-drew-the-line-in-december-2026-and-what-it-means-92bc1b34a448"
+                }
+              ]
+            },
+            {
+              headline: "Canada's 2027 banking map: open-banking comments to Jan 31, stablecoin consultation closes Dec 23",
+              minutes: 7,
+              synopsis: "Fasken's 2026 year-in-review (Dec 18): OSFI's Dec 8 Risk Appetite Statement declares high appetite for innovation/competition, its AGILE framework and coming AI safety code set AI expectations, and its Dec 11 letter urges faster post-quantum transition. The Real-Time Rail is designated a prominent payment system with a payments-modernization phase-two consultation expected early 2027; Consumer-Driven Banking draft data-sharing guidelines are out for comment until Jan 31, 2027; stablecoin draft regulations consultation closes Dec 23, with Bill C-43 requiring issuance through non-financial subsidiaries.",
+              why: "Three comment windows and one consultation will shape the 2027 backlog — open-banking data sharing, stablecoin structure, payments phase two.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "Legal 500 / Fasken",
+                  url: "https://www.legal500.com/intelligence/canada/finance-and-banking/banking-regulatory-2026-year-in-review-and-2027-outlook"
+                }
+              ]
+            },
+            {
+              headline: "Security watch: Ivanti pulls cloud ITSM offline after AI-powered credential theft",
+              minutes: 4,
+              synopsis: "Ivanti suspended all cloud ITSM services after suspicious activity from Dec 17 spread across environments by Dec 20. Attackers accessed a database of customer integration credentials and used them against Microsoft Entra apps — Graph access, mailbox search, persistence, no interactive sign-in or MFA; Microsoft tracks the actor as Storm-3429 using an agentic offensive framework. Ivanti says no zero-day, a handful of customers may be affected, no restoration date; rotate exposed secrets starting with email and identity.",
+              why: "Second connector-credential breach in a week after Exalate — every vendor-held integration secret is a standing sign-in; scope it, monitor service-principal sign-ins, rehearse rotation.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "The Register",
+                  url: "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: Apple exploited flaw patched Dec 21; fork PRs and fake agent skills steal dev secrets",
+              minutes: 9,
+              synopsis: "Apple released iOS/iPadOS 27.3.1 on Dec 21 fixing CVE-2026-145459 (MobileBackup code execution; Apple says it may have been exploited in an extremely sophisticated attack against specific targeted individuals) plus CVE-2026-114015 certificate validation across macOS, Safari, watchOS, tvOS and visionOS. Separately, throwaway GitHub accounts ran secret-stealing code via fork pull requests in CI/preview builds of Gemini CLI, Supabase, tRPC and others, and JFrog found thousands of fake AI agent skills on skills.sh dropping a Windows infostealer.",
+              why: "Push Apple updates via MDM, never run fork code in secret-holding workflows, and treat agent skills and instruction files in PRs as executable code.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "SecureCyberVM Daily Threat Briefing",
+                  url: "https://securecybervm.com/daily-threat-briefing-2026-12-22/"
+                }
+              ]
+            },
+            {
+              headline: "Claude Opus 5.6 and Sonnet 5.6 ship at unchanged prices; safeguards reroute some work",
+              minutes: 8,
+              synopsis: "Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on Dec 21 at unchanged API prices (Opus $4/$20, Sonnet $2/$10 per million tokens), Sonnet as free-plan default, double usage limits on eligible paid plans until Jan 3, 2027. Anthropic-reported scores include Opus 73.0% on Terminal-Bench 4.1 at maximum effort. New classifiers redirect some biology, cryptography, cybersecurity and pretraining-research requests to 5.5 models, deliberately strict at launch; thinking is always on.",
+              why: "Free upgrade at the same token price, but audit integrations for sampling/thinking parameters and expect legitimate security/crypto work to reroute until safeguards narrow.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "AI Files",
+                  url: "https://artificialintelligencefiles.com/news/anthropic-claude-opus-sonnet-5-6-launch"
+                }
+              ]
+            },
+            {
+              headline: "GPT-6.2 Cyber: gated model patches binaries without source; 82.7% ExploitBench Plus",
+              minutes: 13,
+              synopsis: "OpenAI released GPT-6.2 Cyber on Dec 21 to vetted Daybreak Red customers (including via Amazon Bedrock, no public price). It finds, exploits and patches vulnerabilities in compiled binaries/firmware without source, building emulators to verify fixes; OpenAI reports 82.7% on ExploitBench Plus vs Gemini Titanium 63.5%, with over 5x fewer output tokens (vendor-reported). In testing it chained six flaws to credential-free root on a network appliance.",
+              why: "Patch-diffing now takes minutes of compute, so edge-appliance patch lag is exposure; borrow PoC-verified triage before paging engineers.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Silicon Report",
+                  url: "https://www.siliconreport.com/openai-releases-gpt-6-2-cyber-to-find-and-patch-exploits"
+                },
+                {
+                  name: "Cleartechy",
+                  url: "https://cleartechy.com/article/openai-gpt-6-2-cyber-gpt-ada-threat-model"
+                }
+              ]
+            },
+            {
+              headline: "\"Aloneware\": 82% spend at least 10% of innovation budget repairing AI-built software",
+              minutes: 7,
+              synopsis: "Appian's Censuswide survey of 851 large-enterprise AI/IT leaders (CIO Dive, Dec 21): 71% say standalone AI coding tools speed development but add testing/integration/troubleshooting time; 82% allocate at least 10% of technology innovation budget to test/deploy/maintain/repair software built outside an approved platform, 43% at least 20%; 68% hit unexpected post-launch security/governance/compliance costs. Appian sells a platform, so discount the framing.",
+              why: "For every AI-built app ask who owns it at 2 a.m. — inventory aloneware, assign owners/support, or budget the repair line explicitly.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CIO Dive",
+                  url: "https://www.ciodive.com/news/technical-debt-ai-generated-code/886497/"
+                },
+                {
+                  name: "Appian",
+                  url: "https://appian.com/about/explore/press-releases/2026/global-survey-uncovers-an-aloneware-crisis"
+                }
+              ]
+            },
+            {
+              headline: "n8n Assistant beta: AI builds the workflow, deterministic software runs it",
+              minutes: 9,
+              synopsis: "n8n Assistant entered public beta for self-hosted Enterprise/Business (off by default, Enterprise Cloud planned Q1 2027, bring your own model key). It plans, builds, runs and repairs workflows from plain language, but the output is a normal inspectable n8n workflow; admins control access, approvals for credential use/activation, sandbox execution and model provider. n8n labels it limited enterprise readiness.",
+              why: "AI builds it, deterministic software runs it — the governance-friendly shape for invoice routing, ticket triage and exception handling.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "AITroTools",
+                  url: "https://aitrotools.com/n8n-assistant-enterprise-public-beta/"
+                }
+              ]
+            },
+            {
+              headline: "Rules first, then agents: five teams hand agents alert duty, tests and components",
+              minutes: 5,
+              synopsis: "Working Surface (Dec 21) collects five accounts: dip sorted 216 alarms by user impact, then gave Devin read-only first investigation with PR-proposed fixes; Addy Osmani argues test quality caps agent delegation; a multi-repo team centralised Claude Code sessions in a meta-repo with shared skills/glossary; Visma's eight design-system agents needed a review agent to catch a 64px regression and a script to enforce a budget rule.",
+              why: "Written rules carry judgement only when tests, scripts or permissions enforce them — the precondition for agent alert duty or component work.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Working Surface",
+                  url: "https://workingsurface.ai/issues/2026-12-21/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Agent Evals Crash Course\"",
+              minutes: 20,
+              synopsis: "Published Dec 14, this ~20-minute crash course builds agent evaluation from the ground up: reading traces to find real failures, error analysis, synthetic data, automated evals with one failure per pass/fail judge, and validating an LLM judge against your own labels on a dev set and locked test set before running evals in production.",
+              why: "Traces show where the agent actually fails; a validated judge turns that into a release gate instead of a vibe.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "CHOOSETO.AI on YouTube · video",
+                  url: "https://chooseto.ai/watch/WlCz8NFnyM4"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Monday, December 21, 2026",
           iso: "2026-12-21",
           audio: [
