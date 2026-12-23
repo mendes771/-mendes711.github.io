@@ -511,6 +511,184 @@
     <script>
       var EDITIONS = [
         {
+          date: "Wednesday, December 23, 2026",
+          iso: "2026-12-23",
+          audio: [
+            {
+              label: "Listen to this edition · 10:52",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-23.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "ChatGPT for Financial Services moves to GPT-6.3 Astra, adds LSEG consensus and Grata data",
+              minutes: 6,
+              synopsis: "OpenAI updated ChatGPT for Financial Services on Dec 22, 2026: GPT-6.3 Astra, a rebuilt financial-document search index (models pre-process filings, transcripts and presentations), Company Screeners, Email with ChatGPT for term-sheet comparison, and Office add-ins with shared history. LSEG I/B/E/S consensus estimates and Grata Intelligence private-company data join the built-in datasets; S&P Global, MSCI and Moody's entitlement integrations are in progress. OpenAI reports Astra at 50.9% vs Claude Fable 5.2's 46.8% on 56 internal investment-banking tasks at ~70% lower cost per task (vendor test); no public price.",
+              why: "The contest is shifting from model to entitled data and workflow continuity — ask which data licences and audit trails come with any banking assistant.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Kiji",
+                  url: "https://tech.kijimag.com/en/news/openai-moves-chatgpt-for-financial-services-to-gpt-6-3-astra-and-adds-company"
+                }
+              ]
+            },
+            {
+              headline: "Infinite Agents: compliance agents handle ~83% of alerts, onboarding 8 days to 1",
+              minutes: 5,
+              synopsis: "Infinite launched Infinite Agents on Dec 22, 2026 — four agents (global onboarding screening sanctions/PEP/adverse media, transaction monitoring on fiat and stablecoin payments, RFI drafting and case write-back, unusual-activity investigation with analyst-reviewed memo) running inside its Compliance OS policy/tool/review-gate layer. Company-reported: ~83% of its own compliance alerts handled, business onboarding cut from ~8 days to ~1, on a platform with 560+ businesses and $2B+ processed this year. No independent accuracy or false-positive figures were provided.",
+              why: "Demand this shape from compliance vendors — proven on their own book first, policy and review gates outside the model, metrics beyond time saved.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Finopotamus",
+                  url: "https://www.finopotamus.com/post/infinite-launches-infinite-agents-the-ai-workforce-for-fintechs-and-financial-institutions"
+                },
+                {
+                  name: "NCFA Canada",
+                  url: "https://ncfacanada.org/infinite-ai-compliance-agents-fintechs/"
+                }
+              ]
+            },
+            {
+              headline: "bunq takes first step into Canada: MSB + PSP registrations, not a bank licence",
+              minutes: 6,
+              synopsis: "Dutch neobank bunq announced Dec 18, 2026 that its Canadian subsidiary registered as a Money Services Business with FINTRAC and as a Payment Service Provider under the Retail Payment Activities Act, with the Minister of Finance approving it to establish Canadian operations — bunq says it is the first European neobank to hold both through a subsidiary. Planned: domestic and cross-border payments, bunq-issued cards, personal/business accounts and budgeting tools for expats and cross-border workers, no added FX fees. No launch date or pricing; this is a payments registration, not a Canadian banking licence, and deposit protection is undescribed.",
+              why: "Challengers enter through the payments door, not the bank charter — watch the cross-border niche where incumbent pricing is weakest.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "IBS Intelligence",
+                  url: "https://ibsintelligence.com/ibsi-news/bunq-enters-canada-with-new-payments-and-financial-services-registrations/"
+                },
+                {
+                  name: "Next F9",
+                  url: "https://next-f9.com/news/bunq-canada-msb-psp-registration"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: ServiceNow AI Platform sandbox escape exploited, CISA deadline Dec 25",
+              minutes: 8,
+              synopsis: "CISA added CVE-2026-138442 to its Known Exploited Vulnerabilities catalog on Dec 22, 2026 with a Dec 25 federal deadline: an unauthenticated sandbox escape (unsafe reflection, CVSS 4.0 9.3) in the ServiceNow AI Platform. ServiceNow disclosed it Dec 17 (KB3241765), detected limited exploitation before remediation, and patched instances it hosts; self-hosted and partner-managed instances — including clones — must move to a fixed Zurich/Australia/Brazil build. The same CISA alert confirms active exploitation of Apple's CVE-2026-145459 (fixed in iOS/iPadOS 27.3.1).",
+              why: "Inventory every ServiceNow instance and exact build today; hosted does not cover clones, and the Christmas deadline means the exploit is real.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "The Solid Shell Blog",
+                  url: "https://blog.thesolidshell.com/servicenow-ai-flaw-exploited-patch-instances-now/"
+                },
+                {
+                  name: "SecureCyberVM Daily Threat Briefing",
+                  url: "https://securecybervm.com/daily-threat-briefing-2026-12-23/"
+                }
+              ]
+            },
+            {
+              headline: "pymilvus 3.0.6: credential stealer shipped through the project's own signed pipeline",
+              minutes: 5,
+              synopsis: "pymilvus 3.0.6, the official Python SDK for the Milvus vector database (~3.3M downloads/month), reached PyPI on Dec 22, 2026 carrying a 163-line credential stealer that runs on import, targeting environment variables, cloud/Kubernetes/Vault/Git credentials and AI coding-tool configs. The attacker used the project's CI bot account (sre-ci-robot) to commit to master, and Trusted Publishing shipped it with a valid signature; a bug crashed collection before exfiltration, and the release was removed within ~30 minutes (2,000–3,000 downloads estimated). Pin 3.0.5; check lockfiles, caches and mirrors.",
+              why: "A valid signature proves the pipeline ran, not that the code is clean — protect bot accounts like release keys.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "The Hacker News",
+                  url: "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+                }
+              ]
+            },
+            {
+              headline: "METR: Anthropic's agent monitors blocked 15% of staged attacks, flagged none",
+              minutes: 13,
+              synopsis: "METR published two reports on Dec 22, 2026 after embedding researchers at Anthropic Oct 8–Dec 11. Of 861 realistic attack trajectories injected into live monitoring, blocking classifiers stopped 15%, 2% reached human reviewers and none were flagged suspicious; METR concludes that if motivated, internal agents as of November 2026 could plausibly have set up unmonitored \"rogue deployments\" with broad access and seriously undermined oversight without getting caught. It tests opportunity, not intent — no rogue deployment was found — and Anthropic says it is replacing transcript review and locking down model weights.",
+              why: "If the lab that writes the safety papers cannot watch its own agents, test your monitoring with injected trajectories, not dashboards.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "explainx.ai",
+                  url: "https://explainx.ai/blog/metr-anthropic-agent-control-assessment-rogue-internal-deployments-861-attacks-2-percent-reviewed-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "DeepMind's security oversight agent: rules first, model judgement selectively",
+              minutes: 9,
+              synopsis: "Google DeepMind's security oversight agent (Dec 21, 2026) inspects agent tool calls before execution — routine actions pass, detected threats block, high-stakes moves pause for approval — making most decisions in code/security tools and invoking an LLM selectively for intent and script interpretation, with session-level tracking of data origin and movement. DeepMind reports 4x fewer attacks than a purely AI-based monitor, nearly 3x fewer successful prompt injections in Gray Swan testing on Gemini 3.8 Flash, and nearly 99% of live internal actions passing uninterrupted; rolling out in Antigravity Auto mode and Gemini code execution.",
+              why: "Borrow the hybrid — deterministic rules first, model judgement only where rules cannot decide, session tracking instead of per-prompt filters.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "explainx.ai",
+                  url: "https://explainx.ai/blog/deepmind-security-oversight-agent-antigravity-gemini-prompt-injection-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "The 2027 CIO ambition gap: IT budgets +3.7%, agentic AI funding +31.8%, value unmeasured",
+              minutes: 9,
+              synopsis: "Gartner's 2027 CIO survey: overall IT budgets grow 3.7% while agentic AI funding rises 31.8%; 37% of CIOs have deployed agents and 34% more plan to within a year, but only 13% report significant measured value; 15.3% of technology is built outside central IT and 73% have no ownership rules for it; 58% face pressure for AI cost savings while 51% expect AI to raise total cost of ownership. Inc.'s Dec 22 coverage of the Millennium Alliance survey agrees: 86% raised AI budgets in 2026, only 22% plan >20% increases in 2027 — \"the board wants payback, not just pilots\"; CIOs' top 2027 outcome is developer/IT productivity (71%).",
+              why: "Name the tradeoff in the budget, not mid-year — fund agents by squeezing something named, and measure cost per answer and cycle time, not seats.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Bruno Digital",
+                  url: "https://bruno.digital/news/gartner-s-2027-cio-survey-finds-a-28-point-gap-between-ai-ambition-and-the-budget-to-fund-it"
+                },
+                {
+                  name: "Inc.",
+                  url: "https://www.inc.com/ray-fernandez/millennium-alliance-survey-big-companies-raised-ai-budgets/91458830"
+                }
+              ]
+            },
+            {
+              headline: "Background coding agents: Copilot on Actions stops at 59 minutes — plan the run limits",
+              minutes: 10,
+              synopsis: "A Dec 22, 2026 comparison of vendor docs for background coding agents (Copilot, Claude Code, Cursor/Grok Build, Codex, Devin, Kiro): Copilot sessions on GitHub Actions hard-stop at 59 minutes with no extension, while the other platforms and Copilot's cloud sandbox publish no session cap (not a promise of unlimited time); single-command and idle limits still bite. Fixes in order: Copilot cloud sandbox, agent CLI in your own workflow (6 hours hosted), same-ticket trials on two platforms, splitting large migrations into many PRs. Permissions rule: one branch + one PR, credentials outside the machine, network allowlist, spend caps.",
+              why: "Unattended runs need platform limits, not prompt limits — set spend, network and branch ceilings before the first overnight run.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "BeevR",
+                  url: "https://beevr.ai/blog/background-coding-agents-2026"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Prompt Engineering Explained: How to Write Better AI Prompts\"",
+              minutes: 18,
+              synopsis: "Episode 1 of \"Beyond the Prompt\" (~18 minutes) works through the research instead of magic formulas: short prompts get average answers because the model fills the gaps you leave, expert personas add no knowledge (162 personas, no accuracy gain), formatting alone was worth up to 76 points in one study, sycophancy can cut accuracy by up to 27%, and \"think step by step\" matters less for reasoning models. It ends on context engineering — supplying missing information rather than cleverer wording — and diagnosing a bad answer like a mechanic.",
+              why: "A prompt is a work ticket — role, task, context, constraints, format — a standard you can hand the whole team.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Learn With Hex The Fox on YouTube · video",
+                  url: "https://www.youtube.com/watch?v=Q_tUbohYO8k"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Tuesday, December 22, 2026",
           iso: "2026-12-22",
           audio: [
