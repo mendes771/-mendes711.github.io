@@ -511,6 +511,157 @@
     <script>
       var EDITIONS = [
         {
+          date: "Thursday, December 24, 2026",
+          iso: "2026-12-24",
+          audio: [
+            {
+              label: "Listen to this edition · 9:46",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-24.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Canada's cyber rehearsal: cash demand rises, banks harden over the holidays",
+              minutes: 4,
+              synopsis: "Reuters reported Dec 23, 2026 that the Bank of Canada is seeing bank-note demand above normal holiday levels after Ottawa advised households to keep emergency cash in small bills and 72 hours of supplies against cyber disruption; notes in circulation rose 1.5% from early November to Dec 16 and some branches were out of $5 bills. CDIC had to clarify deposit insurance still applies if a member fails due to a cyberattack. TD reportedly asked some staff to keep laptops running over the holidays for security updates, RBC added an employee-login layer, and Scotiabank expects 10–15% of its C$6B technology budget to go to cyber readiness.",
+              why: "Resilience is now a customer-communications problem — the outage plan needs a cash, branch and messaging answer the public understands before the incident.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "Reuters via SRN News",
+                  url: "https://srnnews.com/canadas-banks-bolster-cyberattack-defenses-as-government-tells-consumers-to-keep-cash-on-hand/"
+                }
+              ]
+            },
+            {
+              headline: "Banks write agent liability into account terms; read-only is the safe route",
+              minutes: 5,
+              synopsis: "AP reported Dec 23, 2026 that JPMorgan Chase, Citi and Wells Fargo have updated terms in recent weeks stating customers are liable for losses once they authorize an AI agent to access their accounts, likening it to sharing access with a spouse or teenager. Charles Schwab blocks agents outright while Bank of America, JPMorgan and Citi restrict them; read-only access through intermediaries such as Plaid (used by Google Gemini and Anthropic) is the safer route gaining ground. A Morgan Stanley paper notes agents sweeping idle cash to higher yields would raise banks' funding costs.",
+              why: "Design delegated authority, revocation and evidence first — the contract alone won't settle a hijacked-agent dispute.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Associated Press via WMConnect",
+                  url: "https://www.wmconnect.com/tech/story/0001/20261223/63f72f88299f32a39278ca4db9e6df96"
+                }
+              ]
+            },
+            {
+              headline: "Coforge Lexicon: a BIAN/FIBO knowledge layer so bank agents share definitions",
+              minutes: 7,
+              synopsis: "Coforge launched Lexicon on Dec 23, 2026, an enterprise AI knowledge layer combining BIAN banking architecture and FIBO financial ontology standards with each institution's regulations and internal knowledge in a deterministically built knowledge graph. It serves as the context layer for Coforge's Nuuron agent suite, with data lineage, access controls, traceability to SR 11-7/DORA and human review; Coforge cites Grant Thornton's survey that only 18% of banks are fully confident in their AI controls. No customer results, pricing or accuracy testing were disclosed.",
+              why: "Borrow the canonical-definitions layer — if every agent invents its own meaning of customer, account and exposure, governance is theatre.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Kalkine India",
+                  url: "https://www.kalkine.co.in/article/announcements/coforge-nsecoforge-what-is-coforge-lexicon-and-why-did-it-launch-for-banking-ai"
+                },
+                {
+                  name: "Inc Business",
+                  url: "https://incbusiness.in/news/coforge-launches-lexicon-an-ai-knowledge-layer-for-banks"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: CatDV rogue admins, Movable Type 9.8, Trellix HX zero-days — due Dec 26",
+              minutes: 8,
+              synopsis: "CISA added four actively exploited flaws to its KEV catalog on Dec 23, 2026 with a Dec 26 federal deadline: Quantum CatDV Server CVE-2026-156441/156442, used at a customer site to create rogue administrator accounts (upgrade to 10.8.1 or take offline, review admin accounts), and Six Apart Movable Type CVE-2026-125615 (unauthenticated OS command injection, CVSS 9.8) and CVE-2026-144980 Data API disclosure (upgrade to 9.3.3/9.0.13/8.8.9, disable the Data API if unused). ENISA separately lists three critical Trellix HX flaws (CVE-2026-13403, CVE-2026-107105, CVE-2026-107101) as exploited after zero-day attacks on internet-facing appliances.",
+              why: "Media servers, publishing tools and security appliances are the forgotten internet-facing estate attackers harvest over holidays — inventory and check for compromise, not just patch.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "SecureCyberVM Daily Threat Briefing",
+                  url: "https://securecybervm.com/daily-threat-briefing-2026-12-24/"
+                }
+              ]
+            },
+            {
+              headline: "OpenAI's prebuilt review agents: read-only by design, no merge button",
+              minutes: 9,
+              synopsis: "OpenAI added three prebuilt agents to the Agents API beta on Dec 23, 2026 — code review (openai-code-review-v1), CI diagnosis (openai-ci-v1) and security review (openai-security-v1) — built from its internal prompts and configurations, each with a narrow read-only GitHub token held in a vault. They cannot merge, patch, approve or retry jobs; the reviewer pins exact commits and stops if the PR changes, the CI agent finds the first relevant error, and the security agent needs the diff supplied. No accuracy figures were published and Zero Data Retention is not yet supported.",
+              why: "The bank adoption pattern — start agents where they can only read and report, measure against your reviewers, widen authority on evidence.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Sidequest Journal",
+                  url: "https://sidequestjournal.com/en/story/openai-agents-api-prebuilt-agents"
+                }
+              ]
+            },
+            {
+              headline: "Open-source coding agents tested: six fix the real bug, cost under 8 cents",
+              minutes: 24,
+              synopsis: "Geekflare's Dec 24, 2026 refresh gave eight open-source coding agents the same model and two tasks on one small server — a spec task with hidden tests and a real pint-library bug fixed after the model's training cutoff. Six agents fixed the real bug in both runs with the maintainers' own one-line change; Aider found the right function but broke two tests. Pi was cheapest/lightest (~$0.0035 per fix, 125 MB), Codex/Cline finished under 6 minutes, Kilo Code took up to 17 minutes and 886 MB; no fix cost more than $0.08.",
+              why: "Model choice no longer differentiates — sandboxing, permissions, audit logs and cost per merged change are the platform decision.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Geekflare",
+                  url: "https://geekflare.com/open-source/ai-coding-agents/"
+                }
+              ]
+            },
+            {
+              headline: "Redesign the job, don't bolt on the tool: checking McKinsey's evidence",
+              minutes: 8,
+              synopsis: "McKinsey argued Dec 23, 2026 that AI gains come from rebuilding whole workflows around agents; a Dec 24 analysis checked the evidence — 37% in McKinsey's own survey saw some profit effect and the ~6% high performers were far likelier to have redesigned work, while an INSEAD/Harvard experiment with 515 startups found those shown reorganization examples finished 12% more tasks at 1.9x revenue. Caveats: self-reported surveys, young companies, and every consultancy cited sells redesign; BCG finds 66% of workers get little guidance on what to do with time AI saves.",
+              why: "Pick one cross-team job, measure it, remove steps, name the human decider, and decide what the saved hour is for before starting.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Sulat News",
+                  url: "https://news.sulat.com/2026/12/24/mckinsey-agentic-organization/"
+                }
+              ]
+            },
+            {
+              headline: "GLM-5.4 open weights: 780 GB, custom licence, data-centre hardware",
+              minutes: 20,
+              synopsis: "Z.ai published GLM-5.4's weights on Dec 23, 2026: 754B parameters as a 780 GB MXFP8 download (BF16 ~1.5 TB), 1M-token context, and a Loop Transformer running its middle 28 layers twice; verified serving setups start at four data-centre GPUs. The custom licence is broadly permissive but model-as-a-service operators above $1B group revenue must pass Z.ai's security review; thinking cannot be disabled, so output can bill long. Hosted API: $1.40 per million input tokens, $4.40 output.",
+              why: "Open weights now means legal freedom, not convenience — compare API price and data terms against a very expensive room of your own.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Fresh Synapse",
+                  url: "https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How AI Agents Actually Work (2026)\"",
+              minutes: 11,
+              synopsis: "An ~11-minute lesson opening an agent into eight parts — model, instructions, tools, memory, retrieval, harness, guardrails, environment — stressing the model never runs anything itself; the harness decides. It covers context engineering (compaction, notes, sub-agents, skills), the perceive-think-act-observe loop, a worked task with human approval, a seven-step setup checklist, open standards (MCP, A2A, AGENTS.md, Agent Skills) and OWASP LLM failure modes.",
+              why: "The shared mental model to hand partners before any agent pitch — if a vendor can't name its harness, guardrails and approval points, it isn't ready.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube · video",
+                  url: "https://www.youtube.com/watch?v=F46dh58FAD8"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Wednesday, December 23, 2026",
           iso: "2026-12-23",
           audio: [
