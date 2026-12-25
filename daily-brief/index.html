@@ -511,6 +511,157 @@
     <script>
       var EDITIONS = [
         {
+          date: "Friday, December 25, 2026",
+          iso: "2026-12-25",
+          audio: [
+            {
+              label: "Listen to this edition · 9:38",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-25.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "The agent census: 79 of 317 banks run agents in production, jobs stay narrow",
+              minutes: 18,
+              synopsis: "BankingNewsAI's tracker, data as of Dec 24, 2026, profiles 317 banks: 149 record an AI agent and 79 run one in production (23 rolling out, 23 pilot, 24 announced). Production jobs are narrow — coding, reconciliation, collections, onboarding, advisor alerts, agent-initiated payments. TD's collections agent reaches 20–25% of past-due customers vs ~6–7% for human callers and its mortgage pre-adjudication cuts a step from 15 hours to under 3 minutes; BNY cut vendor-contract legal review from 4 hours to 1; Huntington runs 50 agents; Citi's 40,000 developers use Devin with a human approving every change. No banking rule is written for agents, so controls are each bank's own.",
+              why: "Production means a bounded job, a stopping rule and a person before anything leaves the bank — the bar to quote when partners ask why an agent is not autonomous yet.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "BankingNewsAI",
+                  url: "https://www.bankingnewsai.com/ai-agents-in-banking"
+                }
+              ]
+            },
+            {
+              headline: "Hazel Network opens tokenized deposits to ~4,200 U.S. banks",
+              minutes: 7,
+              synopsis: "Hazel Network, built by Vantage Bank and Custodia, opened Dec 21, 2026 to any insured U.S. bank after pilots; what moves is an ordinary FDIC-insured deposit on the issuing bank's balance sheet, not a stablecoin. Pilot proof: five named banks and a loan-participation payment to Rio Bank in under 3 minutes with loan records updated in the same workflow. On Jan 18, 2027 U.S. rules treat tokenized deposits as insured deposits while stablecoin holders get no pass-through insurance; Hazel runs beside existing cores, with FedNow, stablecoin and wallet phases promised but undated, and no pricing or volume disclosed.",
+              why: "Canada's design question is the same — keep the digital dollar as a deposit funding lending or watch it leave for issuer reserves; records moving with the money is where reconciliation savings live.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Asymmetric Analytics",
+                  url: "https://www.asymmetric-analytics.com/news/2026-12-24-hazel-network-tokenized-deposits-open-us-banks"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: PaperCut NG/MF zero-days exploited, fix lands Dec 28",
+              minutes: 5,
+              synopsis: "PaperCut confirmed Dec 24, 2026 targeted exploitation of internet-facing NG/MF print servers via complex AI-generated multi-step chains, likely timed for holiday staffing; Anthropic's security lab helped find the chains. No CVEs or technical details published yet; fixes 26.0.8 and 25.0.15 land Dec 28, 2026 at 23:00 UTC, current 26.0.7/25.0.14 remain vulnerable, and v24 and earlier gets no backport. Guidance until then: block internet access and hunt for unknown admin accounts, unexplained setting changes, unfamiliar plugins and missing logs.",
+              why: "Print servers sit beside directory services and user accounts — an internet-reachable one is a this-weekend job, not a January ticket.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Tenable",
+                  url: "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: Argo CD repo-server RCEs scored 9.9, no patch for 2.x",
+              minutes: 6,
+              synopsis: "CVE records published Dec 24, 2026 cover two Argo CD repo-server flaws disclosed Dec 15: CVE-2026-159562, committed symlinks into the clone's .git directory overwriting HEAD so a committed Git config runs commands on next fetch, and CVE-2026-159564, a Kustomize Helm releaseName argument injection letting a user with only applications,get run commands when --enable-helm is set. Both score 9.9; fixes are 3.4.19, 3.5.13 and 3.6.7 with no 2.x patch; workarounds are safe.bareRepository=explicit and dropping --enable-helm. No exploitation reported, not in CISA KEV.",
+              why: "Read-only access has not meant harmless — a platform still on Argo 2.x now has a security-driven upgrade, with workarounds applied today.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "ThreatAft",
+                  url: "https://threataft.com/articles/argo-cd-december-2026-symlink-kustomize-applicationset-flaws"
+                }
+              ]
+            },
+            {
+              headline: "Bank of Japan: linked ledgers settle in sync, design and date undecided",
+              minutes: 4,
+              synopsis: "The Bank of Japan reported Dec 24, 2026 on its DLT Linked Sandbox with MUFG, Mizuho, SMBC, Nomura and others: dummy tokenized central-bank money settled a simulated cross-border share transfer (Project Agorá-style, hashlock-linked) and an interbank customer payment, settling completely or not at all including failure cases. Neither design was chosen: a BOJ-run ledger eases 24/7 programmable settlement but splits bank cash across two systems; linking existing BOJ-NET keeps one liquidity pool but may require longer operating hours. No launch date; participants say method and timing remain unclear.",
+              why: "Every instant-settlement design is a liquidity decision — fund two pools or fund a longer day — the question to put to any tokenization pitch.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Unbiased Headlines",
+                  url: "https://unbiasedheadlines.com/article/bank-of-japan-says-test-ledgers-settled-in-sync-with-simulated-central-bank"
+                }
+              ]
+            },
+            {
+              headline: "Altman proposes a federal AI agency with capability limits and safety cases",
+              minutes: 6,
+              synopsis: "Sam Altman proposed Dec 23, 2026 a new U.S. federal agency focused only on the handful of labs building systems reasonably capable of catastrophic harm, with common capability limits, safety-case requirements to advance beyond them, inspections inside labs, and eventually limits on how smart AI can be relative to people. It is a proposal from the head of a lab that would be regulated: no bill, sponsor, budget or timeline, and no numbers for any limit.",
+              why: "The safety-case idea is entering risk vocabulary — expect vendors to be asked what evidence, not what promise, backs a capability claim.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "AI Files",
+                  url: "https://artificialintelligencefiles.com/news/altman-federal-ai-agency-proposal"
+                },
+                {
+                  name: "TechCrunch",
+                  url: "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+                }
+              ]
+            },
+            {
+              headline: "Toolchain absorbs agents: GitLab audit events, Grafana observability, Copilot auto-merge",
+              minutes: 12,
+              synopsis: "A Dec 24, 2026 DevOps roundup: GitLab Duo Agent Platform added Claude Sonnet/Opus 5.6 (internal benchmarks: Opus 93% resolution on complex multi-file tasks) with audit events for every MCP-executed agent action and fail-if-no-sandbox controls; Grafana Agent Observability went GA, tracking latency, errors, tokens and cost per agent with LLM judges plus deterministic checks, but no benchmarks or customer results; GitHub Copilot reached Azure DevOps in public preview with parallel agent sessions and Agent Merge auto-merge, plus GA code reviews for Azure Repos.",
+              why: "Auto-merge is the line to govern explicitly — audit events, sandbox failure modes and cost per merged change belong in the standard before tooling decides for you.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "The CODEW DevOps Watch",
+                  url: "https://www.thecodew.com/2026/12/devops-watch-december-24-2026.html"
+                }
+              ]
+            },
+            {
+              headline: "The Last Line of Code: engineers now direct, answer for and bound agents",
+              minutes: 10,
+              synopsis: "A Dec 24, 2026 arXiv paper studied 18 engineers delegating code production to agents (10-person case study plus 8 interviews) and found the role moving from visible code output to directing agents, answering for code they did not write, and deciding what agents may and may not do. Its Sandwich Model puts identity pressure above (code no longer their creation, AI use contested in teams) and organizational pressure below (adoption pushed while governance is unclear and lands on individuals); much of the day goes into evaluating agent output.",
+              why: "If evaluation and accountability are the real job, reviews, hiring and training still measuring lines of code will misread your best people.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "arXiv",
+                  url: "https://arxiv.org/abs/2612.41096v1"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"How to NOT Evaluate an AI Agent: Eval Testing Agents on Real Kafka Clusters\"",
+              minutes: 33,
+              synopsis: "Conduktor's VP Engineering at Current 2026 walks through eval-testing agents given real Kafka clusters, their own credentials and budgets, and scheduled jobs with nobody watching. Lessons: an eval is not a standard test; break the agent into tools, goals, models and production runs; describe tools for the LLM; write goals as outcomes not recipes; give an escape hatch to report nothing needs doing; run evals like production. Pass rate rose from 35% to 77% after the first wave of fixes.",
+              why: "Outcome plus escape hatch is the pattern to steal — a prescriptive goal makes an agent try too hard.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube — Current 2026 session · video",
+                  url: "https://www.youtube.com/watch?v=bMVBOqhrzvs"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Thursday, December 24, 2026",
           iso: "2026-12-24",
           audio: [
