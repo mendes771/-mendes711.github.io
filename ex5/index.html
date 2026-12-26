@@ -50,7 +50,7 @@
 </head>
 <body>
 <header>
-  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v2</span></h1>
+  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v3</span></h1>
   <div class="status"><span id="dot" class="dot"></span><span id="statusText">Disconnected</span></div>
 </header>
 
@@ -91,6 +91,10 @@
   <button id="demoBtn" class="sec">Demo mode</button>
   <button id="resetBtn" class="sec">Reset trip</button>
 </div>
+<div class="row">
+  <button id="pipBtn" class="sec">Floating stats window</button>
+</div>
+<video id="pipVideo" muted playsinline style="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none"></video>
 
 <div id="msg" class="note"></div>
 
@@ -172,6 +176,65 @@
     $('elapsed').textContent = fmtTime(state.elapsed);
     $('uMetric').classList.toggle('active', !imp);
     $('uImperial').classList.toggle('active', imp);
+  }
+
+  // ---- Floating stats window (Picture-in-Picture) ----
+  // The stats are drawn onto a canvas, streamed into a <video>, and that video is
+  // popped out as a floating window that stays on top of other apps (e.g. YouTube).
+  const pip = { canvas: null, ctx: null, timer: null, wake: null };
+  function drawPip() {
+    const c = pip.canvas, g = pip.ctx, imp = state.units === 'imperial';
+    const W = c.width, H = c.height;
+    g.fillStyle = '#0b0f14'; g.fillRect(0, 0, W, H);
+    const spd = state.speedKmh == null ? null : (imp ? state.speedKmh / KM_PER_MI : state.speedKmh);
+    const dist = imp ? state.distKm / KM_PER_MI : state.distKm;
+    const cells = [
+      ['CADENCE', state.cadence == null ? '--' : String(Math.round(state.cadence)), 'rpm'],
+      ['RESISTANCE', state.resistance == null ? '--' : String(state.resistance), '/ ' + MAX_RES],
+      ['SPEED', spd == null ? '--' : spd.toFixed(1), imp ? 'mph' : 'km/h'],
+      ['DISTANCE', dist.toFixed(2), imp ? 'mi' : 'km'],
+    ];
+    const cw = W / 2, ch = (H - 44) / 2;
+    cells.forEach((cell, i) => {
+      const x = (i % 2) * cw, y = 44 + Math.floor(i / 2) * ch;
+      g.fillStyle = '#8696a9'; g.font = '600 20px -apple-system, system-ui, sans-serif';
+      g.textAlign = 'left'; g.fillText(cell[0], x + 22, y + 30);
+      g.fillStyle = '#eef3f8'; g.font = '700 64px -apple-system, system-ui, sans-serif';
+      g.fillText(cell[1], x + 22, y + 94);
+      g.fillStyle = '#8696a9'; g.font = '500 22px -apple-system, system-ui, sans-serif';
+      g.fillText(cell[2], x + 22 + g.measureText(cell[1]).width * 0 + 0, y + 122);
+    });
+    g.fillStyle = '#35e0a1'; g.font = '700 26px -apple-system, system-ui, sans-serif';
+    g.textAlign = 'left'; g.fillText('EX-5', 22, 32);
+    g.textAlign = 'right'; g.fillStyle = '#eef3f8'; g.fillText(fmtTime(state.elapsed), W - 22, 32);
+  }
+  async function togglePip() {
+    const v = $('pipVideo');
+    try {
+      if (document.pictureInPictureElement || v.webkitPresentationMode === 'picture-in-picture') {
+        if (document.exitPictureInPicture) await document.exitPictureInPicture();
+        else v.webkitSetPresentationMode('inline');
+        return;
+      }
+      if (!pip.canvas) {
+        pip.canvas = document.createElement('canvas');
+        pip.canvas.width = 640; pip.canvas.height = 400;
+        pip.ctx = pip.canvas.getContext('2d');
+      }
+      drawPip();
+      if (!pip.timer) pip.timer = setInterval(drawPip, 500);
+      if (!v.srcObject) v.srcObject = pip.canvas.captureStream(4);
+      await v.play();
+      try { if ('wakeLock' in navigator) pip.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+      if (v.requestPictureInPicture) await v.requestPictureInPicture();
+      else if (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) v.webkitSetPresentationMode('picture-in-picture');
+      else throw new Error('Picture-in-Picture is not supported in this browser');
+      msg('Floating window on. Switch to YouTube and it stays on top. Drag it to a corner and pinch to resize.');
+      log('PIP on');
+    } catch (e) {
+      log('PIP ERR ' + e.message);
+      msg('Could not open the floating window: ' + e.message, true);
+    }
   }
 
   // ---- Data intake (shared by BLE + demo) ----
@@ -294,6 +357,7 @@
   // ---- UI wiring ----
   $('connectBtn').onclick = () => state.connected ? disconnect() : connect();
   $('demoBtn').onclick = () => state.demo ? stopDemo() : startDemo();
+  $('pipBtn').onclick = togglePip;
   $('resetBtn').onclick = () => { state.distKm = 0; state.elapsed = 0; render(); };
   function setUnits(u) {
     state.units = u; render();
