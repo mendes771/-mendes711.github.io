@@ -50,7 +50,7 @@
 </head>
 <body>
 <header>
-  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v3</span></h1>
+  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v4</span></h1>
   <div class="status"><span id="dot" class="dot"></span><span id="statusText">Disconnected</span></div>
 </header>
 
@@ -208,29 +208,46 @@
     g.textAlign = 'left'; g.fillText('EX-5', 22, 32);
     g.textAlign = 'right'; g.fillStyle = '#eef3f8'; g.fillText(fmtTime(state.elapsed), W - 22, 32);
   }
-  async function togglePip() {
+  // Warm up the video at page load so the tap handler can request PiP immediately
+  // (Safari/Bluefy only allow PiP straight from a user tap, with no awaits before it).
+  function prepPip() {
+    const v = $('pipVideo');
+    if (!pip.canvas) {
+      pip.canvas = document.createElement('canvas');
+      pip.canvas.width = 640; pip.canvas.height = 400;
+      pip.ctx = pip.canvas.getContext('2d');
+      drawPip();
+      pip.timer = setInterval(drawPip, 500);
+    }
+    if (!v.srcObject) {
+      v.muted = true; v.autoplay = true; v.playsInline = true;
+      v.srcObject = pip.canvas.captureStream(4);
+    }
+    if (v.paused) v.play().catch(() => {});
+  }
+  function togglePip() {
     const v = $('pipVideo');
     try {
-      if (document.pictureInPictureElement || v.webkitPresentationMode === 'picture-in-picture') {
-        if (document.exitPictureInPicture) await document.exitPictureInPicture();
+      const inPip = document.pictureInPictureElement || v.webkitPresentationMode === 'picture-in-picture';
+      if (inPip) {
+        if (document.exitPictureInPicture) document.exitPictureInPicture();
         else v.webkitSetPresentationMode('inline');
         return;
       }
-      if (!pip.canvas) {
-        pip.canvas = document.createElement('canvas');
-        pip.canvas.width = 640; pip.canvas.height = 400;
-        pip.ctx = pip.canvas.getContext('2d');
-      }
-      drawPip();
-      if (!pip.timer) pip.timer = setInterval(drawPip, 500);
-      if (!v.srcObject) v.srcObject = pip.canvas.captureStream(4);
-      await v.play();
-      try { if ('wakeLock' in navigator) pip.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
-      if (v.requestPictureInPicture) await v.requestPictureInPicture();
-      else if (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) v.webkitSetPresentationMode('picture-in-picture');
-      else throw new Error('Picture-in-Picture is not supported in this browser');
-      msg('Floating window on. Switch to YouTube and it stays on top. Drag it to a corner and pinch to resize.');
-      log('PIP on');
+      prepPip();
+      let p;   // first call after the tap, no await before it
+      if (v.requestPictureInPicture) p = v.requestPictureInPicture();
+      else if (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) {
+        v.webkitSetPresentationMode('picture-in-picture'); p = Promise.resolve();
+      } else throw new Error('Picture-in-Picture is not supported in this browser');
+      p.then(() => {
+        msg('Floating window on. Switch to YouTube and it stays on top. Drag it to a corner and pinch to resize.');
+        log('PIP on');
+        try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w => pip.wake = w).catch(() => {}); } catch (e) {}
+      }).catch(e => {
+        log('PIP ERR ' + e.message);
+        msg('Could not open the floating window: ' + e.message, true);
+      });
     } catch (e) {
       log('PIP ERR ' + e.message);
       msg('Could not open the floating window: ' + e.message, true);
@@ -375,6 +392,8 @@
     msg('Heads-up: this browser has no Web Bluetooth. On iPhone, open this page in the Bluefy browser app. Demo mode still works here.', true);
   }
   render();
+  prepPip();
+  document.addEventListener('pointerdown', () => { const v = $('pipVideo'); if (v.paused) v.play().catch(() => {}); }, { once: true });
 })();
 </script>
 </body>
