@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Saturday, December 26, 2026",
+          iso: "2026-12-26",
+          audio: [
+            {
+              label: "Listen to this edition · 10:38",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-26.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Canadian banks' agents stay inside, a person signs off — check the check",
+              minutes: 19,
+              synopsis: "MINERVA Studio's comparison, updated Dec 23, 2026, lines up announced agents at Canada's large banks: TD pre-adjudicates mortgages/HELOCs (15 hours to under 3 minutes before underwriter review, underwriter still decides), RBC's Aiden platform lets ~8,000 capital markets staff build agents plus mainframe-mapping agents, CIBC pilots an agentic workspace, BMO prepares card disputes for staff review, Scotiabank runs five payment-operations agents; customers mostly meet chat assistants. The pattern is back-office first with human sign-off, but an agent preparing 100% of files shapes every downstream decision, so a near-zero override rate means a weak check. OSFI has no agent-specific rule; its July 2026 bulletin expects unique non-human identity, least privilege, approval checkpoints, logged tool calls, named ownership and manual fallback, with E-23 covering the model from May 1, 2027.",
+              why: "The reviewer override rate is the real control — measure how often humans change agent work, per agent, especially on staff-built agent platforms.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "MINERVA Studio",
+                  url: "https://minerva.studio/answers/canadian-banks-ai-agents"
+                }
+              ]
+            },
+            {
+              headline: "TrueLayer connects Claude to UK bank accounts through open banking",
+              minutes: 4,
+              synopsis: "TrueLayer for Agents launched Dec 25, 2026, connecting UK bank accounts to Anthropic's Claude via FCA-regulated open banking, free on Claude Desktop — described as Europe's first live open-banking connection for AI agents. Users authorize read-only transaction access through consent flows, share no passwords, and can revoke in their banking app; Claude answers spending/subscription questions but does not initiate payments, though a separate FCA sandbox trial completed an agentic Pay by Bank payment inside a pre-authorized limit. TrueLayer lobbies for open banking as the default agent route and extension to savings/pensions; commercial terms undisclosed.",
+              why: "The template Canada's consumer-driven banking will be judged against — consent, read-only first, revocation in the bank's app, payment authority as a separate capped step.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "Salala Times",
+                  url: "https://www.salalatimes.com/article/truelayer-launches-claude-integration-for-uk-open-banking-data"
+                }
+              ]
+            },
+            {
+              headline: "Infosys Bank Tech Index: security wins the budget, AI value stuck at 26%",
+              minutes: 14,
+              synopsis: "Infosys Bank Tech Index Vol. 7 (400 large banks, surveyed Sept 2026): cybersecurity is the largest, fastest-growing tech budget line at 17% of spend vs 9% each for AI and core, expected to grow 6.8% in H2 2026, and 77% of banks are strengthening defenses against AI threats — yet only 12% rank cybersecurity first for AI investment growth. AI value is flat: 26% of initiatives deliver business value, most stalling before launch (61% of deployed initiatives generate value); banks running 50 or fewer initiatives see 42% meet objectives vs 24% at banks running over 200, with ~$2.2M average spend per initiative. Nearly 3 in 4 banks expect AI to improve cost-to-income within 12 months, but cost (8%) and turnaround (7%) are the least-tracked outcomes; 92% have a board-approved AI policy, half apply it unevenly.",
+              why: "Cap the AI portfolio, assign owners and finance-agreed baselines, stop milestone-missers — fewer finished bets beat a long pilot list.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Infosys",
+                  url: "https://www.infosys.com/iki/research/bank-tech-index-vol-7.html"
+                }
+              ]
+            },
+            {
+              headline: "L&T puts numbers on AI lending; Korea trials customer agents narrowly",
+              minutes: 5,
+              synopsis: "India's L&T Finance (Business Standard, Dec 24, 2026) credits its Cyclops underwriting platform — whole two-wheeler book, 90% of personal, 70% of SME, 50% of farm loans — with ₹200–225 crore saved in two-wheeler credit costs through June 2026 and over ₹350 crore collections benefit from its Nostradamus engine and collection bots, on ~₹110 crore combined spend; figures are the company's, not independently verified, with a 10-minute loan turnaround target. South Korea's AX Ground sandbox (ZDNet Korea, Dec 25) starts in January 2027 with customer-facing agents limited to own-account transfers and payment-date changes, alongside planned electronic-finance law amendments and a digital finance safety bill.",
+              why: "Demand credit-cost and collections benchmarks from lending AI pitches (a weak credit cycle is the real test), and start customer agents with bounded-loss permissions while consent and accountability are tested.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "AISeng Tech",
+                  url: "https://aisengtech.com/ai-fintech-brief-2026-12-25/"
+                }
+              ]
+            },
+            {
+              headline: "Coinbase deposit bug: trackers trace $87.5M, rehearsals from Dec 15",
+              minutes: 10,
+              synopsis: "Coinbase confirmed Dec 25, 2026 that a deposit-processing bug let attackers take \"a small amount of Coinbase corporate cash\"; customer funds unaffected, no systems/accounts accessed, bug patched, no figure given and no mechanism explained. Gray Wolf Analytics (Dec 26) traced $87.5M — 81.78M USDC plus 115.521 cbBTC — to 44 wallets across Ethereum, Base, Arbitrum and Optimism in repeated amounts consistent with one false-credit method repeated, with earlier payments to three of the same wallets on Dec 15, 20 and 23 that look like rehearsals and later moved to Bybit; Coinbase has not confirmed the traced withdrawals are the theft, and proceeds sat unmoved in 44 new addresses as of Dec 26.",
+              why: "Deposit crediting is a money-creation control — reconcile credits granted against value received, with velocity limits on new payees, so detection fires in minutes rather than after a holiday.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Gray Wolf Analytics",
+                  url: "https://graywolfai.com/intelligence/coinbase-deposit-processing-bug-corporate-cash-december-2026-d4547c08"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: Adminer pre-auth RCE scored 9.8, Docker latest still vulnerable",
+              minutes: 5,
+              synopsis: "Adminer 6.3.4 (Dec 25, 2026) fixes GHSA-ppcf-545x-q33p, a CVSS 9.8 flaw letting an unauthenticated visitor run code via the login page: Adminer connects to the visitor-named database server before checking login, and a NUL byte in the database name turns the typed username into libpq options that make OpenSSL load an uploaded file. All releases through 6.3.3 are affected (no fixed 5.x listed), a working PoC is in the advisory, and the official Docker image's latest tag still pointed at vulnerable 6.3.2 on Dec 25 afternoon; conditions include the pdo_pgsql driver being installed (not necessarily used), outbound connection, executable temp dir and OpenSSL 3.x engines. No real-world attacks reported at publication; the same release fixes a dump-import SQL execution flaw (GHSA-g58q-jvwr-x3pg).",
+              why: "Verify the version inside the container rather than trusting the tag, hunt old Adminer copies under other filenames, and treat an exposed login page as a compromise review, not just a patch.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "The Hacker News",
+                  url: "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: year-old anacron backdoor, stable and LTS clear",
+              minutes: 9,
+              synopsis: "Google Security disclosed Dec 24, 2026 (CVE-2026-159651, CVSS 7.0) a deliberate backdoor in Debian's anacron 2.3-46 through 2.3-53, added Dec 2025 inside a script-hash-checking change by the contributor who filed the feature request; it runs one specific unknown 4 KB payload as root and hides the job from logs, with no exploitation reported. Debian 12/13 stable and Ubuntu 24.04/26.04 LTS are not affected; exposure is Debian testing/unstable, Kali Linux and Ubuntu 26.10 (shipped in its desktop images), with fixes out (2.3-53.1; Ubuntu 26.10: 2.3-50ubuntu1.1) as of Dec 25.",
+              why: "The XZ pattern again — a trusted contributor and a plausible feature; the supply-chain question is who reviewed the change, not just whether the version is current.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Tenable",
+                  url: "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+                }
+              ]
+            },
+            {
+              headline: "Collective intelligence: agents agreeing on the wrong answer 75% of the time",
+              minutes: 4,
+              synopsis: "Vijoy Pandey (Outshift by Cisco) argues in CIO, Dec 25, 2026, that next gains come from specialized agents collaborating and negotiating, not stronger single models; MCP/A2A/Agntcy solve syntactic plumbing, but connection is not cognition. In research on 880 five-agent debates, when agents skipped checking conclusions, 75% ended with all agents agreeing on the same wrong answer while dashboards stayed green. The prescription is semantic coordination — dynamic intent contracts, shared definitions, negotiated boundaries and reasoning-trace telemetry — toward open governance and zero-trust fabrics in 2027.",
+              why: "Multi-agent design reviews should ask how disagreement is preserved and checked; consensus among agents sharing a blind spot is evidence of nothing.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CIO",
+                  url: "https://www.cio.com/article/4263166/making-ai-intelligence-a-collective-effort.html"
+                }
+              ]
+            },
+            {
+              headline: "Monty sandbox: shrink the language, not the container",
+              minutes: 5,
+              synopsis: "The Dec 26, 2026 AI Agent GitHub Digest highlights pydantic/monty, a Rust-written Python sandbox for LLM-generated code with no filesystem, environment variables or network inside; host access only through functions and mounts passed in, claimed sub-millisecond warm-pool starts vs ~1,500 ms for a sandbox service (project figures, unverified), running a Python subset rather than full CPython. The same digest notes reverse-api-engineer (agent-written API clients from captured traffic, with cookie/token and terms-of-service cautions) and smolagents v1.26.2 breaking changes for remote-sandbox GradioUI.",
+              why: "For compute/reshape agent jobs, removing capabilities beats isolating a whole OS — the allow-list of host functions becomes the security review.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "quidproquo AI Agent GitHub Digest",
+                  url: "https://quidproquo.cc/posts/daily/2026-12-26-ai-agent-github-digest-en/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Context Engineering for AI Agents: 4 Failure Modes to Avoid\"",
+              minutes: 10,
+              synopsis: "IBM Technology's Martin Keen explains context rot — 18 frontier models all got less reliable as input length grew — and four failure modes: poisoning (a wrong self-written note treated as fact, e.g. deleting good retry code), distraction (long history steering repetition), confusion (too many tool definitions hurting choice; a model failed with 46 tools, succeeded with 19) and clash (wrong note and correction coexisting). Fixes all remove information: validate conclusions before recording them, compact history to summaries, curate tool sets, prune superseded facts.",
+              why: "When an agent degrades on a long task, audit what it sent the model before blaming the model — stale tool output is usually in the window.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "IBM Technology · video",
+                  url: "https://www.youtube-nocookie.com/embed/BwXremQ-i6I"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Friday, December 25, 2026",
           iso: "2026-12-25",
           audio: [
