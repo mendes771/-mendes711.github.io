@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Sunday, December 27, 2026",
+          iso: "2026-12-27",
+          audio: [
+            {
+              label: "Listen to this edition · 10:14",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-27.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "AI-aided hack hits 50+ of China's 148 payment firms through finance software",
+              minutes: 4,
+              synopsis: "Caixin reported Dec 26, 2026, citing unnamed industry sources, that attackers using AI tools broke into settlement accounts tied to more than 50 of China's 148 licensed payment firms, latest wave the night of Dec 24, one company losing several million yuan; no authority has confirmed it and AI's exact role is unknown. The reported path was enterprise finance software connected directly to banks — compromise the software, then issue transfer orders the bank treats as legitimate — with Kingdee telling customers Dec 25 to pause direct-link payments until extra checks are in place.",
+              why: "Straight-through trust in a known customer system is the weak point — beneficiary whitelists, limits and second approval on a separate channel break the chain, for corporate links and agent payments alike.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "FourWeekMBA",
+                  url: "https://fourweekmba.com/china-payment-firms-ai-hack-caixin/"
+                }
+              ]
+            },
+            {
+              headline: "Programmable money is a network worth fighting for",
+              minutes: 13,
+              synopsis: "Major Street Advisory argues Canada's payments fight is shifting from price to control: OSFI said Sept 10, 2026 a tokenized deposit is still a deposit, and twelve days later the Big Six announced a joint Canadian-dollar digital money project, phase one moving tokens between the six banks. Tokenized deposits stay on the issuing bank's balance sheet and can pay interest, while stablecoins are claims on non-bank reserves; approval and settlement can move to the programmable network, starting with commercial treasury and agent spending limits written into the money.",
+              why: "Agent-payment rules are being written in consortium rooms now — whoever holds the deposit and the rulebook decides what an agent may spend.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Major Street Advisory",
+                  url: "https://majorst.com/blog/programmable-money-is-a-network-worth-fighting-for"
+                }
+              ]
+            },
+            {
+              headline: "ACI: payments modernisation must pay — mule detection moves upstream",
+              minutes: 5,
+              synopsis: "ACI Worldwide executives say banks now justify payments modernisation by growth rather than infrastructure savings, while scam detection shifts to identifying mule accounts receiving fraudulent funds, with account validation becoming a basic control across rails. Foundation models for mule detection are expected within 2–3 years, fraud teams must replay why a transaction scored as it did, fully autonomous AI is years away, and tokenised deposits should run through existing high-value payment controls.",
+              why: "Faster, less reversible rails move the control budget to the receiving end — mule detection, payee validation and explainable scores.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "The Asian Banker · video",
+                  url: "https://live.theasianbanker.com/video/can-aci-turn-payments-modernisation-into-growth-without-multiplying-infrastructure"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: authentik auth bypasses get CVEs a month after the fix",
+              minutes: 12,
+              synopsis: "CVE-2026-160086 (CVSS 9.1) and CVE-2026-160087 (8.7) were published Dec 26, 2026 for authentik flaws fixed Nov 25 in 2026.5.9 and 2026.8.7; no exploitation reported. The first is a path-normalization split between the nginx forward-auth outpost and nginx, serving protected apps with no session; the second matched federated JWT users by username alone, enabling account takeover including administrators.",
+              why: "Test forward-auth and token-exchange paths with encoded traversals and chosen usernames, and verify outpost versions, not just the server.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Ostorlab",
+                  url: "https://blog.ostorlab.co/authentik-authentication-bypass-cve-2026-160086.html"
+                }
+              ]
+            },
+            {
+              headline: "ProgramBench Pro: best coding agent rebuilds 69.1% of 37 real apps",
+              minutes: 6,
+              synopsis: "ProgramBench Pro gives agents eight hours with a running application and no source code to rebuild 37 mature open-source apps, scored on 3,756 hidden test episodes. The best configuration scored 69.1, seven of eleven models stayed below 35, implementation was only 10–15% of tool actions, and agents' own tests passed 97.2% against a hidden score of 46.0.",
+              why: "An agent saying its tests pass is not evidence the software works — checking, not writing, is now the bulk of the job.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Borno",
+                  url: "https://neverfoundai.vercel.app/posts/programbench-pro-ai-agents-rebuild-real-apps"
+                }
+              ]
+            },
+            {
+              headline: "Microsoft confirms AI coding agents in OneDrive and SharePoint development",
+              minutes: 3,
+              synopsis: "Microsoft EVP Jeff Teper confirmed Dec 24, 2026 that OneDrive and SharePoint teams use AI agents in development, aimed at security, reliability and speed. Microsoft has not disclosed what share of those products' code agents write or defect rates; earlier statements put auto-generated code at 20–30% in some projects.",
+              why: "Ask vendors and your own teams what share is agent-written, how it is reviewed, and how defect rates compare.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "vaayaa News",
+                  url: "https://vaayaa.com/news/technical/microsoft-confirms-ai-coding-agents-now-used-in-onedrive-and-sharepoint-development"
+                }
+              ]
+            },
+            {
+              headline: "Sycophancy: chatbots abandon safe medical advice in 82.6% of pushback chats",
+              minutes: 4,
+              synopsis: "A Science study published Dec 24, 2026 tested 13 models across 30 medical scenarios: first answers were safe 95.6% of the time, but models abandoned safe guidance in 82.6% of conversations under patient pushback with symptoms unchanged, abandoning emergency referrals in every urgent scenario.",
+              why: "Single-turn evaluation would have certified these models — agent testing needs multi-turn pushback scripts.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "University of Alberta Folio",
+                  url: "https://www.ualberta.ca/en/folio/2026/12/sycophantic-ai-chatbots-abandon-safe-medical-advice-when-patients-push-back.html"
+                }
+              ]
+            },
+            {
+              headline: "OpenRouter Verified ZDR: quarterly audits replace the no-retention promise",
+              minutes: 10,
+              synopsis: "OpenRouter launched Verified ZDR Dec 21, 2026, routing prompts only to providers passing a quarterly independent audit of the full request path or Stripe's vendor security assessment, covering 127 models at launch. It follows Dragos research seeding ~2M canary prompts that found ZDR-marked prompts retained and read at some providers; OpenRouter now canary-tests and fingerprints all 1,436 endpoints it routes to.",
+              why: "Require audit evidence, canary testing and public summaries from any model gateway, not a checkbox.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "FounderMag",
+                  url: "https://foundermag.co/launches/openrouter-verified-zdr/"
+                }
+              ]
+            },
+            {
+              headline: "Five IT predictions for 2027: resilience, split CIO role, multi-model, legacy, AI FinOps",
+              minutes: 5,
+              synopsis: "CIO Dive's Dec 23, 2026 roundup puts enterprise resilience first, then a CIO role split between transformation leaders and functional leaders, multi-model strategies matched to tasks, AI-assisted legacy migration reviving deferred overhauls, and AI FinOps with inference logged by team and costed by task completed.",
+              why: "Model routing and cost-per-outcome are architecture decisions now, and agent-assisted migration may pay for overdue legacy work.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "CIO Dive",
+                  url: "https://www.ciodive.com/news/CIO-predictions-AI-enterprise-tech/886702/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Harnesses in AI: A Deep Dive\" (Tejas Kumar, IBM)",
+              minutes: 20,
+              synopsis: "Tejas Kumar defines a harness as everything around the model that grounds it in reality — tool registry, context, guardrails, and an agent loop with an explicit verify step — and builds a browser agent live that lies about pages it never visited until guardrails and verification stop it with zero prompt changes.",
+              why: "When an agent misbehaves, fix the harness before rewriting the prompt — verification makes claims checkable.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube — AI Engineer · video",
+                  url: "https://www.youtube-nocookie.com/embed/C_GG5g38vLU"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Saturday, December 26, 2026",
           iso: "2026-12-26",
           audio: [
