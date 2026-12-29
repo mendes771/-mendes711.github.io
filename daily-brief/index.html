@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Tuesday, December 29, 2026",
+          iso: "2026-12-29",
+          audio: [
+            {
+              label: "Listen to this edition · 11:25",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-29.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "The year agents learned to move money in Canada: live cards, TD production, RBC blocking third parties",
+              minutes: 3,
+              synopsis: "Fintech.ca's Dec 28, 2026 year-in-review: Visa's Agentic Ready put live cards and real merchants into a controlled program with BMO, CIBC, RBC, Scotiabank and TD, testing authorization, tokenization, consent and fraud controls under set limits; TD moved agentic mortgage/HELOC pre-adjudication into production in May and expanded it in October, cutting average processing from 15 hours to under three minutes in early work with staff still responsible for decisions. Moneris launched MCP support for its APIs in June, Nuvei and Visa ran a live payment proof with tokenized credentials and spend caps, Flybits/Mastercard/Rogers Bank completed Canada's first agentic commerce transaction in September, and OneVest made agentic account opening available to Canadian clients. Against that, RBC said in October it would block third-party agents from authenticated online banking, and Visa reported in November that just 2% of Canadian AI users surveyed had used it to prepare or complete an order.",
+              why: "Production is real but narrow — controlled limits, tokenized credentials and a human decision-maker are the pattern, and customer demand is still the constraint.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Fintech.ca",
+                  url: "https://www.fintech.ca/2026/12/28/year-ai-agents-learned-move-money/"
+                }
+              ]
+            },
+            {
+              headline: "AI sovereignty panel: RBC's GPU estate, TD's tabular model, Wealthsimple's permission engine",
+              minutes: 43,
+              synopsis: "A Toronto Machine Learning Society panel (Dec 28, 2026) with JinSung Kang (RBC Borealis infrastructure lead), Devinder Kumar (TD head of ML systems), Diederik van Liere (Wealthsimple CTO) and Kathryn Hume (Vector Institute) converged on sovereignty as control, resiliency and optionality rather than owning the whole stack. Kang described RBC's on-premises GPU cluster (sensitive data, predictable demand) and the utilization problem — interactive inference peaks 9-to-5 while research is spiky and batchable; Kumar presented TD's in-house tabular foundation model (Prism), built from scratch to serve hundreds of prediction tasks from one model and keep regulatory answers inside the bank; Wealthsimple's Penny agent has its own identity, must request authorization from a separate permission engine, and leaves final confirmation to the customer. The panel also flagged the absence of a standard policy format for LLM gateways as a lock-in risk; claims are practitioner testimony, not audited data.",
+              why: "Batch non-urgent inference overnight, give every agent its own identity, and put authorization outside the model — concrete patterns, whatever your sovereignty stance.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Toronto Machine Learning Society panel · video",
+                  url: "https://www.postsingularityinstitute.com/en/syntheses/UCvfUFYIYTbTgxKQNGc2zoqQ_2jWDsKlWc6Y/"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: three exploited no-login flaws enter CISA KEV with a Dec 31 deadline",
+              minutes: 3,
+              synopsis: "On Dec 28, 2026 CISA added three actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog, none needing a login, with a Dec 31 federal remediation deadline under BOD 26-04. SonicWall SMA1000 CVE-2026-152654 (9.8): management-console REST API authentication bypass exposing configuration and security settings, with possible SSH takeover; fix is the 12.4.3-04052 hotfix. Six Apart Movable Type CVE-2026-139968 (9.8): code injection letting an outsider run Perl via the admin panel/Data API; fixed in 9.3.3 / 9.0.13 / 8.8.9. Rocket Terminal Emulator Web CVE-2026-155261 (7.2): missing authentication lets an attacker use RTE Web as a proxy into internal networks and mainframe hosts; fixed in 10.3.1.5, with stored mainframe passwords to be changed. Forensic triage is flagged for the SonicWall and Movable Type entries.",
+              why: "Holiday-week timing on exposed management surfaces — block outside access first, patch, then check logs and credentials, because patching does not undo an earlier entry.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Tomai",
+                  url: "https://tomai.uk/en/articles/cisa-kev-sonicwall-movable-type-rocket-december-31-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "ActiveMQ Classic CVE-2026-149118: pre-auth RCE through the WebSocket subprotocol",
+              minutes: 18,
+              synopsis: "Apache published 17 ActiveMQ Classic advisories on Dec 26, 2026; the critical one, CVE-2026-149118, is a pre-authentication RCE: an unrecognized WebSocket subprotocol string is turned into a transport URI, letting the attacker pick the factory and make the broker create an embedded broker from attacker-downloaded configuration, before any login. Affected: Classic 5.14.0–5.19.12 and 6.0.0–6.4.0 with a reachable ws/wss connector — older default configs enabled ws on port 61614 through 5.19.6/6.2.5, so carried-over config files may still have it on. Fixed in 5.19.13 and 6.4.1 (on Maven Central since Dec 20); no exploitation reported as of Dec 28, but a public PoC exists, and Docker Hub images still ship the connector enabled.",
+              why: "Check the effective config on every broker, not just the version — inherited defaults are where this one hides.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Corgea Research",
+                  url: "https://corgea.com/research/activemq-websocket-subprotocol-pre-auth-rce-cve-2026-149118-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "Morgan Stanley reconciliation: repeated agent fixes graduate into fixed rules",
+              minutes: 3,
+              synopsis: "Models at Work (Dec 28, 2026): Morgan Stanley controllers' daily reconciliation of mismatched records fell from up to six hours per set of books to two or three with AI doing the first round of digging, a claimed saving of about 1,500 hours a week across roughly 100 controllers (company claim, no method or error rate). Anthropic says its agent investigated 18,000 mismatches in its first month and took under five months to build; neither account confirms it is the same system as the in-house FIXR. The design: one component applies past guidance, one watches controller decisions and writes down the rule, and one turns a repeating fix into a deterministic rule; the team mapped the process first and sorted each problem into AI, ordinary automation, or process fix.",
+              why: "Agent fixes graduating into fixed rules is cheaper and more auditable than asking a model the same question every night.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Models at Work",
+                  url: "https://modelsatwork.news/article/morgan-stanley-ai-investigates-mismatched-records-controllers-save-1500-hours-a-week"
+                }
+              ]
+            },
+            {
+              headline: "China's big banks plan 10–15% more cyber spending: AI attacks and quantum are separate programs",
+              minutes: 6,
+              synopsis: "Reuters reported Dec 28, 2026 that ICBC, Agricultural Bank of China and China Construction Bank plan roughly 10–15% higher cybersecurity budgets in 2027 (reported plans, not audited figures; banks and regulators had not responded), with a separate joint-stock lender planning over 50% more AI-security spending from a small base and one large bank's post-quantum migration estimated above CNY 50 million a year. The backdrop is the alleged AI-assisted compromise of settlement accounts at 50+ Chinese payment firms reported Dec 27. The analysis separates the two problems: payment authorization failures (an encrypted message can still carry an instruction that should never have been authorized) versus post-quantum algorithm migration across certificates, HSMs and counterparties.",
+              why: "Keep the programs separate in your own planning — authorization control is a this-quarter problem, post-quantum migration is a multi-year inventory and interoperability problem.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "TensorVue",
+                  url: "https://tensorvue.com/article/china-banks-cybersecurity-budget-2027-ai-quantum-migration-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "SMAT: leaderless coding-agent teams beat a fixed 32-agent team on ProgramBench",
+              minutes: 2,
+              synopsis: "Microsoft Research Asia with Huazhong University of Science and Technology and Fudan University published a preprint (not peer reviewed) on Self-Managing Agent Teams (SMAT), removing the lead agent so every agent can recruit, pause or retire teammates. On ProgramBench with GPT-6.2 Sol, SMAT teams passed a mean 73.05% of hidden tests versus 64.14% for a fixed 32-agent baseline at just over 40% lower cost, with similar gains reported on SWE-sweep and Terminal-Bench; one run grew from one agent to 147 in under 19 minutes and built a 125,000-line SMT solver. The motivating failure: in orchestrated teams an agent flags missing code and nobody, including the lead, assigns it. Benchmarks were chosen by the researchers; code release is expected.",
+              why: "A research signal, not a blueprint — but task assignment and gap-filling are exactly where orchestrated agent teams stall in practice.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "AraGeek",
+                  url: "https://www.arageek.com/en/microsoft-researchers-find-ai-coding-agents-do-better-without-a-boss"
+                }
+              ]
+            },
+            {
+              headline: "Bank Hapoalim: 850 voluntary retirements two years early, AI credited in part",
+              minutes: 3,
+              synopsis: "Bank Hapoalim announced Dec 28, 2026 that 850 employees (about 10% of staff) will have retired voluntarily by year-end, finishing its efficiency plan two years early, and its board approved a second voluntary plan covering up to 600 more positions through 2028, expecting about NIS 300 million a year in pre-tax salary savings on top of about NIS 400 million from the first plan, against a roughly NIS 550 million Q4 charge. The bank credits process improvements, technological transformation and AI tools together and does not quantify AI's share. Globes reports recruiter Ethosia estimating Israel's traditional finance workforce could shrink 10–15% (10,000–15,000 of about 108,000 jobs) over three to five years, mostly via retirement and unfilled vacancies, with back-office operations, standard service and basic underwriting most exposed.",
+              why: "The honest shape of workforce impact — attrition-paced, back-office first, and impossible to attribute to AI alone.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Navon",
+                  url: "https://navon.org/blog/ai-jewish-world-hapoalim-israel-finance-jobs-ai-2026-12-29"
+                }
+              ]
+            },
+            {
+              headline: "SoFi runs both digital dollars: stablecoin for settling, tokenized deposit for holding",
+              minutes: 4,
+              synopsis: "The Signal (Dec 28, 2026): SoFi, a nationally chartered U.S. bank, issues both SoFiUSD, a non-interest-bearing payment stablecoin for institutional settlement, and SoFi Earn, a tokenized deposit launched in fall 2026 paying 4.40% with FDIC insurance through the bank, moving around the clock and convertible into the stablecoin — described as the only national bank issuing both. Mastercard routes settlement through SoFiUSD for a card program projected above US$25 billion in annualized volume, and EDX Markets signed on in December for daily trade collateral. But management has disclosed no revenue from the rails, and crypto transaction revenue was US$1.63 million in the quarter.",
+              why: "The two-instrument design is the template to understand — insured deposit for holding, stablecoin for settling — and the missing revenue line is the discipline check on tokenization pitches.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "The Signal",
+                  url: "https://readthesignal.net/article/sofi-stablecoin-tokenized-deposit-rails-2026/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"Context Engineering: How AI Agents Stay Focused\" (AI Systems with Andy)",
+              minutes: 10,
+              synopsis: "A roughly ten-minute explainer following one coding agent through a long JavaScript-to-TypeScript conversion as its context window fills and it loses the goal: tool results pile up at about 100 tokens read per token written (Manus figures), and bigger windows do not fix context rot or facts lost in the middle. The four moves: select only what the step needs, compress old turns into a summary keeping decisions and facts, write notes outside the window, and isolate messy side work in a sub-agent returning only the answer — plus prompt caching, which rewards keeping the start of the window frozen. In one cited Anthropic test, simply clearing old tool results improved an agent by 29% with the same model.",
+              why: "When an agent degrades mid-task, inspect what it actually sees before blaming the model.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube — AI Systems with Andy · video",
+                  url: "https://www.youtube.com/watch?v=-Xo-XCczsNQ"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Monday, December 28, 2026",
           iso: "2026-12-28",
           audio: [
