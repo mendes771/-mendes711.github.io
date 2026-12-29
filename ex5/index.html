@@ -46,11 +46,18 @@
   details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   summary{font-size:13px;color:var(--mute);cursor:pointer}
   pre{margin:8px 0 0;max-height:180px;overflow:auto;font-size:11px;line-height:1.4;color:#9fb3c8;white-space:pre-wrap;word-break:break-all}
+  button.go{background:var(--accent);color:#04281b;font-size:18px;padding:16px}
+  button.stop{background:var(--bad);color:#2b0509;font-size:18px;padding:16px}
+  body.stale .big,body.stale .val{opacity:.4}
+  .hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .hitem{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:4px;color:var(--mute)}
+  .hitem b{font-size:15px;color:var(--text)}
+  .hitem .x{align-self:flex-end;background:transparent;border:0;color:var(--bad);padding:2px 6px;font-size:13px;flex:none}
 </style>
 </head>
 <body>
 <header>
-  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v4</span></h1>
+  <h1>EX-5 Dashboard <span style="font-size:12px;color:var(--mute);font-weight:500">v5</span></h1>
   <div class="status"><span id="dot" class="dot"></span><span id="statusText">Disconnected</span></div>
 </header>
 
@@ -75,7 +82,7 @@
     <div class="val"><span id="distance">0.00</span><small id="distUnit">km</small></div>
   </div>
   <div class="card">
-    <div class="label">Time</div>
+    <div class="label" id="timeLabel">Time</div>
     <div class="val" id="elapsed">0:00</div>
   </div>
 </div>
@@ -88,15 +95,24 @@
   </div>
 </div>
 <div class="row">
-  <button id="demoBtn" class="sec">Demo mode</button>
-  <button id="resetBtn" class="sec">Reset trip</button>
+  <button id="rideBtn" class="go">Start ride</button>
 </div>
 <div class="row">
   <button id="pipBtn" class="sec">Floating stats window</button>
+  <button id="demoBtn" class="sec">Demo mode</button>
 </div>
 <video id="pipVideo" muted playsinline style="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none"></video>
 
 <div id="msg" class="note"></div>
+
+<details id="histBox">
+  <summary>Ride history (<span id="histCount">0</span>)</summary>
+  <div class="row" style="margin-top:10px">
+    <button id="exportBtn" class="sec" style="padding:10px 14px;font-size:14px">Export CSV</button>
+    <button id="clearBtn" class="sec" style="padding:10px 14px;font-size:14px">Clear all</button>
+  </div>
+  <div id="hist" class="hist"></div>
+</details>
 
 <details>
   <summary>Debug log (raw Bluetooth packets)</summary>
@@ -109,9 +125,10 @@
 </details>
 
 <div class="note">
-  Speed is estimated from cadence (the bike doesn't broadcast it) and distance is the running
-  total of that speed, so figures may differ slightly from the Echelon app.
-  Close the Echelon app first: the bike only accepts one Bluetooth connection at a time.
+  Rides: tap <b>Start ride</b> once connected, <b>End ride</b> when you finish. Time and distance only
+  count while the bike is actually sending data, and each finished ride is saved on this phone.
+  Speed is estimated from cadence (the bike doesn't broadcast it), so distance may differ slightly
+  from the Echelon app. Close the Echelon app first: the bike only accepts one Bluetooth connection.
 </div>
 
 <script>
@@ -125,31 +142,31 @@
     [0xF0, 0xA3, 0x00, 0x93],
     [0xF0, 0xB0, 0x01, 0x01, 0xA2],   // start / enable workout data
   ];
-  const KEEPALIVE = [0xF0, 0xA0, 0x01, 0x01, 0x92];  // polled every second
-  let writeChar = null, pollTimer = null;
-  const lastRx = {};
-  async function send(bytes, quiet) {
-    if (!writeChar) { log('No connection: connect first'); return; }
-    const u8 = new Uint8Array(bytes);
-    try { await (writeChar.writeValueWithoutResponse ? writeChar.writeValueWithoutResponse(u8) : writeChar.writeValue(u8)); }
-    catch (e) { await writeChar.writeValue(u8); }
-    if (!quiet) log('TX ' + bytes.map(b => b.toString(16).padStart(2, '0')).join(' '));
-  }
+  const KEEPALIVE = [0xF0, 0xA0, 0x01, 0x01, 0x92];  // sent every second
   const KMH_PER_RPM = 0.375;      // estimate used by community integrations
   const MAX_RES = 32;
   const KM_PER_MI = 1.609344;
+  const STALE_MS = 4000;          // no packet for this long = connection is dead
 
   const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what || 'timeout')), ms))]);
+
   const state = { cadence: null, resistance: null, speedKmh: null, distKm: 0,
-                  elapsed: 0, units: 'metric', connected: false, demo: false };
-  let device = null, server = null, lastTick = null, demoTimer = null, clockTimer = null;
+                  elapsed: 0, units: 'metric', connected: false, demo: false, stale: false };
+  const ride = { active: false, demo: false, startedAt: 0, activeMs: 0, distKm: 0,
+                 cadSum: 0, cadW: 0, maxCad: 0, resSum: 0, resW: 0, maxRes: 0 };
+  let device = null, writeChar = null, notifyChar = null, pollTimer = null, demoTimer = null;
+  let wantConnected = false, reconnecting = false, writing = false, writeFails = 0;
+  let lastRxAt = 0, lastSampleAt = 0, saveN = 0;
+  const lastRx = {};
 
   try { const u = localStorage.getItem('ex5.units'); if (u) state.units = u; } catch (e) {}
 
   function log(s) {
     const el = $('log');
     if (el.textContent === 'Nothing yet.') el.textContent = '';
-    el.textContent = (new Date().toLocaleTimeString() + '  ' + s + '\n' + el.textContent).slice(0, 4000);
+    el.textContent = (new Date().toLocaleTimeString() + '  ' + s + '\n' + el.textContent).slice(0, 8000);
   }
   function setStatus(kind, text) {
     $('dot').className = 'dot ' + (kind || '');
@@ -159,12 +176,14 @@
 
   // ---- Rendering ----
   function fmtTime(s) {
+    s = Math.max(0, Math.floor(s));
     const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
     const p = n => String(n).padStart(2, '0');
     return h ? `${h}:${p(m)}:${p(sec)}` : `${m}:${p(sec)}`;
   }
   function render() {
     const imp = state.units === 'imperial';
+    document.body.classList.toggle('stale', state.stale);
     $('cadence').textContent = state.cadence == null ? '--' : Math.round(state.cadence);
     $('resistance').textContent = state.resistance == null ? '--' : state.resistance;
     $('resBar').style.width = state.resistance == null ? '0' : Math.min(100, state.resistance / MAX_RES * 100) + '%';
@@ -174,6 +193,7 @@
     $('distance').textContent = (imp ? state.distKm / KM_PER_MI : state.distKm).toFixed(2);
     $('distUnit').textContent = imp ? 'mi' : 'km';
     $('elapsed').textContent = fmtTime(state.elapsed);
+    $('timeLabel').textContent = ride.active ? 'Ride time' : 'Time';
     $('uMetric').classList.toggle('active', !imp);
     $('uImperial').classList.toggle('active', imp);
   }
@@ -199,14 +219,17 @@
       const x = (i % 2) * cw, y = 44 + Math.floor(i / 2) * ch;
       g.fillStyle = '#8696a9'; g.font = '600 20px -apple-system, system-ui, sans-serif';
       g.textAlign = 'left'; g.fillText(cell[0], x + 22, y + 30);
-      g.fillStyle = '#eef3f8'; g.font = '700 64px -apple-system, system-ui, sans-serif';
+      g.fillStyle = state.stale ? '#56657a' : '#eef3f8'; g.font = '700 64px -apple-system, system-ui, sans-serif';
       g.fillText(cell[1], x + 22, y + 94);
       g.fillStyle = '#8696a9'; g.font = '500 22px -apple-system, system-ui, sans-serif';
-      g.fillText(cell[2], x + 22 + g.measureText(cell[1]).width * 0 + 0, y + 122);
+      g.fillText(cell[2], x + 22, y + 122);
     });
-    g.fillStyle = '#35e0a1'; g.font = '700 26px -apple-system, system-ui, sans-serif';
-    g.textAlign = 'left'; g.fillText('EX-5', 22, 32);
-    g.textAlign = 'right'; g.fillStyle = '#eef3f8'; g.fillText(fmtTime(state.elapsed), W - 22, 32);
+    g.font = '700 26px -apple-system, system-ui, sans-serif';
+    g.fillStyle = ride.active ? '#ff5d6c' : '#35e0a1';
+    g.textAlign = 'left'; g.fillText(ride.active ? '● EX-5' : 'EX-5', 22, 32);
+    g.textAlign = 'right';
+    if (state.stale) { g.fillStyle = '#ffb020'; g.fillText('NO DATA', W - 22, 32); }
+    else { g.fillStyle = '#eef3f8'; g.fillText(fmtTime(state.elapsed), W - 22, 32); }
   }
   // Warm up the video at page load so the tap handler can request PiP immediately
   // (Safari/Bluefy only allow PiP straight from a user tap, with no awaits before it).
@@ -254,34 +277,137 @@
     }
   }
 
+  // ---- Ride tracking + history ----
+  function loadHist() { try { return JSON.parse(localStorage.getItem('ex5.rides') || '[]'); } catch (e) { return []; } }
+  function saveHist(h) { try { localStorage.setItem('ex5.rides', JSON.stringify(h)); } catch (e) { msg('Could not save to this browser\'s storage.', true); } }
+  function saveCurrent() { try { localStorage.setItem('ex5.current', JSON.stringify(ride)); } catch (e) {} }
+  function clearCurrent() { try { localStorage.removeItem('ex5.current'); } catch (e) {} }
+  function resetRide() {
+    Object.assign(ride, { active: false, demo: false, startedAt: 0, activeMs: 0, distKm: 0,
+      cadSum: 0, cadW: 0, maxCad: 0, resSum: 0, resW: 0, maxRes: 0 });
+  }
+  function summarize() {
+    const sec = Math.round(ride.activeMs / 1000);
+    return { id: ride.startedAt, startedAt: ride.startedAt, durationSec: sec,
+      distanceKm: +ride.distKm.toFixed(3),
+      avgCadence: ride.cadW ? Math.round(ride.cadSum / ride.cadW) : 0, maxCadence: ride.maxCad,
+      avgResistance: ride.resW ? +(ride.resSum / ride.resW).toFixed(1) : 0, maxResistance: ride.maxRes,
+      avgSpeedKmh: sec ? +(ride.distKm / (sec / 3600)).toFixed(2) : 0, demo: ride.demo };
+  }
+  function setRideBtn() {
+    const b = $('rideBtn');
+    b.textContent = ride.active ? 'End ride' : 'Start ride';
+    b.className = ride.active ? 'stop' : 'go';
+  }
+  function startRide() {
+    if (!state.connected && !state.demo) { msg('Connect to the bike first, then start your ride.', true); return; }
+    resetRide();
+    ride.active = true; ride.demo = state.demo; ride.startedAt = Date.now();
+    lastSampleAt = Date.now();
+    state.elapsed = 0; state.distKm = 0;
+    saveCurrent(); setRideBtn(); render();
+    msg('Ride started. Time and distance only count while the bike is sending data.');
+  }
+  function endRide() {
+    if (!ride.active) return;
+    const s = summarize();
+    ride.active = false; clearCurrent(); setRideBtn();
+    state.elapsed = s.durationSec; state.distKm = s.distanceKm; render();
+    if (s.durationSec < 10) { msg('That ride was under 10 seconds, so it was not saved.'); return; }
+    const h = loadHist(); h.unshift(s); saveHist(h); renderHist();
+    $('histBox').open = true;
+    msg('Ride saved: ' + fmtTime(s.durationSec) + ', ' + fmtDist(s.distanceKm) + '.');
+  }
+  function fmtDist(km) { return state.units === 'imperial' ? (km / KM_PER_MI).toFixed(2) + ' mi' : km.toFixed(2) + ' km'; }
+  function renderHist() {
+    const h = loadHist(), box = $('hist'), imp = state.units === 'imperial';
+    $('histCount').textContent = h.length;
+    box.innerHTML = '';
+    if (!h.length) { box.innerHTML = '<div class="note">No rides yet. Start a ride, then tap End ride to log it.</div>'; return; }
+    h.forEach(r => {
+      const d = new Date(r.startedAt);
+      const dist = imp ? r.distanceKm / KM_PER_MI : r.distanceKm;
+      const spd = imp ? r.avgSpeedKmh / KM_PER_MI : r.avgSpeedKmh;
+      const el = document.createElement('div'); el.className = 'hitem';
+      el.innerHTML = '<b>' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' +
+        d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (r.demo ? ' (demo)' : '') + '</b>' +
+        '<div>' + fmtTime(r.durationSec) + ' · ' + dist.toFixed(2) + (imp ? ' mi' : ' km') +
+        ' · avg ' + spd.toFixed(1) + (imp ? ' mph' : ' km/h') + '</div>' +
+        '<div>Cadence avg ' + r.avgCadence + ' / max ' + r.maxCadence + ' rpm · Resistance avg ' +
+        r.avgResistance + ' / max ' + r.maxResistance + '</div>';
+      const x = document.createElement('button'); x.className = 'x'; x.textContent = 'Delete';
+      x.onclick = () => { if (confirm('Delete this ride?')) { saveHist(loadHist().filter(q => q.id !== r.id)); renderHist(); } };
+      el.appendChild(x); box.appendChild(el);
+    });
+  }
+  async function exportCsv() {
+    const h = loadHist();
+    if (!h.length) { msg('No rides to export yet.'); return; }
+    const rows = ['start,duration_sec,distance_km,avg_speed_kmh,avg_cadence_rpm,max_cadence_rpm,avg_resistance,max_resistance,demo']
+      .concat(h.map(r => [new Date(r.startedAt).toISOString(), r.durationSec, r.distanceKm, r.avgSpeedKmh,
+        r.avgCadence, r.maxCadence, r.avgResistance, r.maxResistance, r.demo ? 1 : 0].join(',')));
+    const csv = rows.join('\n');
+    try {
+      const file = new File([csv], 'ex5-rides.csv', { type: 'text/csv' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'EX-5 rides' }); return; }
+    } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(csv); msg('CSV copied. Paste it into Notes or a spreadsheet.'); return; } catch (e) {}
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'ex5-rides.csv'; a.click();
+  }
+  // An iOS page kill mid-ride would lose it, so an unfinished ride is saved on the next open
+  (function recover() {
+    try {
+      const c = JSON.parse(localStorage.getItem('ex5.current') || 'null');
+      localStorage.removeItem('ex5.current');
+      if (c && c.activeMs > 30000) {
+        Object.assign(ride, c); ride.active = false;
+        const s = summarize(); const h = loadHist(); h.unshift(s); saveHist(h);
+        resetRide();
+        setTimeout(() => msg('An unfinished ride was recovered and saved to your history.'), 0);
+      }
+    } catch (e) {}
+  })();
+
   // ---- Data intake (shared by BLE + demo) ----
+  // Distance, time and averages are added up when each packet arrives, using the packet's
+  // own timestamp, so they stay accurate even if iOS slows this page's timers in the background.
+  function accumulate(cadence) {
+    const now = Date.now(), gap = lastSampleAt ? (now - lastSampleAt) / 1000 : 0;
+    lastSampleAt = now;
+    if (!ride.active) return;
+    const dt = gap > 0 && gap <= 5 ? gap : 1;   // a long gap is a lost connection: count one nominal second
+    ride.activeMs += dt * 1000;
+    if (cadence > 0) {
+      ride.distKm += cadence * KMH_PER_RPM * dt / 3600;
+      ride.cadSum += cadence * dt; ride.cadW += dt;
+      if (cadence > ride.maxCad) ride.maxCad = cadence;
+    }
+    if (state.resistance != null) {
+      ride.resSum += state.resistance * dt; ride.resW += dt;
+      if (state.resistance > ride.maxRes) ride.maxRes = state.resistance;
+    }
+    state.elapsed = Math.floor(ride.activeMs / 1000);
+    state.distKm = ride.distKm;
+    if (++saveN % 5 === 0) saveCurrent();
+  }
   function update({ cadence, resistance }) {
+    if (resistance != null) state.resistance = resistance;
     if (cadence != null) {
       state.cadence = cadence;
       state.speedKmh = cadence * KMH_PER_RPM;
+      accumulate(cadence);
     }
-    if (resistance != null) state.resistance = resistance;
     render();
   }
-  // Integrate distance + time once per second while pedalling / connected
-  function startClock() {
-    stopClock();
-    lastTick = performance.now();
-    clockTimer = setInterval(() => {
-      const now = performance.now(), dt = (now - lastTick) / 1000; lastTick = now;
-      if (state.connected || state.demo) {
-        if (state.cadence > 0) {
-          state.elapsed += 1;
-          state.distKm += (state.speedKmh || 0) * dt / 3600;
-        }
-        render();
-      }
-    }, 1000);
-  }
-  function stopClock() { if (clockTimer) clearInterval(clockTimer); clockTimer = null; }
 
-  // ---- BLE packet parsing ----
+  // ---- BLE ----
   function onNotify(ev) {
+    lastRxAt = Date.now();
+    if (state.stale) {
+      state.stale = false; setStatus('on', 'Connected: ' + ((device && device.name) || 'bike'));
+      log('Data resumed'); lastSampleAt = 0;
+    }
     const v = ev.target.value;
     const d = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
     const hex = [...d].map(b => b.toString(16).padStart(2, '0')).join(' ');
@@ -295,7 +421,85 @@
       update({ resistance: d[3] });
     }
   }
-
+  async function send(bytes, quiet) {
+    if (!writeChar) { if (!quiet) log('No connection: connect first'); return; }
+    const u8 = new Uint8Array(bytes), ch = writeChar;
+    writing = true;
+    try {
+      try { await withTimeout(ch.writeValueWithoutResponse ? ch.writeValueWithoutResponse(u8) : ch.writeValue(u8), 3000, 'write timeout'); }
+      catch (e) { await withTimeout(ch.writeValue(u8), 3000, 'write timeout'); }
+    } finally { writing = false; }
+    if (!quiet) log('TX ' + bytes.map(b => b.toString(16).padStart(2, '0')).join(' '));
+  }
+  function stopPoll() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
+  function startPoll() {
+    stopPoll(); writeFails = 0;
+    pollTimer = setInterval(async () => {
+      if (!writeChar || writing) return;
+      try { await send(KEEPALIVE, true); writeFails = 0; }
+      catch (e) {
+        writeFails++;
+        if (writeFails === 3) log('Keep-alive writes failing: ' + e.message);
+        if (writeFails >= 6) { writeFails = 0; markStale('writes failing'); reconnect(); }
+      }
+    }, 1000);
+  }
+  async function setupGatt() {
+    const server = await device.gatt.connect();
+    const svc = await server.getPrimaryService(SERVICE);
+    const wr = await svc.getCharacteristic(WRITE_C);
+    const nt = await svc.getCharacteristic(NOTIFY_C);
+    await nt.startNotifications();
+    try { if (notifyChar) notifyChar.removeEventListener('characteristicvaluechanged', onNotify); } catch (e) {}
+    nt.addEventListener('characteristicvaluechanged', onNotify);
+    notifyChar = nt;
+    writeChar = wr;
+    for (const c of INIT_CMDS) { await send(c); await sleep(150); }
+    lastRxAt = Date.now(); lastSampleAt = 0;   // grace period before the watchdog looks for packets
+    state.connected = true; state.stale = false;
+    startPoll();
+    setStatus('on', 'Connected: ' + (device.name || 'bike'));
+    $('connectBtn').textContent = 'Disconnect';
+  }
+  function markStale(reason) {
+    if (state.stale) return;
+    state.stale = true; state.cadence = null; state.speedKmh = null;
+    setStatus('wait', 'No data from bike');
+    log('STALE: ' + reason);
+    render();
+  }
+  async function reconnect() {
+    if (reconnecting || !device || !wantConnected) return;
+    reconnecting = true; stopPoll(); writeChar = null;
+    setStatus('wait', 'Reconnecting…'); log('RECONNECT start');
+    for (let i = 1; i <= 6 && wantConnected; i++) {
+      try {
+        try { if (device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
+        await sleep(800);
+        await withTimeout(setupGatt(), 15000, 'connect timeout');
+        log('RECONNECT ok'); reconnecting = false; return;
+      } catch (e) { log('RECONNECT ' + i + ' failed: ' + e.message); await sleep(2000); }
+    }
+    reconnecting = false;
+    if (wantConnected) {
+      wantConnected = false; cleanupDisconnected();
+      msg('Lost the bike and could not reconnect. Tap Connect to try again.' +
+          (ride.active ? ' Your ride is still open: tap End ride to save it.' : ''), true);
+    }
+  }
+  function cleanupDisconnected() {
+    stopPoll(); writeChar = null;
+    state.connected = false; state.stale = false; state.cadence = null; state.speedKmh = null;
+    setStatus('', 'Disconnected');
+    $('connectBtn').textContent = 'Connect to bike';
+    render();
+  }
+  function onGattDisconnected(ev) {
+    if (ev.target !== (device && device.gatt.device) && ev.target !== device) return;
+    log('GATT disconnected event');
+    if (wantConnected) { markStale('bike dropped the connection'); reconnect(); }
+    else cleanupDisconnected();
+  }
   async function connect() {
     if (!navigator.bluetooth) {
       msg('This browser has no Web Bluetooth. iPhone Safari does not support it: open this page in the free "Bluefy" browser app instead.', true);
@@ -304,53 +508,35 @@
     try {
       stopDemo();
       setStatus('wait', 'Searching…'); msg('');
-      device = await navigator.bluetooth.requestDevice({
-        acceptAllDevices: true, optionalServices: [SERVICE]
-      });
-      device.addEventListener('gattserverdisconnected', onDisconnect);
+      device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: [SERVICE] });
+      device.addEventListener('gattserverdisconnected', onGattDisconnected);
+      wantConnected = true;
       setStatus('wait', 'Connecting…');
-      server = await device.gatt.connect();
-      const svc = await server.getPrimaryService(SERVICE);
-      const wr = await svc.getCharacteristic(WRITE_C);
-      const nt = await svc.getCharacteristic(NOTIFY_C);
-      await nt.startNotifications();
-      nt.addEventListener('characteristicvaluechanged', onNotify);
-      try {   // diagnostics: list every characteristic and listen on any other notifier
-        const all = await svc.getCharacteristics();
-        for (const ch of all) {
-          const p = ch.properties;
-          log('CHAR ' + ch.uuid.slice(4, 8) + ' ' + ['read', 'write', 'writeWithoutResponse', 'notify', 'indicate'].filter(k => p[k]).join(','));
-          if (ch.uuid !== NOTIFY_C && (p.notify || p.indicate)) {
-            await ch.startNotifications();
-            ch.addEventListener('characteristicvaluechanged', onNotify);
-          }
-        }
-      } catch (e) { log('ENUM ' + e.message); }
-      writeChar = wr;
-      for (const c of INIT_CMDS) { await send(c); await new Promise(r => setTimeout(r, 150)); }
-      if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(() => { send(KEEPALIVE, true).catch(() => {}); }, 1000);
-      state.connected = true;
-      setStatus('on', 'Connected: ' + (device.name || 'bike'));
-      $('connectBtn').textContent = 'Disconnect';
-      startClock();
+      await setupGatt();
+      if (ride.active) msg('Reconnected. Your ride is still going.');
     } catch (e) {
       log('ERR ' + e.message);
-      setStatus('', 'Disconnected');
+      wantConnected = false; cleanupDisconnected();
       if (e.name !== 'NotFoundError') msg('Could not connect: ' + e.message, true);
     }
   }
-  function onDisconnect() {
-    if (pollTimer) clearInterval(pollTimer); pollTimer = null; writeChar = null;
-    state.connected = false;
-    setStatus('', 'Disconnected');
-    $('connectBtn').textContent = 'Connect to bike';
-    state.cadence = 0; state.speedKmh = 0; render();
-    msg('Bike disconnected. Tap Connect to reconnect.', true);
-  }
   function disconnect() {
-    if (device && device.gatt.connected) device.gatt.disconnect(); else onDisconnect();
+    wantConnected = false;
+    try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
+    cleanupDisconnected();   // do not rely on the browser's disconnect event: it can be missed
+    msg(ride.active ? 'Disconnected. Your ride timer is paused: reconnect to continue, or tap End ride to save it.' : '');
   }
+
+  // Watchdog: if the bike goes quiet, stop counting, show it, and try to reconnect
+  setInterval(() => {
+    if (wantConnected && !state.demo && !reconnecting && state.connected && Date.now() - lastRxAt > STALE_MS) {
+      markStale('no packets for ' + Math.round((Date.now() - lastRxAt) / 1000) + 's');
+      reconnect();
+    }
+    render();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { if (ride.active) saveCurrent(); });
+  window.addEventListener('pagehide', () => { if (ride.active) saveCurrent(); });
 
   // ---- Demo mode ----
   function startDemo() {
@@ -358,7 +544,7 @@
     state.demo = true; setStatus('wait', 'Demo mode');
     $('demoBtn').textContent = 'Stop demo';
     let t = 0;
-    startClock();
+    lastSampleAt = 0;
     demoTimer = setInterval(() => {
       t++;
       update({ cadence: Math.max(0, Math.round(82 + 14 * Math.sin(t / 6) + (Math.random() * 4 - 2))),
@@ -367,17 +553,22 @@
   }
   function stopDemo() {
     if (demoTimer) clearInterval(demoTimer); demoTimer = null;
-    if (state.demo) { state.demo = false; $('demoBtn').textContent = 'Demo mode';
-      if (!state.connected) setStatus('', 'Disconnected'); }
+    if (state.demo) {
+      state.demo = false; $('demoBtn').textContent = 'Demo mode';
+      if (ride.active && ride.demo) endRide();
+      if (!state.connected) { setStatus('', 'Disconnected'); state.cadence = null; state.speedKmh = null; render(); }
+    }
   }
 
   // ---- UI wiring ----
-  $('connectBtn').onclick = () => state.connected ? disconnect() : connect();
+  $('connectBtn').onclick = () => (state.connected || wantConnected) ? disconnect() : connect();
+  $('rideBtn').onclick = () => ride.active ? endRide() : startRide();
   $('demoBtn').onclick = () => state.demo ? stopDemo() : startDemo();
   $('pipBtn').onclick = togglePip;
-  $('resetBtn').onclick = () => { state.distKm = 0; state.elapsed = 0; render(); };
+  $('exportBtn').onclick = exportCsv;
+  $('clearBtn').onclick = () => { if (loadHist().length && confirm('Delete ALL saved rides?')) { saveHist([]); renderHist(); } };
   function setUnits(u) {
-    state.units = u; render();
+    state.units = u; render(); renderHist();
     try { localStorage.setItem('ex5.units', u); } catch (e) {}
   }
   $('hexSend').onclick = () => {
@@ -391,7 +582,7 @@
   if (!navigator.bluetooth) {
     msg('Heads-up: this browser has no Web Bluetooth. On iPhone, open this page in the Bluefy browser app. Demo mode still works here.', true);
   }
-  render();
+  render(); renderHist(); setRideBtn();
   prepPip();
   document.addEventListener('pointerdown', () => { const v = $('pipVideo'); if (v.paused) v.play().catch(() => {}); }, { once: true });
 })();
