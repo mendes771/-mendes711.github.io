@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Wednesday, December 30, 2026",
+          iso: "2026-12-30",
+          audio: [
+            {
+              label: "Listen to this edition · 11:30",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-30.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "FCA: never share bank passwords with an AI agent — refund rights are the catch",
+              minutes: 10,
+              synopsis: "On Dec 29, 2026 the UK Financial Conduct Authority warned consumers about personal AI agents that pay bills and make purchases: understand what the agent can access and do without asking again, check whether your bank permits agent access, and never share banking passwords or login details. FCA research (December 2026, 667 adults) found 16% of UK adults already use a personal agent, rising to 30% of 18–24-year-olds. Sharing credentials does not automatically remove fraud-refund rights, but a bank could refuse where it proves fraud or gross negligence; hidden instructions in webpages/emails can steer agents, and regulated open banking is the safer access route.",
+              why: "Scoped open-banking access, spending limits and ask-before-acting are what keep both permission and refund rights intact — the consumer mirror of agent design inside the bank.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "MyFixedLegal",
+                  url: "https://myfixedlegal.co.uk/news/fca-ai-agents-bank-passwords-fraud-refund-rights"
+                }
+              ]
+            },
+            {
+              headline: "China police warn: forged payment orders through bank-enterprise direct links",
+              minutes: 4,
+              synopsis: "China's Ministry of Public Security warned nationally on Dec 29, 2026 that attackers using AI tools scan office/finance software, take control and forge payment orders through bank-enterprise direct connections. Shanghai police cite one company losing over 18 million yuan in 400+ transfers; in Urumqi hundreds of irregular payments left one account in 17 hours overnight Dec 22–23; Caixin reports settlement accounts tied to 50+ nonbank payment companies reached. The weak point is the company's finance/ERP system — payee or amount changed before signing, so orders leave under a legitimate key; AI's centrality is unproven, and Kingdee told clients Dec 25 to stop direct payments until banks add second review.",
+              why: "A valid signature proves who sent it, not that anyone meant to — payee allow-lists, caps and second review must be enforced bank-side, not only in software an attacker can rewrite.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "DiffVibe",
+                  url: "https://diffvibe.com/articles/china-s-police-warn-ai-hackers-are-emptying-corporate-accounts-overnight"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: four exploited flaws enter CISA KEV with a Jan 1 deadline",
+              minutes: 6,
+              synopsis: "On Dec 29, 2026 CISA added four actively exploited flaws with a Jan 1, 2027 federal deadline: GLPI core CVE-2020-15175 (exposes /files/, fixed in 9.5.2 in Oct 2020) and GLPI GenericObject plugin CVE-2026-52728 (PHP injection chained with an authorization weakness; move to 2.14.16); Nu Html Checker CVE-2026-161211 (9.8, no login, used to enter W3C's network Dec 19–20; upgrade to 26.12.22); and CAREL boss building supervisors CVE-2026-149358 (weak built-in credentials, exploited since November).",
+              why: "A six-year-unpatched helpdesk server holding asset lists and credentials is exactly the forgotten system holiday attackers count on — inventory, patch, then forensic triage.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "LNX Inc.",
+                  url: "https://lnxinc.com/news/msp-threat-briefing-2026-12-30/"
+                }
+              ]
+            },
+            {
+              headline: "Ansible Galaxy zero-day: documentation fragments dumped production secrets into a public log",
+              minutes: 25,
+              synopsis: "Lava Security's Dec 29, 2026 write-up: on Dec 7 one namespace uploaded six near-empty collections whose Python documentation fragments executed inside Galaxy's import worker with production credentials, and error output landed in the public import log — exposing the AWS key pair, database password, 31 Galaxy API tokens (12 administrators'), 62 users' GitHub OAuth tokens and four admin password hashes. Galaxy has been offline since Dec 26; Red Hat set run_ansible_doc=False on Dec 27, but self-hosted instances still default to running it. StepSecurity checked 1,026 collection versions published Dec 7–26 and found no malicious change — explicitly not an all-clear.",
+              why: "Revoke the Ansible Galaxy GitHub OAuth app if you ever signed in, rotate publishing tokens, disable run_ansible_doc on self-hosted instances — and a checksum served by the same registry proves nothing about the registry.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Corgea",
+                  url: "https://corgea.com/research/ansible-galaxy-registry-breach-zero-day-december-2026"
+                }
+              ]
+            },
+            {
+              headline: "Jefferies CIO survey: cyber budgets +8.5%, frontier labs get ~11.5% of the increment",
+              minutes: 7,
+              synopsis: "A Jefferies survey of 40 CIOs (reported Dec 30, 2026) expects cybersecurity budgets to grow 8.5% in 2027, ahead of IT (6.1%) and software (5.2%). 85% are at least considering buying security directly from frontier AI labs; those considering it plan to direct on average ~11.5% of incremental security budget there. Protecting AI rises to 9.8% of security budgets, led by vulnerability management (58%) and data governance (50%). Open-weight models are expected to rise from 17.5% to 25.6% of enterprise AI use.",
+              why: "The lab-as-security-vendor question lands in the 2027 plan uninvited — decide what evidence a model vendor must show before it touches vulnerability data.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "Unhidea / Jefferies survey",
+                  url: "https://unhidea.com/en/articles/jefferies-cybersecurity-budget-growth-rises-to-8-5-a526b6b4"
+                }
+              ]
+            },
+            {
+              headline: "Controlled production: Lloyds, Standard Chartered and the bounded-agent pattern",
+              minutes: 3,
+              synopsis: "A Dec 29, 2026 diginomica roundup of enterprise agentic AI: Lloyds Banking Group uses generative AI to correct payment-address errors inside deterministic workflows with human oversight; Standard Chartered's virtual assistant deflected 77% of cases; Uniper's hiring agent cut time-to-sign by 27 days while explicitly not selecting candidates; Conagra automated 95% of production plans after fixing data and removing manual overrides. Merck's up-to-$1B Google Cloud platform for 75,000 employees is the scale counterpoint.",
+              why: "The wins share a shape — bounded decision, deterministic rails, named human boundary — and failures start where users distrust the system underneath.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "Welcome.AI summarizing diginomica",
+                  url: "https://welcome.ai/content/enterprise-agentic-ai-delivers-measurable-gains-across-business-workflows-in-2026"
+                }
+              ]
+            },
+            {
+              headline: "Bank-issued stablecoins checked Dec 29: issuer is not the brand, and insurance rarely attaches",
+              minutes: 8,
+              synopsis: "A Dec 29, 2026 check of issuer pages lists bank-issued stablecoins in USD, EUR, HKD and JPY from SoFi Bank, Anchorage Digital Bank, HSBC, SBI Shinsei Trust Bank, Banking Circle, ODDO BHF and Bison Bank. Four dollar tokens share one legal issuer, Anchorage, behind Tether, Ethena, OSL and Western Union brands, and non-client holders may have no enforceable rights against it. Several tokens are not deposits and carry no deposit insurance; many are institution- or exchange-only. Tokenized deposits are a different instrument.",
+              why: "Ask who the legal issuer is in the terms, whether you can redeem with that entity, and whether insurance actually attaches — the brand on the label answers none of them.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "CJSOI",
+                  url: "https://www.cjsoi.com/articles/bank-issued-stablecoins"
+                }
+              ]
+            },
+            {
+              headline: "Coding-agent statistics: 4,036 PRs in 29 days, 62% merge rate, review is the bottleneck",
+              minutes: 10,
+              synopsis: "Polaris (two people directing Claude Code and Codex) landed 4,036 pull requests Dec 1–29, 2026 — 139/day, 99% opened from an agent conversation, median 210 lines, median 4.6 hours to land — while cautioning PR count shows change not improvement. Wider verified figures: over 40% of GitHub PRs start with an agent; agent PRs merge 62% vs 80% for developers' own; about 80% of Claude Code developers never run more than two sessions at once; Claude Code costs about $13 per developer per active day at large companies.",
+              why: "Throughput is no longer the scarce metric — review capacity and regression checks are; budget for those before celebrating volume.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Polaris",
+                  url: "https://plrs.sh/resources/coding-agent-statistics"
+                }
+              ]
+            },
+            {
+              headline: "Process as software: clarify-brief and implement-brief loops with independent reviewers",
+              minutes: 10,
+              synopsis: "Kardaj's Dec 29, 2026 year-end account: a year ago he managed four coding agents with read-only Git and committed everything himself; now he rarely opens an IDE, runs dozens of sessions, lets agents publish autonomously on some projects, and changes 10+ repos a week. His agent-flow CLI packages two adversarial loops — clarify-brief and implement-brief, each gated by an independent reviewer — plus governance CLIs returning PRs with proof of work. He has not written or reviewed agent-flow's code; he debugs loop behaviour.",
+              why: "The borrowable unit is not a prompt but a loop with an independent reviewer and a proof standard — that is what scales across teams.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Antheia summarizing kardaj",
+                  url: "https://www.antheia.win/en/posts/kardaj-agent-flow-late-2026/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — Harness Engineering Explained: Agent = Model + Harness",
+              minutes: 10,
+              synopsis: "A ~10-minute whiteboard-plus-demo video building an agent in Amazon Bedrock AgentCore: agent = model + harness (tools, context, memory, guardrails, feedback, orchestration), contrasting code-first frameworks with a harness where the agent is configuration and the platform supplies sandbox, identity, networking and observability. Tools connect via gateway over MCP; lifecycle hooks run your logic at set loop points; the trace shows every tool call.",
+              why: "When a vendor pitches an agent, ask which parts are configuration, which are code you own, and where the trace lives — that is the operating model you are buying.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Semat / YouTube · video",
+                  url: "https://www.youtube.com/embed/8AuIcViiiIc"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Tuesday, December 29, 2026",
           iso: "2026-12-29",
           audio: [
