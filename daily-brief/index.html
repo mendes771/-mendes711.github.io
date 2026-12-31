@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Thursday, December 31, 2026",
+          iso: "2026-12-31",
+          audio: [
+            {
+              label: "Listen to this edition · 10:54",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2026-12-31.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "South Korea sandbox: agents move money only with identity, scope, limits and final approval",
+              minutes: 7,
+              synopsis: "South Korea's Financial Services Commission announced Dec 30, 2026 phased regulatory-sandbox trials from Q1 2027, starting with lower-risk services (own-account transfers, payment-date changes, ordinary commercial payments within limits), with banks/card/prepaid firms acting as payment agents that set limits, obtain user approval and execute. A second phase adds transfers to others and enrolment in lower-risk products. A standard protocol would verify agent identity, authorised scope and the user's explicit final confirmation, with standardised records of actions and reasons.",
+              why: "A regulator writing the control plane first — identity, scope, limits, final approval, audit record — is the checklist for any agent-payments proposal.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "ImageFirm",
+                  url: "http://imagefirm.ai/news/south-korea-plans-phased-financial-sandbox-trials-for-ai-agents/"
+                }
+              ]
+            },
+            {
+              headline: "HKMA's 12 AI cyber-defence applications, read through OSFI B-13 and E-23",
+              minutes: 17,
+              synopsis: "On Dec 30, 2026 the Hong Kong Monetary Authority released 12 AI cyber-defence applications and a risk guide (35 considerations). Furthest along: regulatory control mapping, cyber-risk reporting, phishing/malware response; secure code analysis, code remediation and nonhuman identity security remain proof of concept. The guide warns an agent can exceed its authority through a series of individually permitted actions, so monitoring must cover whole sequences. The NCFA read-through maps this to OSFI B-13, B-10, E-21 and revised E-23 effective May 1, 2027.",
+              why: "Sequence-level monitoring, agent permission expiry and immediate revocation belong in design standards now, not after an incident review.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "NCFA Canada",
+                  url: "https://ncfacanada.org/ai-cyber-defence-banking-canada/"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: eight exploited flaws enter CISA KEV, six due Jan 2",
+              minutes: 4,
+              synopsis: "On Dec 30, 2026 CISA added eight actively exploited flaws, six with a Jan 2, 2027 federal deadline: four in PaperCut NG/MF (fixed in 26.0.8/25.0.15 released Dec 29), three in Trellix HX Console (including a 10/10 unauthenticated command-execution flaw), and VMware vCenter command injection requiring an admin account. Four entries are marked for forensic triage.",
+              why: "Print servers and security consoles are forgotten internet-facing systems — patch, then hunt for prior compromise.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Cyber Security News",
+                  url: "https://cybersecuritynews.com/exploited-vmware-papercut-trellix-flaws/"
+                }
+              ]
+            },
+            {
+              headline: "Microsoft Research: coding agents follow only 38–53% of process requirements",
+              minutes: 8,
+              synopsis: "Microsoft Research extracted 771 process requirements from 51 instruction sources and tested four models on 100 SWE-bench Pro tasks: average adherence was 38.4–52.5%. Removing a rule left 28.2–42.4% adherence to it; reversing a rule reduced adherence to the new version — behaviour reflects training and habit, not just the latest instruction file.",
+              why: "Green tests prove the patch works, not that change control was followed — measure process adherence with tool-verifiable checkpoints.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "WealthScopeNews",
+                  url: "https://wealthscopenews.com/microsoft-research-ai-coding-agent-instructions/"
+                }
+              ]
+            },
+            {
+              headline: "Ontologies vs documents: BMW 83→97%, MUFG 11 person-days→1, only where rules are ambiguous",
+              minutes: 6,
+              synopsis: "AWS's Dec 30, 2026 recap: BMW added an ontology semantic layer and reported change-impact accuracy rising 83% to 97% with token cost down 34%; MUFG generated banking-policy process diagrams with effort falling from 11 person-days to 1 per diagram. A controlled comparison found formal rules helped on ambiguous, obsolete and entity-linked rules, with no significant benefit where plain text already stated the rule clearly.",
+              why: "The return on a semantic layer sits where definitions conflict — find that ambiguity before buying the platform.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "Yushang News summarizing AWS",
+                  url: "https://news.yushang.ai/en/2026/12/aws-describes-where-ontologies-improved-enterprise-agent-accuracy-ca18df"
+                }
+              ]
+            },
+            {
+              headline: "Tokenized deposits on RTP/CHIPS: Clearing House network targeted for H1 2027",
+              minutes: 13,
+              synopsis: "PYMNTS Intelligence's Dec 30, 2026 report details The Clearing House On-Chain Money network, expected available in H1 2027, settling tokenized deposits connected to RTP and CHIPS. Tokenized deposits remain claims on the issuing bank inside insurance and capital rules, unlike non-bank stablecoins. KPMG found 71% of leaders at large banks prioritise interoperability between the two. Still unpublished: first banks, fees, and the out-of-hours liquidity model.",
+              why: "Programmable always-on money that keeps deposits in the regulated system — and who funds 3am Sunday liquidity — is Canada's design question too.",
+              topics: [
+                "Canadian banking tech (open banking, payments modernization, tokenized deposits)"
+              ],
+              sources: [
+                {
+                  name: "Pay.news",
+                  url: "https://pay.news/en/articles/tokenized-deposits-are-coming-to-rtp-and-chips-inside-the-cl"
+                }
+              ]
+            },
+            {
+              headline: "China banks resume manual payment checks after forged-order attacks",
+              minutes: 4,
+              synopsis: "Reuters reported Dec 30, 2026 that China's four biggest state-owned lenders and several joint-stock banks are resuming manual checks on corporate payments and urging clients to disconnect risky third-party interfaces after attackers submitted fraudulent instructions under valid credentials. One bank ordered partners to suspend affected arrangements and complete security reviews within 24 hours. Reuters could not establish AI's centrality.",
+              why: "Manual review is blunt; the durable control is verifiable authority — separate-channel confirmation for large or unusual transfers.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Reuters via SRN News/KSEV",
+                  url: "https://ksevradio.com/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say/"
+                }
+              ]
+            },
+            {
+              headline: "December model map and January deadlines: route by task value, replace pinned models",
+              minutes: 16,
+              synopsis: "Tensorplay's Dec 30, 2026 roundup: Claude Opus 5.6 leads the Artificial Analysis index at 65 (about $11.54 per task at max effort), while GPT-6.2 Sol scores 54 at $1.14 per task and Gemini Helium matches an older model's score at under half its cost per task. January dates: Gemini Flash prices double Jan 1, GPT-4o/4.1 API shutdown Jan 14, Claude Opus 4.5 retires Jan 22.",
+              why: "Routing by task value is the FinOps decision, and every pinned model version needs a named replacement date before its shutdown.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "Tensorplay",
+                  url: "https://tensorplay.in/blog/ai-news-december-2026-production-teams"
+                }
+              ]
+            },
+            {
+              headline: "Dropbox launch docs: 20+ systems, linked generation, human approval, ~40 hours saved per launch",
+              minutes: 5,
+              synopsis: "AWS's Dec 30, 2026 case study: Dropbox gathers launch material from 20+ systems into a release-scoped knowledge base, generates release notes, then FAQs from the notes, then support guides, for human approval before publication. AWS reports about 40 hours of collective effort saved per launch (vendor-reported, not independently audited); in production two quarters.",
+              why: "Labelled sources, release-scoped retrieval, linked generation and a named approver — a controlled pipeline, not a chatbot with disconnected context.",
+              topics: [
+                "Process improvements"
+              ],
+              sources: [
+                {
+                  name: "NewsTree24 summarizing AWS",
+                  url: "https://newstree24.com/2026/12/31/dropbox-aws-quick-ai-product-launch-documentation-automation-2026/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — \"LLM-as-judge — Explained in Detail\"",
+              minutes: 8,
+              synopsis: "An ~8-minute explainer on using one model to grade another: 82% agreement with human labels looks good until a pass-everything judge agrees 80 times reading nothing and the real judge catches only 6 of 20 bad answers. The rubric fix — question, policy and answer; named failures; pass/fail not a score; reasoning first — lifts agreement to 94 and catches 18 of 20 bad answers. It closes with a pre-release guard that tests the judge itself.",
+              why: "An untested AI judge is an opinion with a percentage sign — calibrate against human labels before its grade gates a release.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "YouTube · video",
+                  url: "https://www.youtube.com/watch?v=QSY7_gdG794"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Wednesday, December 30, 2026",
           iso: "2026-12-30",
           audio: [
