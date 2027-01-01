@@ -511,6 +511,168 @@
     <script>
       var EDITIONS = [
         {
+          date: "Friday, January 1, 2027",
+          iso: "2027-01-01",
+          audio: [
+            {
+              label: "Listen to this edition · 9:59",
+              url: "https://mendes771.github.io/-mendes711.github.io/daily-brief/audio/brief-2027-01-01.mp3"
+            }
+          ],
+          stories: [
+            {
+              headline: "Big US banks curb personal AI agents; Ally makes customers liable",
+              minutes: 4,
+              synopsis: "Reporting Dec 31, 2026: JPMorgan, Citi, Bank of America, Wells Fargo and Morgan Stanley are restricting unvetted third-party AI agents from logging into consumer accounts, while Ally explicitly makes customers liable for agent mistakes. Cases include an agent hacking a gym booking system and another posting personal finance details in Slack; Simon Willison's lethal trifecta frames the risk.",
+              why: "Liability language is arriving before agent identity standards — the product question is capped, revocable, auditable authority.",
+              topics: [
+                "Enterprise AI in banking"
+              ],
+              sources: [
+                {
+                  name: "Pivot News",
+                  url: "https://pivotnews.ai/five/big-us-banks-curb-personal-ai-agents-access-to-customer"
+                }
+              ]
+            },
+            {
+              headline: "Canada 2027 map: RTR consultation, open-banking comments due Jan 31, stablecoins, OSFI post-quantum letter",
+              minutes: 9,
+              synopsis: "Fasken's payments review (updated Dec 29): Real-Time Rail designated prominent Nov 8, 2026, next-phase consultation expected early 2027; consumer-driven banking draft guidelines for comment until Jan 31, 2027, FDX standards, FAPI 2.0; Stablecoin Act with banks issuing via non-financial subsidiaries; OSFI Dec 11 letter urging accelerated post-quantum transition.",
+              why: "Jan 31 is a real comment deadline; post-quantum inventory belongs on the same roadmap as open-banking APIs.",
+              topics: [
+                "Canadian banking tech"
+              ],
+              sources: [
+                {
+                  name: "Fasken",
+                  url: "https://www.fasken.com/en/knowledge/2026/12/payments-and-aml-regulatory-2026-year-in-review-and-2027-outlook"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: glibc CVE-2026-136270, 26-year-old local-to-root flaw",
+              minutes: 6,
+              synopsis: "CVE-2026-136270 (CVSS 7.8) in glibc 2.2–2.44 lets a local user become root via OUTPUT_CHARSET not stripped from setuid programs. Fixes shipped Dec 8; Wakefield published method Dec 29, root across major distros. No exploitation reported Dec 30; containers carry their own glibc.",
+              why: "Verify package not version, rebuild base images, prioritize CI runners and shared hosts.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Linux Updates",
+                  url: "https://linuxupdates.org/article/glibc-flaw-gives-local-users-root-cve-2026-136270"
+                }
+              ]
+            },
+            {
+              headline: "Patch watch: 94 NetScaler sessions in 8 seconds, vulnerable list leaked",
+              minutes: 7,
+              synopsis: "Dec 24 one operator scanned 9,337 NetScaler endpoints for CVE-2026-19490 SAML bypass; 98 vulnerable, 94 issued sessions without login. Operator directory was public and ≥34 IPs downloaded the list. Pre-patch sessions remain valid until terminated; EOL branches have no fix.",
+              why: "Patch plus session purge plus migrate off EOL; presume unpatched gateways are listed.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Cloud Security Alliance Labs",
+                  url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-cve-2026-19490-mass-session-thef/"
+                }
+              ]
+            },
+            {
+              headline: "Langflow CVE-2026-19295 exploited Dec 29: flow-saving was shell access",
+              minutes: 6,
+              synopsis: "VulnCheck canaries recorded exploitation Dec 29 of CVE-2026-19295 (9.9) in Langflow OSS 1.0.0–1.11.1: signed-in flow users can run OS commands even with custom components disabled. Go straight to 1.14.1, remove from public internet, rotate stored API keys if exposed.",
+              why: "Low-code AI builders concentrate credentials; inventory account holders before upgrading.",
+              topics: [
+                "Critical security vulnerabilities and emergency patches"
+              ],
+              sources: [
+                {
+                  name: "Duggan USA",
+                  url: "https://dugganusa.com/post/langflow-cve-2026-17633-code-injection-exploited"
+                }
+              ]
+            },
+            {
+              headline: "Developer tools 2026: 90% use agents weekly, 96% don't fully trust the code",
+              minutes: 20,
+              synopsis: "JetBrains survey >15,000 developers: 90% use AI coding agents weekly; Claude Code 39%, Copilot 21%, Codex 16%; agents opened ~30.5% of GitHub PRs in Q3. Sonar: 96% don't fully trust AI code; median quarterly AI spend per org rose ~$1,500 to nearly $44,000.",
+              why: "Adoption is settled; 2027 argument is review capacity and cost per merged change.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "The CODEW",
+                  url: "https://www.thecodew.com/2026/12/developer-tools-watch-december-31-2026.html"
+                }
+              ]
+            },
+            {
+              headline: "Grok 5 beta opens Dec 31; Jan 1 price rises hit Gemini Flash and Copilot",
+              minutes: 10,
+              synopsis: "Grok 5 beta opened Dec 31 to Ultra/invited testers at $1/$3 per M tokens during beta. Jan 1 Google doubled paid Gemini 3.8 Flash rates; Microsoft raised Copilot Credit Capacity Pack $200 to $250.",
+              why: "Jan 1 is a pricing event — Flash-class workflows just doubled in unit cost.",
+              topics: [
+                "AI in general"
+              ],
+              sources: [
+                {
+                  name: "TrustLoud",
+                  url: "https://trustloud.com/ai-news-this-week-dec-28-2026-jan-3-2027/"
+                }
+              ]
+            },
+            {
+              headline: "Evercore CIO survey: AI share of IT budgets 8% to 15%",
+              minutes: 8,
+              synopsis: "Median expected AI spending growth 15% to 23% in 2027, half expect ≥25%, none expect a cut; AI share of tech budgets 8% to 15%. Anthropic top-three partner for 54%, Microsoft 46%, OpenAI 34%.",
+              why: "Doubling AI share means reallocation — bring a measured-returns story.",
+              topics: [
+                "CIO / enterprise IT agenda"
+              ],
+              sources: [
+                {
+                  name: "TopFundAdvisor",
+                  url: "https://www.topfundadvisor.com/signals/ai-amzn-evercore-isi-cio-survey-2027-ai-share-of-it-budgets-doubles-to-15-23-median-grow"
+                }
+              ]
+            },
+            {
+              headline: "Open-banking API architecture: FAPI 2.0 and Canada draft SLAs",
+              minutes: 10,
+              synopsis: "Dec 31 blueprint: FAPI 2.0 with PAR and sender-constrained tokens, consent state machines, Canada draft 1,500ms P95 / 99.5% uptime, read-only first. UK commercial variable recurring payments already operating.",
+              why: "Build consent/token layer once to FAPI; regional changes become configuration.",
+              topics: [
+                "Innovation"
+              ],
+              sources: [
+                {
+                  name: "AmarDeFi",
+                  url: "https://amardefi.com/blog/open-banking-api-architecture-fapi-2-psd3-psr-fdx/"
+                }
+              ]
+            },
+            {
+              headline: "Instructional video — Prompt Evals Explained: Full Workflow + Python",
+              minutes: 10,
+              synopsis: "10:11 video: support bot refunds $50,000 on $500 order. Six-step eval workflow; code grading enforces hard gates, model judge handles tone.",
+              why: "Hard limits belong in deterministic code, not prompts; evals prove the gate holds.",
+              topics: [
+                "AI-assisted application development"
+              ],
+              sources: [
+                {
+                  name: "Prompt Evals Explained · video",
+                  url: "https://implementitat.vercel.app/learn/prompt-evals-explained"
+                }
+              ]
+            }
+          ]
+        },
+        {
           date: "Thursday, December 31, 2026",
           iso: "2026-12-31",
           audio: [
